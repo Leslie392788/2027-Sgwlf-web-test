@@ -227,7 +227,7 @@
       + '<div class="flex items-center gap-2 shrink-0">'
       + '<a href="news.html#search" class="w-11 h-11 grid place-items-center rounded-full hover:bg-orange-50 hover:text-[#C2410C]" aria-label="搜尋網站內容">' + SG.icon('search') + '</a>'
       + '<a href="donate.html" class="btn btn-primary !min-h-[44px] !px-5 hidden sm:inline-flex whitespace-nowrap">' + SG.icon('heart', 'w-4 h-4') + '立即支持</a>'
-      + '<button type="button" class="lg:hidden h-11 min-w-11 px-3 inline-flex items-center justify-center gap-2 rounded-full bg-white border border-stone-200 font-bold hover:border-[#F37021] hover:text-[#C2410C]" aria-label="開啟網站選單" aria-expanded="false" aria-controls="sg-drawer" data-drawer-open>' + SG.icon('menu') + '<span class="menu-label hidden">選單</span></button>'
+      + '<button type="button" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-full bg-white border border-stone-200 hover:border-[#F37021] hover:text-[#C2410C]" aria-label="開啟網站選單" aria-expanded="false" aria-controls="sg-drawer" data-drawer-open>' + SG.icon('menu') + '</button>'
       + '</div></div>' + megas + '</div>';
 
     var drawer =

@@ -276,6 +276,6 @@ details.acc[open] .acc-icon.acc-chev { transform: rotate(180deg); }
 html.nav-compact nav[aria-label="主選單"], html.nav-compact .mega { display: none !important; }
 html.nav-compact [data-drawer-open] { display: inline-flex !important; }
 html.nav-compact .drawer-backdrop, html.nav-compact #sg-drawer:not([hidden]) { display: block !important; }
-/* HEADER_NAV:false 時，桌機也以「選單」按鈕開啟全站選單，並顯示文字標籤 */
-@media (min-width: 640px) { html.nav-menu-only .menu-label { display: inline !important; } html.nav-menu-only [data-drawer-open] { padding-inline: 1.1rem; } }
-@media (min-width: 1024px) { html.nav-menu-only #sg-drawer { max-width: 30rem; } }
+/* HEADER_NAV:false 時：桌機頁首不顯示選單按鈕（「立即支持」置於最右）；
+   手機與平板保留圖示選單按鈕，讓使用者仍可前往所有頁面 */
+@media (min-width: 1024px) { html.nav-menu-only [data-drawer-open] { display: none !important; } }
