@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>切膚之愛基金會｜愛人如己，陪伴每一個需要被照顧的家庭</title>
+  <meta name="description" content="切膚之愛基金會於1992年成立，延續宣教師蘭大衛醫師夫婦「愛人如己、無私奉獻」精神，深耕長照服務、失智症照顧暨家屬支持服務，於彰化縣設有五家失智症專責日照中心。">
+  <meta name="theme-color" content="#FAFAF9">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="財團法人切膚之愛社會福利慈善事業基金會">
+  <meta property="og:description" content="愛人如己，把切膚之愛延續到每一個需要被照顧的家庭。">
+  <meta property="og:image" content="assets/img/svc-dementia.jpg">
+  <link rel="icon" href="assets/img/fund-campus.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="css/custom.css">
+  <script src="js/config.js"></script>
+  <script src="js/a11y.js"></script>
+  <script src="js/data-loader.js" defer></script>
+  <script src="js/components.js" defer></script>
+</head>
+<body data-page="home">
+  <div id="sg-header"></div>
+  <noscript><p class="p-4 bg-orange-50 text-center">本網站部分功能需啟用 JavaScript。您仍可透過 <a href="sitemap.html" class="underline">網站導覽</a> 瀏覽所有頁面，或來電 04-7285420。</p></noscript>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ========== 1. 全幅輪播橫幅（內容：data/banners.json） ========== -->
+    <section id="banner" class="relative bg-slate-900 text-white" aria-roledescription="carousel" aria-label="首頁焦點橫幅">
+      <div id="banner-track" class="relative h-[min(78svh,640px)] min-h-[460px] md:h-[clamp(500px,72vh,720px)] overflow-hidden" aria-live="off"></div>
+      <!-- 控制列 -->
+      <div class="absolute inset-x-0 bottom-24 md:bottom-28 z-20 pointer-events-none">
+        <div class="max-w-7xl mx-auto px-5 md:px-6 flex items-center gap-3 md:gap-5">
+          <p class="font-bold tabular-nums text-sm md:text-base drop-shadow whitespace-nowrap"><span id="banner-cur">01</span><span class="opacity-60"> / <span id="banner-total">05</span></span></p>
+          <div id="banner-dots" class="flex items-center gap-1.5 md:gap-2 pointer-events-auto" role="group" aria-label="選擇橫幅"></div>
+          <div class="ml-auto flex items-center gap-2 pointer-events-auto">
+            <button type="button" id="banner-prev" class="hidden sm:grid w-11 h-11 place-items-center rounded-full bg-white/15 backdrop-blur border border-white/30 hover:bg-white hover:text-slate-900 transition" aria-label="上一張橫幅"><span data-icon="arrow" class="rotate-180 inline-block"></span></button>
+            <button type="button" id="banner-pause" class="w-11 h-11 grid place-items-center rounded-full bg-white/15 backdrop-blur border border-white/30 hover:bg-white hover:text-slate-900 transition" aria-label="暫停輪播" aria-pressed="false">
+              <svg class="w-5 h-5 i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="w-5 h-5 i-play hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button type="button" id="banner-next" class="hidden sm:grid w-11 h-11 place-items-center rounded-full bg-white/15 backdrop-blur border border-white/30 hover:bg-white hover:text-slate-900 transition" aria-label="下一張橫幅"><span data-icon="arrow"></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 2. 橫幅下方圖示選單 ========== -->
+    <nav aria-label="快速選單" class="relative z-30 -mt-16 md:-mt-20 max-w-7xl mx-auto px-3 md:px-6">
+      <ul class="card !rounded-[1.75rem] shadow-2xl shadow-slate-900/10 grid grid-cols-4 lg:grid-cols-8 p-2 md:p-3">
+        <li><a href="about.html" class="qm"><span class="qm-i" data-icon="heart" data-icon-class="w-6 h-6 md:w-7 md:h-7"></span>認識切膚</a></li>
+        <li><a href="services.html" class="qm"><span class="qm-i" data-icon="list" data-icon-class="w-6 h-6 md:w-7 md:h-7"></span>服務項目</a></li>
+        <li><a href="about.html#locations" class="qm"><span class="qm-i" data-icon="pin" data-icon-class="w-6 h-6 md:w-7 md:h-7"></span>服務據點</a></li>
+        <li><a href="news.html" class="qm"><span class="qm-i" data-icon="calendar" data-icon-class="w-6 h-6 md:w-7 md:h-7"></span>最新消息</a></li>
+        <li><a href="donate.html" class="qm"><span class="qm-i !bg-[#C2410C] !text-white" data-icon="gift" data-icon-class="w-6 h-6 md:w-7 md:h-7"></span>我要捐款</a></li>
+        <li><a href="donate.html#volunteer" class="qm"><span class="qm-i" data-icon="hand" data-icon-class="w-6 h-6 md:w-7 md:h-7"></span>志工招募</a></li>
+        <li><a href="transparency.html" class="qm"><span class="qm-i" data-icon="shield" data-icon-class="w-6 h-6 md:w-7 md:h-7"></span>公開徵信</a></li>
+        <li><a href="about.html#contact" class="qm"><span class="qm-i" data-icon="phone" data-icon-class="w-6 h-6 md:w-7 md:h-7"></span>聯絡我們</a></li>
+      </ul>
+    </nav>
+
+    <!-- ========== 3. 雙軌分流 ========== -->
+    <section class="max-w-7xl mx-auto px-5 md:px-6 mt-20 md:mt-28" aria-labelledby="track-title">
+      <div class="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+        <div>
+          <p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">HOW CAN WE HELP</p>
+          <h2 id="track-title" class="font-display text-3xl md:text-[2.75rem] md:leading-tight font-bold text-slate-800">您好，今天想找什麼？</h2>
+        </div>
+        <p class="max-w-md text-slate-600">不論您是正在照顧家人，還是想伸出援手，這裡都有為您準備的入口。</p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-5">
+        <article class="reveal card card-hover relative overflow-hidden grid sm:grid-cols-5">
+          <div class="sm:col-span-2 img-frame min-h-[220px] relative"><img data-drive="hero" data-width="700" alt="日照中心的長輩手捧盆栽開懷大笑" class="absolute inset-0"></div>
+          <div class="sm:col-span-3 p-7 md:p-8 flex flex-col">
+            <p class="text-sm font-bold text-[#C2410C]">我是家屬</p>
+            <h3 class="mt-1 text-2xl md:text-3xl font-bold">尋找照護資源</h3>
+            <ul class="mt-5 grid grid-cols-2 gap-2 text-[0.95rem] relative z-10">
+              <li><a class="track-link" href="services.html#longterm">長照申請</a></li>
+              <li><a class="track-link" href="services.html#dementia">失智日照</a></li>
+              <li><a class="track-link" href="services.html#longterm">喘息・接送</a></li>
+              <li><a class="track-link" href="services.html#caregiver">照顧者支持</a></li>
+            </ul>
+            <p class="mt-5 text-sm text-slate-600">照顧者免費專線 <a href="tel:0800507272" class="relative z-10 font-black text-lg text-[#C2410C]">0800-507-272</a></p>
+            <a href="services.html#finder" class="btn btn-primary mt-5 self-start">照護資源小幫手 <span data-icon="arrow"></span></a>
+          </div>
+        </article>
+        <article class="reveal reveal-delay-1 card card-hover relative overflow-hidden grid sm:grid-cols-5 !bg-[#1E293B] !border-[#1E293B] text-white">
+          <div class="sm:col-span-2 img-frame min-h-[220px] relative !bg-slate-700"><img data-drive="volunteer" data-width="700" alt="志工陪伴長輩在活動中比出愛心手勢" class="absolute inset-0"></div>
+          <div class="sm:col-span-3 p-7 md:p-8 flex flex-col">
+            <p class="text-sm font-bold text-orange-300">我想支持</p>
+            <h3 class="mt-1 text-2xl md:text-3xl font-bold">捐款・當志工</h3>
+            <ul class="mt-5 grid grid-cols-2 gap-2 text-[0.95rem] relative z-10">
+              <li><a class="track-link track-link-dark" href="donate.html#calculator">線上捐款</a></li>
+              <li><a class="track-link track-link-dark" href="donate.html#projects">定期定額</a></li>
+              <li><a class="track-link track-link-dark" href="donate.html#channels">愛心碼 9866</a></li>
+              <li><a class="track-link track-link-dark" href="donate.html#volunteer">志工招募</a></li>
+            </ul>
+            <p class="mt-5 text-sm text-slate-300">郵政劃撥 <span class="font-black text-lg text-white tracking-wider">2251-7405</span></p>
+            <a href="donate.html" class="btn mt-5 self-start bg-[#F37021] text-[#1E293B] hover:bg-orange-400">立即支持 <span data-icon="heart"></span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== 4. 重點募款計畫 ========== -->
+    <section class="max-w-7xl mx-auto px-5 md:px-6 mt-16 md:mt-24" aria-labelledby="campaign-title">
+      <div class="reveal relative overflow-hidden rounded-[2rem] bg-[#1E293B] text-white grid lg:grid-cols-12">
+        <div class="lg:col-span-7 p-8 md:p-12 relative z-10">
+          <p class="text-orange-300 font-bold tracking-widest text-sm mb-3">2026–2027 籌建計畫</p>
+          <h2 id="campaign-title" class="font-display text-3xl md:text-4xl font-bold leading-tight">與愛同行，創建友善好厝邊<br><span class="text-orange-300">複合型全人照護園區</span></h2>
+          <p class="mt-5 text-slate-300 max-w-xl">切膚之愛正在彰化縣埔心鄉籌建「小規模、家庭化、社區化」的照護園區——彰化首家 24 小時失智症團體家屋，讓失智長輩有一個像家一樣安全、溫暖又有尊嚴的避風港。</p>
+          <dl class="mt-8 grid grid-cols-3 gap-4 max-w-lg">
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4"><dt class="text-xs text-slate-400">一、二樓</dt><dd class="font-bold mt-1">24 小時<br>失智團體家屋</dd></div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4"><dt class="text-xs text-slate-400">三、四樓</dt><dd class="font-bold mt-1">失智型與<br>混合型日照</dd></div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4"><dt class="text-xs text-slate-400">五樓</dt><dd class="font-bold mt-1">長照<br>培訓中心</dd></div>
+          </dl>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="donate.html#projects" class="btn btn-primary">支持園區籌建 <span data-icon="arrow"></span></a>
+            <p class="text-xs text-slate-400">勸募字號：衛部救字第1151363861號</p>
+          </div>
+        </div>
+        <div class="lg:col-span-5 relative min-h-[260px] img-frame !bg-slate-700">
+          <img data-drive="heroGroup" data-width="1000" alt="日照中心長輩們與照顧團隊的團體合照" class="absolute inset-0">
+          <div class="absolute inset-0 bg-gradient-to-r from-[#1E293B] via-[#1E293B]/30 to-transparent lg:block hidden" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. 服務 Bento Grid ========== -->
+    <section class="max-w-7xl mx-auto px-5 md:px-6 mt-24 md:mt-32" aria-labelledby="svc-title">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+        <div class="reveal">
+          <p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">OUR SERVICES</p>
+          <h2 id="svc-title" class="font-display text-3xl md:text-[2.75rem] md:leading-tight font-bold text-slate-800">從家裡到社區，<br class="md:hidden">一路陪伴</h2>
+        </div>
+        <p class="reveal max-w-md text-slate-600">八大服務涵蓋長照、失智、身障、癌友與樂齡學習。每一項服務都有清楚的對象、流程與專線。</p>
+      </div>
+      <div id="bento" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 lg:auto-rows-[270px]">
+        <!-- 由 JS 依 data/services.json 產生 -->
+      </div>
+    </section>
+
+    <!-- ========== 4. 切膚之愛的故事 ========== -->
+    <section class="mt-24 md:mt-32 bg-orange-50/70 border-y border-orange-100" aria-labelledby="story-title">
+      <div class="max-w-7xl mx-auto px-5 md:px-6 py-20 md:py-28 grid lg:grid-cols-12 gap-12 items-center">
+        <figure class="reveal lg:col-span-5 relative isolate">
+          <div class="rounded-[2rem] overflow-hidden img-frame aspect-[4/3] shadow-xl">
+            <img data-drive="story" data-width="1000" alt="描繪 1928 年蘭大衛醫師為周金耀進行植皮手術的油畫">
+          </div>
+          <figcaption class="mt-3 text-sm text-slate-600">「切膚之愛」事蹟畫作</figcaption>
+          <p class="absolute -top-16 -left-2 md:-left-8 -z-10 font-display text-[7rem] leading-none text-[#F37021]/25 select-none" aria-hidden="true">1928</p>
+        </figure>
+        <div class="lg:col-span-7 lg:pl-6">
+          <p class="reveal text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">OUR STORY</p>
+          <h2 id="story-title" class="reveal font-display text-3xl md:text-[2.75rem] md:leading-tight font-bold text-slate-800">一塊皮膚，<br>一份延續近百年的愛</h2>
+          <div class="reveal mt-6 space-y-4 text-lg text-slate-700 leading-relaxed">
+            <p>1928 年夏天，13 歲的周金耀因腿部傷口感染潰爛，被送到彰化醫館。蘭大衛醫師夫人連瑪玉女士不忍孩子面臨截肢，請求醫師自她腿上取下四塊皮膚——這是台灣首例的皮膚移植。</p>
+            <p class="text-slate-600">這則故事，蘭醫師夫婦從未主動提起，直到周金耀成為牧師，在佈道會上分享，才開始流傳。</p>
+          </div>
+          <blockquote class="reveal mt-8 border-l-4 border-[#F37021] pl-6">
+            <p class="font-display text-2xl text-slate-800">「愛人如己」的無私奉獻，即為本會服務最重要的精神。</p>
+          </blockquote>
+          <a href="about.html#story" class="reveal btn btn-dark mt-8">閱讀完整故事 <span data-icon="arrow"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 5. 影響力數據牆 ========== -->
+    <section class="max-w-7xl mx-auto px-5 md:px-6 mt-24 md:mt-32" aria-labelledby="impact-title">
+      <h2 id="impact-title" class="sr-only">服務成果</h2>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+        <div class="reveal card p-7 md:p-8">
+          <p class="text-sm font-bold text-slate-600">深耕彰化</p>
+          <p class="mt-3 font-black text-5xl md:text-6xl text-slate-800 tabular-nums"><span data-count="34" id="years-since">0</span><span class="text-xl font-bold ml-1">年</span></p>
+          <p class="mt-2 text-sm text-slate-600">1992 年成立切膚之愛慈善基金</p>
+        </div>
+        <div class="reveal reveal-delay-1 card p-7 md:p-8 !bg-[#F37021] !border-[#F37021]">
+          <p class="text-sm font-bold text-[#1E293B]">失智專責日照</p>
+          <p class="mt-3 font-black text-5xl md:text-6xl text-[#1E293B] tabular-nums"><span data-count="5">0</span><span class="text-xl font-bold ml-1">家</span></p>
+          <p class="mt-2 text-sm text-[#1E293B]">魏愛倫・連瑪玉・籃瑪烈・高仁愛・烈以利</p>
+        </div>
+        <div class="reveal reveal-delay-2 card p-7 md:p-8">
+          <p class="text-sm font-bold text-slate-600">TTQS 人才發展品質</p>
+          <p class="mt-3 font-black text-5xl md:text-6xl text-slate-800 tabular-nums"><span data-count="11">0</span><span class="text-xl font-bold ml-1">面金牌</span></p>
+          <p class="mt-2 text-sm text-slate-600">2025 年再創紀錄</p>
+        </div>
+        <div class="reveal reveal-delay-3 card p-7 md:p-8">
+          <p class="text-sm font-bold text-slate-600">松年大學彰基分校</p>
+          <p class="mt-3 font-black text-5xl md:text-6xl text-slate-800 tabular-nums"><span data-count="33" id="uni-years">0</span><span class="text-xl font-bold ml-1">年</span></p>
+          <p class="mt-2 text-sm text-slate-600">1993 年創校，終身學習不打烊</p>
+        </div>
+      </div>
+      <p class="mt-4 text-xs text-slate-500">＊數據依舊官網公開資訊整理；年度服務人次等統計待基金會提供後補上。</p>
+    </section>
+
+    <!-- ========== 6. 最新動態 ========== -->
+    <section class="max-w-7xl mx-auto px-5 md:px-6 mt-24 md:mt-32" aria-labelledby="news-title">
+      <div class="flex items-end justify-between gap-6 mb-10">
+        <div class="reveal">
+          <p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">LATEST NEWS</p>
+          <h2 id="news-title" class="font-display text-3xl md:text-[2.75rem] font-bold text-slate-800">最新動態</h2>
+        </div>
+        <a href="news.html" class="reveal btn btn-ghost shrink-0">全部消息 <span data-icon="arrow"></span></a>
+      </div>
+      <div id="home-news" class="grid lg:grid-cols-12 gap-5" aria-live="polite">
+        <p class="text-slate-600">載入中…</p>
+      </div>
+    </section>
+
+    <!-- ========== 7. 愛的故事（橫向捲動） ========== -->
+    <section class="mt-24 md:mt-32" aria-labelledby="love-title">
+      <div class="max-w-7xl mx-auto px-5 md:px-6 flex items-end justify-between gap-6 mb-8">
+        <div class="reveal">
+          <p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">LOVE STORIES</p>
+          <h2 id="love-title" class="font-display text-3xl md:text-[2.75rem] font-bold text-slate-800">愛的故事</h2>
+        </div>
+        <div class="hidden md:flex gap-2">
+          <button type="button" class="w-12 h-12 grid place-items-center rounded-full border border-stone-300 bg-white hover:border-[#F37021]" aria-label="上一則故事" data-scroll="-1"><span data-icon="arrow" class="rotate-180 inline-block"></span></button>
+          <button type="button" class="w-12 h-12 grid place-items-center rounded-full border border-stone-300 bg-white hover:border-[#F37021]" aria-label="下一則故事" data-scroll="1"><span data-icon="arrow"></span></button>
+        </div>
+      </div>
+      <ul id="love-track" class="flex gap-5 overflow-x-auto snap-x snap-mandatory px-5 md:px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] pb-4" style="scrollbar-width:thin" aria-label="愛的故事列表"></ul>
+    </section>
+
+    <!-- ========== 8. 影音 ========== -->
+    <section class="max-w-7xl mx-auto px-5 md:px-6 mt-24 md:mt-32" aria-labelledby="video-title">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-4 reveal">
+          <p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">VIDEO</p>
+          <h2 id="video-title" class="font-display text-3xl md:text-[2.5rem] font-bold text-slate-800 leading-tight">看見照顧現場</h2>
+          <p class="mt-4 text-slate-600">新聞報導、微電影與切膚事工影片，記錄每一段真實的陪伴。</p>
+          <a href="news.html#videos" class="btn btn-ghost mt-6">更多影片 <span data-icon="arrow"></span></a>
+        </div>
+        <div class="lg:col-span-8 reveal" id="home-video"></div>
+      </div>
+    </section>
+
+    <!-- ========== 9. 一起參與 ========== -->
+    <section class="max-w-7xl mx-auto px-5 md:px-6 mt-24 md:mt-32" aria-labelledby="join-title">
+      <h2 id="join-title" class="reveal font-display text-3xl md:text-[2.75rem] font-bold text-slate-800 mb-10 text-center">您可以這樣支持</h2>
+      <div class="grid md:grid-cols-3 gap-5">
+        <article class="reveal card card-hover relative p-8 flex flex-col">
+          <span class="w-14 h-14 grid place-items-center rounded-2xl bg-orange-50 text-[#C2410C]" data-icon="heart"></span>
+          <h3 class="mt-6 text-2xl font-bold"><a href="donate.html#calculator" class="stretched-link">愛心捐款</a></h3>
+          <p class="mt-3 text-slate-600 flex-1">單筆或定期定額，支持老人送餐、癌友製髮與失智團體家屋籌建。</p>
+          <span class="card-arrow mt-6 w-11 h-11 grid place-items-center rounded-full bg-stone-100" data-icon="arrow"></span>
+        </article>
+        <article class="reveal reveal-delay-1 card card-hover relative p-8 flex flex-col">
+          <span class="w-14 h-14 grid place-items-center rounded-2xl bg-orange-50 text-[#C2410C]" data-icon="hand"></span>
+          <h3 class="mt-6 text-2xl font-bold"><a href="donate.html#volunteer" class="stretched-link">成為志工</a></h3>
+          <p class="mt-3 text-slate-600 flex-1">失智長輩關懷、癌友關懷、活動組與文書行政組，長期或短期皆歡迎。</p>
+          <span class="card-arrow mt-6 w-11 h-11 grid place-items-center rounded-full bg-stone-100" data-icon="arrow"></span>
+        </article>
+        <article class="reveal reveal-delay-2 card relative p-8 flex flex-col !bg-orange-50 !border-orange-200">
+          <span class="w-14 h-14 grid place-items-center rounded-2xl bg-white text-[#C2410C]" data-icon="receipt"></span>
+          <h3 class="mt-6 text-2xl font-bold">發票愛心碼</h3>
+          <p class="mt-3 font-black text-6xl tracking-widest text-[#C2410C]">9866</p>
+          <p class="mt-3 text-slate-700 flex-1">結帳時告訴店員「捐贈發票 9866」，就能把發票捐給切膚之愛。</p>
+          <button type="button" class="btn btn-ghost mt-6 self-start" data-copy="9866">複製愛心碼</button>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="sg-footer"></div>
+
+  <script>
+  document.addEventListener('sg:ready', function () {
+    'use strict';
+    var esc = SG.esc;
+
+    /* ---------- 輪播橫幅 ---------- */
+    SG.data.load('banners').then(function (d) {
+      var items = d.items, n = items.length, cur = 0, timer = null, paused = false;
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var track = document.getElementById('banner-track'), dots = document.getElementById('banner-dots');
+      var bannerEl = document.getElementById('banner');
+      var pad = function (i) { return String(i).padStart(2, '0'); };
+      document.getElementById('banner-total').textContent = pad(n);
+      track.innerHTML = items.map(function (b, i) {
+        var label = 'role="group" aria-roledescription="slide" aria-label="第 ' + (i + 1) + ' 張，共 ' + n + ' 張"';
+        if (b.type === 'image') {
+          return '<div class="slide absolute inset-0" ' + label + ' style="background:' + (b.bg || '#1E293B') + '">'
+            + '<a href="' + esc(b.href || '#') + '" class="absolute inset-0 flex items-center justify-center pb-24 md:pb-28">'
+            + '<img data-drive="' + esc(b.image) + '" data-width="1920" alt="' + esc(b.alt) + '" class="w-full max-w-[1600px] h-auto max-h-full object-contain"' + (i ? '' : ' loading="eager"') + '></a></div>';
+        }
+        return '<div class="slide absolute inset-0" ' + label + '>'
+          + '<div class="img-frame absolute inset-0 !bg-slate-800"><img data-drive="' + esc(b.image) + '" data-width="1920" alt="' + esc(b.alt) + '" class="kb absolute inset-0"' + (i ? '' : ' loading="eager" fetchpriority="high"') + '></div>'
+          + '<div class="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/45 to-slate-950/5" aria-hidden="true"></div>'
+          + '<div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" aria-hidden="true"></div>'
+          + '<div class="relative h-full max-w-7xl mx-auto px-5 md:px-6 flex flex-col justify-center pb-24 md:pb-28">'
+          + '<p class="slide-in inline-flex self-start items-center gap-2 rounded-full bg-white/15 backdrop-blur border border-white/25 px-4 py-1.5 text-sm font-bold"><span class="w-2 h-2 rounded-full bg-[#F37021]"></span>' + esc(b.eyebrow) + '</p>'
+          + '<' + (i ? 'h2' : 'h1') + ' class="slide-in mt-5 font-display text-[2.1rem] leading-[1.25] sm:text-5xl lg:text-6xl lg:leading-[1.18] font-bold max-w-5xl text-balance drop-shadow-lg">' + b.title + '</' + (i ? 'h2' : 'h1') + '>'
+          + '<p class="slide-in mt-5 text-base md:text-xl text-white/90 max-w-2xl">' + esc(b.text) + '</p>'
+          + '<div class="slide-in mt-8 flex flex-wrap gap-3">' + (b.cta || []).map(function (c) {
+            return '<a href="' + esc(c.href) + '" class="btn ' + (c.primary ? 'btn-primary' : 'bg-white/15 backdrop-blur border border-white/40 text-white hover:bg-white hover:text-slate-900') + '">' + esc(c.label) + (c.primary ? ' ' + SG.icon('arrow', 'w-4 h-4') : '') + '</a>';
+          }).join('') + '</div></div></div>';
+      }).join('');
+      dots.innerHTML = items.map(function (b, i) {
+        return '<button type="button" class="dot relative h-11 w-7 md:w-12 group" aria-label="第 ' + (i + 1) + ' 張橫幅"><span class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-1 rounded-full bg-white/35 overflow-hidden"><span class="dot-fill absolute inset-y-0 left-0 w-0 bg-white"></span></span></button>';
+      }).join('');
+      SG.drive.hydrate(track);
+      var slides = track.querySelectorAll('.slide'), dotBtns = dots.querySelectorAll('.dot');
+
+      function show(i) {
+        cur = (i + n) % n;
+        slides.forEach(function (s, k) {
+          var on = k === cur;
+          s.classList.toggle('is-active', on);
+          s.setAttribute('aria-hidden', String(!on));
+          s.querySelectorAll('a,button').forEach(function (el) { el.tabIndex = on ? 0 : -1; });
+        });
+        dotBtns.forEach(function (d, k) {
+          d.setAttribute('aria-current', k === cur ? 'true' : 'false');
+          var f = d.querySelector('.dot-fill');
+          f.style.transition = 'none'; f.style.width = k < cur ? '100%' : '0';
+          if (k === cur) {
+            void f.offsetWidth;
+            if (!paused && !reduce) { f.style.transition = 'width ' + d.ownerDocument.defaultView.SG_INTERVAL + 'ms linear'; f.style.width = '100%'; }
+            else f.style.width = '100%';
+          }
+        });
+        document.getElementById('banner-cur').textContent = pad(cur + 1);
+        schedule();
+      }
+      window.SG_INTERVAL = d.interval || 6500;
+      function schedule() {
+        clearTimeout(timer);
+        if (!paused && !reduce) timer = setTimeout(function () { show(cur + 1); }, window.SG_INTERVAL);
+      }
+      function setPaused(p, byUser) {
+        paused = p;
+        var btn = document.getElementById('banner-pause');
+        btn.setAttribute('aria-pressed', String(p));
+        btn.setAttribute('aria-label', p ? '播放輪播' : '暫停輪播');
+        btn.querySelector('.i-pause').classList.toggle('hidden', p);
+        btn.querySelector('.i-play').classList.toggle('hidden', !p);
+        if (byUser) bannerEl.dataset.userPaused = p ? '1' : '';
+        show(cur);
+      }
+      if (reduce) setPaused(true, true);
+      document.getElementById('banner-prev').addEventListener('click', function () { show(cur - 1); });
+      document.getElementById('banner-next').addEventListener('click', function () { show(cur + 1); });
+      document.getElementById('banner-pause').addEventListener('click', function () { setPaused(!paused, true); });
+      dotBtns.forEach(function (b, k) { b.addEventListener('click', function () { show(k); }); });
+      /* 滑鼠移入或鍵盤焦點在橫幅內時暫停（WCAG 2.2.2） */
+      bannerEl.addEventListener('mouseenter', function () { if (!bannerEl.dataset.userPaused) { paused = true; clearTimeout(timer); } });
+      bannerEl.addEventListener('mouseleave', function () { if (!bannerEl.dataset.userPaused) { paused = false; show(cur); } });
+      bannerEl.addEventListener('focusin', function () { if (!bannerEl.dataset.userPaused) { paused = true; clearTimeout(timer); } });
+      /* 手機左右滑動 */
+      var x0 = null;
+      track.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+      track.addEventListener('pointerup', function (e) {
+        if (x0 === null) return; var dx = e.clientX - x0; x0 = null;
+        if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+      });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else schedule(); });
+      show(0);
+    });
+
+    /* 年數依今年自動計算 */
+    var y = new Date().getFullYear();
+    document.getElementById('years-since').dataset.count = y - 1992;
+    document.getElementById('uni-years').dataset.count = y - 1993;
+
+    /* ---------- Bento Grid ---------- */
+    var layout = {
+      dementia: 'lg:col-span-2 lg:row-span-2 sm:col-span-2 lg:order-first feature',
+      longterm: 'lg:col-span-2 sm:col-span-2 wide',
+      caregiver: '', cancer: '', banban: '', independent: '', 'senior-uni': '', scholarship: ''
+    };
+    SG.data.load('services').then(function (d) {
+      var html = d.items.map(function (s, i) {
+        var cls = layout[s.id] || '';
+        var feature = cls.indexOf('feature') > -1, wide = cls.indexOf('wide') > -1;
+        if (feature) {
+          return '<article class="reveal card card-hover relative overflow-hidden min-h-[460px] lg:min-h-0 flex flex-col justify-end ' + cls + ' !border-0 !bg-slate-800 text-white">'
+            + '<div class="img-frame absolute inset-0"><img data-drive="' + s.image + '" data-width="1200" alt="' + esc(s.name) + '服務情境" class="absolute inset-0"></div>'
+            + '<div class="absolute inset-0 bg-gradient-to-t from-slate-900/95 via-slate-900/45 to-slate-900/0" aria-hidden="true"></div>'
+            + '<div class="relative p-8 md:p-10">'
+            + '<span class="w-12 h-12 grid place-items-center rounded-2xl bg-[#F37021] text-[#1E293B] mb-5">' + SG.icon(s.icon, 'w-6 h-6') + '</span>'
+            + '<h3 class="text-3xl md:text-4xl font-bold font-display text-white"><a href="services.html#' + s.id + '" class="stretched-link">' + esc(s.name) + '</a></h3>'
+            + '<p class="mt-3 text-lg text-white/90 max-w-md">' + esc(s.tagline) + '</p>'
+            + '<ul class="mt-5 flex flex-wrap gap-2">' + s.features.slice(0, 4).map(function (f) { return '<li class="rounded-full bg-white/15 backdrop-blur px-3 py-1 text-sm">' + esc(f.name) + '</li>'; }).join('') + '</ul>'
+            + '</div></article>';
+        }
+        if (wide) {
+          return '<article class="reveal card card-hover relative overflow-hidden ' + cls + ' grid sm:grid-cols-2">'
+            + '<div class="p-8 flex flex-col">'
+            + '<span class="w-12 h-12 grid place-items-center rounded-2xl bg-orange-50 text-[#C2410C]">' + SG.icon(s.icon, 'w-6 h-6') + '</span>'
+            + '<h3 class="mt-5 text-2xl font-bold"><a href="services.html#' + s.id + '" class="stretched-link">' + esc(s.name) + '</a></h3>'
+            + '<p class="mt-2 text-slate-600 flex-1">' + esc(s.tagline) + '</p>'
+            + '<span class="card-arrow mt-5 w-11 h-11 grid place-items-center rounded-full bg-stone-100">' + SG.icon('arrow') + '</span></div>'
+            + '<div class="img-frame relative min-h-[220px]"><img data-drive="' + s.image + '" data-width="700" alt="' + esc(s.name) + '服務情境" class="absolute inset-0"></div></article>';
+        }
+        return '<article class="reveal reveal-delay-' + (i % 4) + ' card card-hover relative p-7 flex flex-col">'
+          + '<span class="w-12 h-12 grid place-items-center rounded-2xl bg-orange-50 text-[#C2410C]">' + SG.icon(s.icon, 'w-6 h-6') + '</span>'
+          + '<h3 class="mt-5 text-xl font-bold leading-snug"><a href="services.html#' + s.id + '" class="stretched-link">' + esc(s.name) + '</a></h3>'
+          + '<p class="mt-2 text-slate-600 text-[0.95rem] flex-1">' + esc(s.tagline) + '</p>'
+          + '<span class="card-arrow mt-5 w-10 h-10 grid place-items-center rounded-full bg-stone-100">' + SG.icon('arrow', 'w-4 h-4') + '</span></article>';
+      }).join('');
+      var box = document.getElementById('bento');
+      box.innerHTML = html; SG.drive.hydrate(box); SG.reveal(box);
+    });
+
+    /* ---------- 最新動態 + 愛的故事 + 影片 ---------- */
+    Promise.all([SG.data.news(), SG.data.load('news')]).then(function (r) {
+      var items = r[0], videos = r[1].videos || [];
+      var news = items.filter(function (n) { return ['最新公告', '活動花絮', '媒體報導'].indexOf(n.category) > -1; });
+      var f = news[0], rest = news.slice(1, 5);
+      var box = document.getElementById('home-news');
+      box.innerHTML =
+        '<article class="reveal lg:col-span-7 card card-hover relative overflow-hidden flex flex-col">'
+        + '<div class="img-frame aspect-[16/9]"><img data-drive="' + esc(f.image) + '" data-width="1200" alt="' + esc(f.title) + '"></div>'
+        + '<div class="p-7 md:p-8"><p class="flex items-center gap-3 text-sm"><span class="rounded-full bg-orange-50 text-[#C2410C] font-bold px-3 py-0.5">' + esc(f.category) + '</span><time class="text-slate-600" datetime="' + f.date + '">' + f.date.replace(/-/g, '.') + '</time></p>'
+        + '<h3 class="mt-3 text-2xl font-bold leading-snug"><a href="' + esc(f.link) + '" class="stretched-link" target="_blank" rel="noopener">' + esc(f.title) + '</a></h3>'
+        + '<p class="mt-3 text-slate-600 line-clamp-3">' + esc(f.summary) + '</p></div></article>'
+        + '<ul class="lg:col-span-5 flex flex-col gap-3">' + rest.map(function (n, i) {
+          return '<li class="reveal reveal-delay-' + (i + 1) + ' card card-hover relative flex gap-4 p-3 pr-5 items-center">'
+            + '<div class="img-frame w-28 h-24 md:w-32 md:h-24 rounded-2xl shrink-0"><img data-drive="' + esc(n.image) + '" data-width="400" alt=""></div>'
+            + '<div class="min-w-0"><p class="text-xs text-slate-600"><span class="font-bold text-[#C2410C]">' + esc(n.category) + '</span>・<time datetime="' + n.date + '">' + n.date.replace(/-/g, '.') + '</time></p>'
+            + '<h3 class="mt-1 font-bold leading-snug line-clamp-2"><a href="' + esc(n.link) + '" class="stretched-link" target="_blank" rel="noopener">' + esc(n.title) + '</a></h3></div></li>';
+        }).join('') + '</ul>';
+      SG.drive.hydrate(box); SG.reveal(box);
+
+      var love = items.filter(function (n) { return n.category === '愛的故事'; });
+      var track = document.getElementById('love-track');
+      track.innerHTML = love.map(function (n) {
+        return '<li class="snap-start shrink-0 w-[80vw] sm:w-[22rem]"><article class="card card-hover relative overflow-hidden h-full flex flex-col">'
+          + '<div class="img-frame aspect-[4/3]"><img data-drive="' + esc(n.image) + '" data-width="600" alt=""></div>'
+          + '<div class="p-6 flex-1 flex flex-col"><h3 class="text-xl font-bold"><a href="' + esc(n.link) + '" class="stretched-link" target="_blank" rel="noopener">' + esc(n.title) + '</a></h3>'
+          + '<p class="mt-3 text-slate-600 line-clamp-3 font-display">「' + esc(n.summary) + '」</p></div></article></li>';
+      }).join('');
+      SG.drive.hydrate(track);
+      document.querySelectorAll('[data-scroll]').forEach(function (b) {
+        b.addEventListener('click', function () { track.scrollBy({ left: track.clientWidth * 0.8 * b.dataset.scroll, behavior: 'smooth' }); });
+      });
+
+      /* 影片：點擊後才載入 YouTube（隱私與效能） */
+      var v = videos[0];
+      if (v) {
+        var hv = document.getElementById('home-video');
+        hv.innerHTML = '<button type="button" class="group relative block w-full aspect-video rounded-[2rem] overflow-hidden bg-slate-800" aria-label="播放影片：' + esc(v.title) + '">'
+          + '<img src="https://img.youtube.com/vi/' + v.youtube + '/hqdefault.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition">'
+          + '<span class="absolute inset-0 grid place-items-center"><span class="w-20 h-20 rounded-full bg-white/95 grid place-items-center text-[#C2410C] shadow-xl group-hover:scale-110 transition">' + SG.icon('play', 'w-10 h-10') + '</span></span>'
+          + '<span class="absolute left-0 right-0 bottom-0 p-6 text-left text-white font-bold bg-gradient-to-t from-black/70">' + esc(v.title) + '</span></button>';
+        hv.querySelector('button').addEventListener('click', function () {
+          hv.innerHTML = '<div class="aspect-video rounded-[2rem] overflow-hidden"><iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/' + v.youtube + '?autoplay=1" title="' + esc(v.title) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+        });
+      }
+    });
+  });
+  </script>
+</body>
+</html>

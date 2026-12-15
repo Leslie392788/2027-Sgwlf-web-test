@@ -58,6 +58,24 @@
   SG.icon = function (name, cls) {
     return '<svg class="' + (cls || 'w-5 h-5') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ICONS[name] || '') + '</svg>';
   };
+  /* 把 <span data-icon="名稱"> 填入對應圖示 */
+  SG.icons = function (root) {
+    (root || document).querySelectorAll('[data-icon]').forEach(function (el) {
+      if (!el.innerHTML.trim()) el.innerHTML = SG.icon(el.dataset.icon, el.dataset.iconClass || 'w-5 h-5');
+    });
+  };
+  /* 複製按鈕：<button data-copy="文字"> */
+  SG.bindCopy = function (root) {
+    (root || document).querySelectorAll('[data-copy]:not([data-copy-bound])').forEach(function (b) {
+      b.dataset.copyBound = '1';
+      b.addEventListener('click', function () {
+        var label = b.textContent;
+        var done = function () { b.textContent = '已複製 ✓'; SG.a11y && SG.a11y.announce('已複製 ' + b.dataset.copy); setTimeout(function () { b.textContent = label; }, 2000); };
+        if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, function () { window.prompt('請手動複製', b.dataset.copy); });
+        else window.prompt('請手動複製', b.dataset.copy);
+      });
+    });
+  };
   SG.esc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -182,7 +200,7 @@
     }).join('');
 
     var megas = SG.NAV.map(function (n) {
-      return '<div id="mega-' + n.id + '" class="mega absolute inset-x-0 top-full" data-mega-panel="' + n.id + '">'
+      return '<div id="mega-' + n.id + '" class="mega absolute inset-x-0 top-full hidden lg:block" data-mega-panel="' + n.id + '">'
         + '<div class="max-w-7xl mx-auto px-6 pt-2"><div class="card shadow-2xl shadow-slate-900/10 p-8 grid grid-cols-12 gap-8">'
         + '<div class="col-span-3"><p class="text-sm font-bold text-[#C2410C] tracking-widest mb-2">' + n.label + '</p>'
         + '<p class="text-2xl font-bold leading-snug text-slate-800 mb-5 font-display">' + n.intro + '</p>'
@@ -418,6 +436,7 @@
     }
     SG.a11y && SG.a11y.bind();
     bindMega(); bindDrawer(); bindScroll();
+    SG.icons(); SG.bindCopy();
     SG.drive.hydrate(document);
     SG.reveal(); SG.counters();
     document.dispatchEvent(new CustomEvent('sg:ready'));

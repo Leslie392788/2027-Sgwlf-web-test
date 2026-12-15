@@ -1,0 +1,73 @@
+{
+  "_note": "首頁輪播橫幅。type=photo：照片＋文字疊加；type=image：已設計好的整張橫幅圖（例如活動海報），以完整比例顯示。image 可填 config.js 的 IMAGES 鍵名、本機路徑或 Google Drive 分享連結。alt 必須完整描述圖片上的文字。",
+  "interval": 6500,
+  "items": [
+    {
+      "type": "photo",
+      "image": "heroGroup",
+      "alt": "日照中心長輩們與照顧團隊開心合照",
+      "eyebrow": "延續 1928 年的切膚之愛",
+      "title": "愛人如己，<br>陪伴每一個<br class=\"sm:hidden\">需要被照顧的家庭",
+      "text": "長期照顧、失智症日照、家庭照顧者支持——在彰化深耕三十多年的五心級服務。",
+      "cta": [
+        {
+          "label": "尋找照護資源",
+          "href": "services.html#finder",
+          "primary": true
+        },
+        {
+          "label": "認識切膚",
+          "href": "about.html"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "image": "campaign",
+      "alt": "切膚之愛基金會 x momo「攜手築愛 讓愛進住」24小時失智團體家屋建置計畫：2026年全台失智人口將近40萬人，彰化首家失智團體家屋籌建中，邀請您與切膚之愛基金會並肩同行，為失智長輩打造安心生活的第二個家。愛心大使溫妮，掃描QR Code捐款。勸募字號：衛部救字第1151363861號",
+      "href": "donate.html#projects",
+      "bg": "#FDF1D3"
+    },
+    {
+      "type": "photo",
+      "image": "assets/img/center-lanmalie.jpg",
+      "alt": "籃瑪烈學苑以彰化扇形車庫為意象的橘色火車車廂空間",
+      "eyebrow": "失智照顧服務",
+      "title": "五家失智專責日照中心<br>像家一樣安心",
+      "text": "魏愛倫・連瑪玉・籃瑪烈・高仁愛・烈以利學苑，多數附設小規模多機能夜間住宿。",
+      "cta": [
+        {
+          "label": "查看服務據點",
+          "href": "about.html#locations",
+          "primary": true
+        },
+        {
+          "label": "日照收費標準",
+          "href": "services.html#dementia"
+        }
+      ]
+    },
+    {
+      "type": "photo",
+      "image": "svc-senior-uni",
+      "alt": "松年大學彰基分校師生在講堂的畢業合照",
+      "eyebrow": "松年大學彰基分校",
+      "title": "樂齡學習，<br>續展人生風華",
+      "text": "國內唯一具醫院背景的松年大學，55 歲以上歡迎加入。",
+      "cta": [
+        {
+          "label": "入學資訊",
+          "href": "services.html#senior-uni",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "image": "assets/img/hero-1.jpg",
+      "alt": "防詐騙提醒：切膚之愛基金會絕不會來電要求您操作ATM。接到「定期捐款異常」、「變更扣款方式」、「取消重複扣款」等電話或訊息請提高警覺：不操作ATM或網路銀行、不提供完整卡號銀行帳號驗證碼、不點擊不明連結或可疑LINE帳號。本會查證專線04-7285420分機1304、1306；反詐騙諮詢專線165",
+      "href": "about.html#contact",
+      "bg": "#3B2A1E"
+    }
+  ]
+}

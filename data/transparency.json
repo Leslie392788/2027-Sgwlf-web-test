@@ -1,0 +1,1340 @@
+{
+ "_note": "財報與勸募清單取自舊官網 report.php、fundraising.php（2026-12）。芳名錄為「遮蔽後的示意資料」，格式同舊站（年度/月份/開立日期/金額/感謝狀抬頭），正式上線需由資料庫即時查詢。driveId 留空時連到舊站原頁；改放 Google Drive 後填入檔案 ID 即可線上預覽。",
+ "reports": [
+  {
+   "year": "115",
+   "items": [
+    {
+     "title": "115年度工作計畫及經費預算",
+     "type": "工作計畫及經費預算",
+     "date": "2026-02-25",
+     "driveId": "",
+     "url": "https://www.sgwlf.org.tw/report-detail.php?Key=32"
+    }
+   ]
+  },
+  {
+   "year": "114",
+   "items": [
+    {
+     "title": "114年度工作報告及財務報表",
+     "type": "工作報告及財務報表",
+     "date": "2026-07-17",
+     "driveId": "",
+     "url": "https://www.sgwlf.org.tw/report-detail.php?Key=33"
+    },
+    {
+     "title": "114年度補助收入公開",
+     "type": "補助收入公開",
+     "date": "2026-07-17",
+     "driveId": "",
+     "url": "https://www.sgwlf.org.tw/report-detail.php?Key=35"
+    },
+    {
+     "title": "114年度工作計畫及經費預算",
+     "type": "工作計畫及經費預算",
+     "date": "2025-03-27",
+     "driveId": "",
+     "url": "https://www.sgwlf.org.tw/report-detail.php?Key=30"
+    }
+   ]
+  },
+  {
+   "year": "113",
+   "items": [
+    {
+     "title": "113年度工作報告及財務報表",
+     "type": "工作報告及財務報表",
+     "date": "2025-06-30",
+     "driveId": "",
+     "url": "https://www.sgwlf.org.tw/report-detail.php?Key=31"
+    },
+    {
+     "title": "113年度補助收入公開",
+     "type": "補助收入公開",
+     "date": "2025-06-30",
+     "driveId": "",
+     "url": "https://www.sgwlf.org.tw/report-detail.php?Key=34"
+    },
+    {
+     "title": "113年度工作計畫及經費預算",
+     "type": "工作計畫及經費預算",
+     "date": "2024-03-29",
+     "driveId": "",
+     "url": "https://www.sgwlf.org.tw/report-detail.php?Key=28"
+    }
+   ]
+  },
+  {
+   "year": "112",
+   "items": [
+    {
+     "title": "112年度工作報告及財務報表",
+     "type": "工作報告及財務報表",
+     "date": "2024-06-20",
+     "driveId": "",
+     "url": "https://www.sgwlf.org.tw/report-detail.php?Key=29"
+    },
+    {
+     "title": "112年度補助收入公開",
+     "type": "補助收入公開",
+     "date": "2024-03-19",
+     "driveId": "",
+     "url": "https://www.sgwlf.org.tw/report-detail.php?Key=27"
+    },
+    {
+     "title": "112年度工作計畫及經費預算",
+     "type": "工作計畫及經費預算",
+     "date": "2023-02-15",
+     "driveId": "",
+     "url": "https://www.sgwlf.org.tw/report-detail.php?Key=23"
+    }
+   ]
+  }
+ ],
+ "campaigns": [
+  {
+   "date": "2026-12-01",
+   "title": "「2026-2027與愛同行，創建友善好厝邊」複合型全人照護園區籌建計畫",
+   "permit": "衛部救字第1151363861號",
+   "status": "進行中",
+   "url": "https://www.sgwlf.org.tw/fundraising.php?cID=3"
+  },
+  {
+   "date": "2026-07-22",
+   "title": "「2026分享愛，愛分享」弱勢個案物資及服務經費計畫",
+   "permit": "（文號待填入）",
+   "status": "進行中",
+   "url": "https://www.sgwlf.org.tw/fundraising.php?cID=3"
+  },
+  {
+   "date": "2026-06-10",
+   "title": "『與失智同行，凝聚愛的最後一哩路』籌建失智症團體家屋－財物使用計畫變更公告",
+   "permit": "（文號待填入）",
+   "status": "公告",
+   "url": "https://www.sgwlf.org.tw/fundraising.php?cID=3"
+  },
+  {
+   "date": "2026-01-30",
+   "title": "114年度捐贈（獎補助）明細表",
+   "permit": "—",
+   "status": "徵信",
+   "url": "https://www.sgwlf.org.tw/fundraising.php?cID=3"
+  },
+  {
+   "date": "2025-10-13",
+   "title": "「2025與愛同行，創建友善好厝邊」複合型全人照護園區籌建計畫",
+   "permit": "（文號待填入）",
+   "status": "已結案",
+   "url": "https://www.sgwlf.org.tw/fundraising.php?cID=3"
+  },
+  {
+   "date": "2025-07-01",
+   "title": "「2025分享愛，愛分享」弱勢個案物資及服務經費計畫",
+   "permit": "（文號待填入）",
+   "status": "已結案",
+   "url": "https://www.sgwlf.org.tw/fundraising.php?cID=3"
+  },
+  {
+   "date": "2024-09-23",
+   "title": "「2024與愛同行，創建友善好厝邊」複合型全人照護園區勸募計畫",
+   "permit": "（文號待填入）",
+   "status": "已結案",
+   "url": "https://www.sgwlf.org.tw/fundraising.php?cID=3"
+  },
+  {
+   "date": "2024-06-10",
+   "title": "「2024分享愛，愛分享」弱勢個案物資及服務經費勸募計畫",
+   "permit": "（文號待填入）",
+   "status": "已結案",
+   "url": "https://www.sgwlf.org.tw/fundraising.php?cID=3"
+  },
+  {
+   "date": "2024-05-31",
+   "title": "「2023分享愛，愛分享」弱勢個案物資及服務經費勸募計畫",
+   "permit": "（文號待填入）",
+   "status": "已結案",
+   "url": "https://www.sgwlf.org.tw/fundraising.php?cID=3"
+  }
+ ],
+ "donorsSample": [
+  {
+   "year": 2026,
+   "month": 11,
+   "date": "1151127",
+   "amount": 100,
+   "name": "江○華"
+  },
+  {
+   "year": 2026,
+   "month": 11,
+   "date": "1151117",
+   "amount": 10000,
+   "name": "莊○華"
+  },
+  {
+   "year": 2026,
+   "month": 11,
+   "date": "1151114",
+   "amount": 100,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 11,
+   "date": "1151114",
+   "amount": 1000,
+   "name": "邱○美"
+  },
+  {
+   "year": 2026,
+   "month": 11,
+   "date": "1151104",
+   "amount": 1200,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 11,
+   "date": "1151119",
+   "amount": 1200,
+   "name": "余○華"
+  },
+  {
+   "year": 2026,
+   "month": 11,
+   "date": "1151128",
+   "amount": 1000,
+   "name": "郭○華"
+  },
+  {
+   "year": 2026,
+   "month": 10,
+   "date": "1151018",
+   "amount": 200,
+   "name": "○○企業股份有限公司"
+  },
+  {
+   "year": 2026,
+   "month": 10,
+   "date": "1151018",
+   "amount": 500,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 10,
+   "date": "1151019",
+   "amount": 1200,
+   "name": "鄭○珍"
+  },
+  {
+   "year": 2026,
+   "month": 10,
+   "date": "1151023",
+   "amount": 1000,
+   "name": "莊○珍"
+  },
+  {
+   "year": 2026,
+   "month": 10,
+   "date": "1151020",
+   "amount": 100,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 10,
+   "date": "1151018",
+   "amount": 1500,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 9,
+   "date": "1150910",
+   "amount": 500,
+   "name": "高○俊"
+  },
+  {
+   "year": 2026,
+   "month": 9,
+   "date": "1150923",
+   "amount": 200,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 9,
+   "date": "1150916",
+   "amount": 1000,
+   "name": "王○芳"
+  },
+  {
+   "year": 2026,
+   "month": 9,
+   "date": "1150920",
+   "amount": 500,
+   "name": "翁○俊"
+  },
+  {
+   "year": 2026,
+   "month": 9,
+   "date": "1150906",
+   "amount": 600,
+   "name": "劉○淑"
+  },
+  {
+   "year": 2026,
+   "month": 9,
+   "date": "1150902",
+   "amount": 600,
+   "name": "楊○傑"
+  },
+  {
+   "year": 2026,
+   "month": 9,
+   "date": "1150926",
+   "amount": 1200,
+   "name": "李○君"
+  },
+  {
+   "year": 2026,
+   "month": 9,
+   "date": "1150912",
+   "amount": 2000,
+   "name": "周○英"
+  },
+  {
+   "year": 2026,
+   "month": 8,
+   "date": "1150827",
+   "amount": 100,
+   "name": "宋○俊"
+  },
+  {
+   "year": 2026,
+   "month": 8,
+   "date": "1150816",
+   "amount": 500,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 8,
+   "date": "1150823",
+   "amount": 2000,
+   "name": "李○華"
+  },
+  {
+   "year": 2026,
+   "month": 8,
+   "date": "1150822",
+   "amount": 1200,
+   "name": "○○企業股份有限公司"
+  },
+  {
+   "year": 2026,
+   "month": 8,
+   "date": "1150822",
+   "amount": 10000,
+   "name": "賴○惠"
+  },
+  {
+   "year": 2026,
+   "month": 8,
+   "date": "1150820",
+   "amount": 200,
+   "name": "高○豪"
+  },
+  {
+   "year": 2026,
+   "month": 8,
+   "date": "1150807",
+   "amount": 100,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 8,
+   "date": "1150813",
+   "amount": 600,
+   "name": "蔡○文"
+  },
+  {
+   "year": 2026,
+   "month": 8,
+   "date": "1150815",
+   "amount": 200,
+   "name": "簡○美"
+  },
+  {
+   "year": 2026,
+   "month": 7,
+   "date": "1150718",
+   "amount": 5000,
+   "name": "蔡○婷"
+  },
+  {
+   "year": 2026,
+   "month": 7,
+   "date": "1150712",
+   "amount": 600,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 7,
+   "date": "1150703",
+   "amount": 200,
+   "name": "呂○文"
+  },
+  {
+   "year": 2026,
+   "month": 7,
+   "date": "1150722",
+   "amount": 300,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 7,
+   "date": "1150727",
+   "amount": 1000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 7,
+   "date": "1150705",
+   "amount": 100,
+   "name": "曾○芳"
+  },
+  {
+   "year": 2026,
+   "month": 7,
+   "date": "1150723",
+   "amount": 200,
+   "name": "莊○英"
+  },
+  {
+   "year": 2026,
+   "month": 7,
+   "date": "1150728",
+   "amount": 1000,
+   "name": "沈○華"
+  },
+  {
+   "year": 2026,
+   "month": 6,
+   "date": "1150616",
+   "amount": 100,
+   "name": "江○惠"
+  },
+  {
+   "year": 2026,
+   "month": 6,
+   "date": "1150607",
+   "amount": 100,
+   "name": "張○志"
+  },
+  {
+   "year": 2026,
+   "month": 6,
+   "date": "1150602",
+   "amount": 1200,
+   "name": "劉○英"
+  },
+  {
+   "year": 2026,
+   "month": 6,
+   "date": "1150605",
+   "amount": 1200,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 6,
+   "date": "1150628",
+   "amount": 100,
+   "name": "莊○明"
+  },
+  {
+   "year": 2026,
+   "month": 6,
+   "date": "1150605",
+   "amount": 600,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 6,
+   "date": "1150604",
+   "amount": 1000,
+   "name": "蘇○豪"
+  },
+  {
+   "year": 2026,
+   "month": 6,
+   "date": "1150615",
+   "amount": 1000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 6,
+   "date": "1150604",
+   "amount": 200,
+   "name": "徐○美"
+  },
+  {
+   "year": 2026,
+   "month": 5,
+   "date": "1150501",
+   "amount": 1000,
+   "name": "潘○宏"
+  },
+  {
+   "year": 2026,
+   "month": 5,
+   "date": "1150512",
+   "amount": 1000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 5,
+   "date": "1150501",
+   "amount": 1000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 5,
+   "date": "1150528",
+   "amount": 2000,
+   "name": "徐○美"
+  },
+  {
+   "year": 2026,
+   "month": 5,
+   "date": "1150506",
+   "amount": 500,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 5,
+   "date": "1150525",
+   "amount": 1000,
+   "name": "郭○君"
+  },
+  {
+   "year": 2026,
+   "month": 5,
+   "date": "1150526",
+   "amount": 1200,
+   "name": "余○文"
+  },
+  {
+   "year": 2026,
+   "month": 4,
+   "date": "1150426",
+   "amount": 2000,
+   "name": "方○惠"
+  },
+  {
+   "year": 2026,
+   "month": 4,
+   "date": "1150416",
+   "amount": 1000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 4,
+   "date": "1150409",
+   "amount": 3000,
+   "name": "林○明"
+  },
+  {
+   "year": 2026,
+   "month": 4,
+   "date": "1150426",
+   "amount": 1000,
+   "name": "謝○豪"
+  },
+  {
+   "year": 2026,
+   "month": 4,
+   "date": "1150408",
+   "amount": 100,
+   "name": "蘇○豪"
+  },
+  {
+   "year": 2026,
+   "month": 4,
+   "date": "1150407",
+   "amount": 1000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 3,
+   "date": "1150320",
+   "amount": 1200,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 3,
+   "date": "1150321",
+   "amount": 3000,
+   "name": "潘○豪"
+  },
+  {
+   "year": 2026,
+   "month": 3,
+   "date": "1150304",
+   "amount": 1500,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 3,
+   "date": "1150306",
+   "amount": 1000,
+   "name": "范○志"
+  },
+  {
+   "year": 2026,
+   "month": 3,
+   "date": "1150326",
+   "amount": 100,
+   "name": "余○英"
+  },
+  {
+   "year": 2026,
+   "month": 3,
+   "date": "1150313",
+   "amount": 1000,
+   "name": "翁○惠"
+  },
+  {
+   "year": 2026,
+   "month": 3,
+   "date": "1150305",
+   "amount": 200,
+   "name": "王○宏"
+  },
+  {
+   "year": 2026,
+   "month": 2,
+   "date": "1150215",
+   "amount": 10000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 2,
+   "date": "1150212",
+   "amount": 1500,
+   "name": "楊○傑"
+  },
+  {
+   "year": 2026,
+   "month": 2,
+   "date": "1150205",
+   "amount": 1000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 2,
+   "date": "1150224",
+   "amount": 3000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 2,
+   "date": "1150228",
+   "amount": 600,
+   "name": "鍾○玲"
+  },
+  {
+   "year": 2026,
+   "month": 1,
+   "date": "1150107",
+   "amount": 500,
+   "name": "洪○明"
+  },
+  {
+   "year": 2026,
+   "month": 1,
+   "date": "1150125",
+   "amount": 300,
+   "name": "○○企業股份有限公司"
+  },
+  {
+   "year": 2026,
+   "month": 1,
+   "date": "1150127",
+   "amount": 600,
+   "name": "曾○君"
+  },
+  {
+   "year": 2026,
+   "month": 1,
+   "date": "1150124",
+   "amount": 10000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2026,
+   "month": 1,
+   "date": "1150127",
+   "amount": 600,
+   "name": "高○淑"
+  },
+  {
+   "year": 2026,
+   "month": 1,
+   "date": "1150105",
+   "amount": 1000,
+   "name": "朱○玲"
+  },
+  {
+   "year": 2025,
+   "month": 12,
+   "date": "1141201",
+   "amount": 1200,
+   "name": "羅○宏"
+  },
+  {
+   "year": 2025,
+   "month": 12,
+   "date": "1141216",
+   "amount": 200,
+   "name": "楊○宏"
+  },
+  {
+   "year": 2025,
+   "month": 12,
+   "date": "1141211",
+   "amount": 100,
+   "name": "劉○君"
+  },
+  {
+   "year": 2025,
+   "month": 12,
+   "date": "1141226",
+   "amount": 1000,
+   "name": "鍾○君"
+  },
+  {
+   "year": 2025,
+   "month": 12,
+   "date": "1141207",
+   "amount": 300,
+   "name": "游○華"
+  },
+  {
+   "year": 2025,
+   "month": 12,
+   "date": "1141204",
+   "amount": 3000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 12,
+   "date": "1141203",
+   "amount": 3000,
+   "name": "游○明"
+  },
+  {
+   "year": 2025,
+   "month": 12,
+   "date": "1141217",
+   "amount": 1200,
+   "name": "沈○淑"
+  },
+  {
+   "year": 2025,
+   "month": 12,
+   "date": "1141215",
+   "amount": 500,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 11,
+   "date": "1141123",
+   "amount": 300,
+   "name": "潘○淑"
+  },
+  {
+   "year": 2025,
+   "month": 11,
+   "date": "1141107",
+   "amount": 10000,
+   "name": "曾○君"
+  },
+  {
+   "year": 2025,
+   "month": 11,
+   "date": "1141113",
+   "amount": 100,
+   "name": "蔡○婷"
+  },
+  {
+   "year": 2025,
+   "month": 11,
+   "date": "1141103",
+   "amount": 600,
+   "name": "李○文"
+  },
+  {
+   "year": 2025,
+   "month": 11,
+   "date": "1141126",
+   "amount": 500,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 11,
+   "date": "1141105",
+   "amount": 3000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 11,
+   "date": "1141109",
+   "amount": 200,
+   "name": "趙○豪"
+  },
+  {
+   "year": 2025,
+   "month": 11,
+   "date": "1141104",
+   "amount": 2000,
+   "name": "高○文"
+  },
+  {
+   "year": 2025,
+   "month": 11,
+   "date": "1141127",
+   "amount": 1500,
+   "name": "簡○宏"
+  },
+  {
+   "year": 2025,
+   "month": 10,
+   "date": "1141017",
+   "amount": 600,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 10,
+   "date": "1141011",
+   "amount": 500,
+   "name": "何○志"
+  },
+  {
+   "year": 2025,
+   "month": 10,
+   "date": "1141001",
+   "amount": 500,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 10,
+   "date": "1141001",
+   "amount": 2000,
+   "name": "高○俊"
+  },
+  {
+   "year": 2025,
+   "month": 10,
+   "date": "1141003",
+   "amount": 1000,
+   "name": "鍾○芳"
+  },
+  {
+   "year": 2025,
+   "month": 10,
+   "date": "1141026",
+   "amount": 10000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 9,
+   "date": "1140909",
+   "amount": 500,
+   "name": "吳○美"
+  },
+  {
+   "year": 2025,
+   "month": 9,
+   "date": "1140906",
+   "amount": 3000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 9,
+   "date": "1140927",
+   "amount": 200,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 9,
+   "date": "1140905",
+   "amount": 600,
+   "name": "梁○雅"
+  },
+  {
+   "year": 2025,
+   "month": 9,
+   "date": "1140911",
+   "amount": 2000,
+   "name": "朱○傑"
+  },
+  {
+   "year": 2025,
+   "month": 9,
+   "date": "1140926",
+   "amount": 100,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 8,
+   "date": "1140821",
+   "amount": 100,
+   "name": "李○雅"
+  },
+  {
+   "year": 2025,
+   "month": 8,
+   "date": "1140803",
+   "amount": 500,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 8,
+   "date": "1140828",
+   "amount": 500,
+   "name": "郭○美"
+  },
+  {
+   "year": 2025,
+   "month": 8,
+   "date": "1140811",
+   "amount": 100,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 8,
+   "date": "1140805",
+   "amount": 1200,
+   "name": "何○雅"
+  },
+  {
+   "year": 2025,
+   "month": 8,
+   "date": "1140808",
+   "amount": 2000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 7,
+   "date": "1140707",
+   "amount": 200,
+   "name": "曾○華"
+  },
+  {
+   "year": 2025,
+   "month": 7,
+   "date": "1140725",
+   "amount": 1000,
+   "name": "余○芳"
+  },
+  {
+   "year": 2025,
+   "month": 7,
+   "date": "1140717",
+   "amount": 1000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 7,
+   "date": "1140701",
+   "amount": 3000,
+   "name": "廖○豪"
+  },
+  {
+   "year": 2025,
+   "month": 7,
+   "date": "1140724",
+   "amount": 100,
+   "name": "黃○明"
+  },
+  {
+   "year": 2025,
+   "month": 6,
+   "date": "1140608",
+   "amount": 1000,
+   "name": "謝○淑"
+  },
+  {
+   "year": 2025,
+   "month": 6,
+   "date": "1140616",
+   "amount": 1500,
+   "name": "吳○婷"
+  },
+  {
+   "year": 2025,
+   "month": 6,
+   "date": "1140623",
+   "amount": 500,
+   "name": "江○淑"
+  },
+  {
+   "year": 2025,
+   "month": 6,
+   "date": "1140611",
+   "amount": 300,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 6,
+   "date": "1140623",
+   "amount": 10000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 6,
+   "date": "1140602",
+   "amount": 500,
+   "name": "蔡○惠"
+  },
+  {
+   "year": 2025,
+   "month": 6,
+   "date": "1140624",
+   "amount": 1500,
+   "name": "陳○美"
+  },
+  {
+   "year": 2025,
+   "month": 6,
+   "date": "1140603",
+   "amount": 100,
+   "name": "蕭○宏"
+  },
+  {
+   "year": 2025,
+   "month": 6,
+   "date": "1140610",
+   "amount": 1500,
+   "name": "呂○淑"
+  },
+  {
+   "year": 2025,
+   "month": 5,
+   "date": "1140502",
+   "amount": 500,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 5,
+   "date": "1140501",
+   "amount": 1000,
+   "name": "許○雅"
+  },
+  {
+   "year": 2025,
+   "month": 5,
+   "date": "1140518",
+   "amount": 500,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 5,
+   "date": "1140510",
+   "amount": 100,
+   "name": "○○企業股份有限公司"
+  },
+  {
+   "year": 2025,
+   "month": 5,
+   "date": "1140501",
+   "amount": 200,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 5,
+   "date": "1140517",
+   "amount": 500,
+   "name": "王○傑"
+  },
+  {
+   "year": 2025,
+   "month": 5,
+   "date": "1140501",
+   "amount": 3000,
+   "name": "邱○淑"
+  },
+  {
+   "year": 2025,
+   "month": 5,
+   "date": "1140503",
+   "amount": 5000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 5,
+   "date": "1140502",
+   "amount": 1200,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 4,
+   "date": "1140421",
+   "amount": 500,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 4,
+   "date": "1140417",
+   "amount": 1200,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 4,
+   "date": "1140411",
+   "amount": 3000,
+   "name": "楊○惠"
+  },
+  {
+   "year": 2025,
+   "month": 4,
+   "date": "1140424",
+   "amount": 500,
+   "name": "簡○玲"
+  },
+  {
+   "year": 2025,
+   "month": 4,
+   "date": "1140427",
+   "amount": 5000,
+   "name": "楊○華"
+  },
+  {
+   "year": 2025,
+   "month": 4,
+   "date": "1140423",
+   "amount": 2000,
+   "name": "朱○婷"
+  },
+  {
+   "year": 2025,
+   "month": 4,
+   "date": "1140417",
+   "amount": 3000,
+   "name": "蔡○淑"
+  },
+  {
+   "year": 2025,
+   "month": 4,
+   "date": "1140422",
+   "amount": 5000,
+   "name": "方○明"
+  },
+  {
+   "year": 2025,
+   "month": 3,
+   "date": "1140301",
+   "amount": 100,
+   "name": "柯○文"
+  },
+  {
+   "year": 2025,
+   "month": 3,
+   "date": "1140312",
+   "amount": 1500,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 3,
+   "date": "1140302",
+   "amount": 1000,
+   "name": "呂○俊"
+  },
+  {
+   "year": 2025,
+   "month": 3,
+   "date": "1140308",
+   "amount": 1500,
+   "name": "余○君"
+  },
+  {
+   "year": 2025,
+   "month": 3,
+   "date": "1140303",
+   "amount": 3000,
+   "name": "陳○俊"
+  },
+  {
+   "year": 2025,
+   "month": 3,
+   "date": "1140322",
+   "amount": 100,
+   "name": "朱○君"
+  },
+  {
+   "year": 2025,
+   "month": 3,
+   "date": "1140326",
+   "amount": 500,
+   "name": "魏○傑"
+  },
+  {
+   "year": 2025,
+   "month": 3,
+   "date": "1140308",
+   "amount": 500,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 3,
+   "date": "1140321",
+   "amount": 2000,
+   "name": "洪○文"
+  },
+  {
+   "year": 2025,
+   "month": 2,
+   "date": "1140222",
+   "amount": 1000,
+   "name": "呂○美"
+  },
+  {
+   "year": 2025,
+   "month": 2,
+   "date": "1140220",
+   "amount": 100,
+   "name": "○○企業股份有限公司"
+  },
+  {
+   "year": 2025,
+   "month": 2,
+   "date": "1140205",
+   "amount": 1200,
+   "name": "謝○美"
+  },
+  {
+   "year": 2025,
+   "month": 2,
+   "date": "1140219",
+   "amount": 1200,
+   "name": "趙○芳"
+  },
+  {
+   "year": 2025,
+   "month": 2,
+   "date": "1140202",
+   "amount": 1000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 2,
+   "date": "1140207",
+   "amount": 2000,
+   "name": "梁○珍"
+  },
+  {
+   "year": 2025,
+   "month": 2,
+   "date": "1140215",
+   "amount": 500,
+   "name": "賴○淑"
+  },
+  {
+   "year": 2025,
+   "month": 2,
+   "date": "1140218",
+   "amount": 10000,
+   "name": "戴○珍"
+  },
+  {
+   "year": 2025,
+   "month": 1,
+   "date": "1140116",
+   "amount": 100,
+   "name": "○○企業股份有限公司"
+  },
+  {
+   "year": 2025,
+   "month": 1,
+   "date": "1140103",
+   "amount": 1000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 1,
+   "date": "1140107",
+   "amount": 600,
+   "name": "羅○雅"
+  },
+  {
+   "year": 2025,
+   "month": 1,
+   "date": "1140103",
+   "amount": 1200,
+   "name": "洪○美"
+  },
+  {
+   "year": 2025,
+   "month": 1,
+   "date": "1140109",
+   "amount": 1000,
+   "name": "善心人士"
+  },
+  {
+   "year": 2025,
+   "month": 1,
+   "date": "1140104",
+   "amount": 500,
+   "name": "蔡○淑"
+  }
+ ],
+ "inKindUrl": "https://www.sgwlf.org.tw/donation-qa.php",
+ "donorsUrl": "https://www.sgwlf.org.tw/donation-info.php"
+}

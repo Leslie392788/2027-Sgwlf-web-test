@@ -1,3 +1,6 @@
+/* 圖層順序與 Tailwind v4 相同：自訂元件放在 components 層，Tailwind 工具類別（utilities）永遠可以覆蓋它們 */
+@layer theme, base, components, utilities;
+
 /* =====================================================================
  * 切膚之愛基金會 新世代官網原型：自訂樣式
  * 色彩規範見 CLAUDE.md 第 2 節；對比度修正見第 5.1 節
@@ -13,6 +16,8 @@
   --ink-2: #475569;
   --header-h: 0px;         /* 由 components.js 依實際頁首高度設定 */
 }
+
+@layer components {
 
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); -webkit-text-size-adjust: 100%; }
 body {
@@ -217,3 +222,32 @@ details.acc[open] .acc-icon { transform: rotate(45deg); }
   body { padding: 0 !important; background: #fff; }
   .reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* ---------- 首頁輪播橫幅 ---------- */
+#banner .slide { opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 0s linear 1s; }
+#banner .slide.is-active { opacity: 1; visibility: visible; transition: opacity 1s ease; z-index: 1; }
+#banner .slide .kb { transform: scale(1.08); transition: transform 8s ease-out; }
+#banner .slide.is-active .kb { transform: scale(1); }
+#banner .slide .slide-in { opacity: 0; transform: translateY(20px); transition: opacity .7s, transform .7s cubic-bezier(.2,.8,.2,1); }
+#banner .slide.is-active .slide-in { opacity: 1; transform: none; }
+#banner .slide.is-active .slide-in:nth-child(2) { transition-delay: .12s; }
+#banner .slide.is-active .slide-in:nth-child(3) { transition-delay: .24s; }
+#banner .slide.is-active .slide-in:nth-child(4) { transition-delay: .36s; }
+#banner .dot[aria-current="true"] .dot-fill { width: 100%; }
+#banner-track { touch-action: pan-y; }
+.hc #banner .slide { background: #000 !important; }
+
+/* ---------- 橫幅下方圖示選單 ---------- */
+.qm { display: flex; flex-direction: column; align-items: center; gap: .55rem; padding: .9rem .25rem; border-radius: 1.25rem; font-weight: 700; font-size: .92rem; color: var(--ink); text-align: center; transition: background-color .2s, color .2s; }
+.qm:hover { background: var(--tint); color: var(--brand-ink); }
+.qm-i { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; border-radius: 1.1rem; background: var(--tint); color: var(--brand-ink); transition: transform .25s, background-color .25s, color .25s; }
+.qm:hover .qm-i { transform: translateY(-3px); background: var(--brand-ink); color: #fff; }
+@media (min-width: 768px) { .qm { font-size: 1rem; padding: 1.1rem .5rem; } .qm-i { width: 3.75rem; height: 3.75rem; } }
+
+/* 雙軌入口連結 */
+.track-link { display: flex; align-items: center; min-height: 44px; padding: .4rem .9rem; border-radius: .9rem; background: var(--canvas); border: 1px solid var(--line); font-weight: 600; transition: all .2s; }
+.track-link:hover { border-color: var(--brand); color: var(--brand-ink); background: var(--tint); }
+.track-link-dark { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.15); color: #fff; }
+.track-link-dark:hover { background: #fff; color: var(--ink); }
+
+} /* end @layer components */
