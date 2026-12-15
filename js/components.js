@@ -88,7 +88,6 @@
   SG.NAV = [
     {
       id: 'about', label: '認識切膚', href: 'about.html',
-      intro: '1928 年的一次植皮手術，延續成為近百年的照顧行動。',
       groups: [
         { title: '關於我們', links: [
           ['切膚之愛事蹟', 'about.html#story'], ['宗旨・願景・使命', 'about.html#mission'],
@@ -96,11 +95,9 @@
         { title: '找到我們', links: [
           ['服務據點地圖', 'about.html#locations'], ['聯絡我們', 'about.html#contact'] ] },
       ],
-      feature: { title: '切膚之愛的故事', text: '蘭大衛醫師與連瑪玉女士', href: 'about.html#story', img: 'story' },
     },
     {
       id: 'services', label: '服務項目', href: 'services.html',
-      intro: '從長照、失智照顧到癌友與身障者支持，陪伴每一個家庭。',
       groups: [
         { title: '長照與失智', links: [
           ['長照服務', 'services.html#longterm'], ['失智照顧・日照中心', 'services.html#dementia'],
@@ -111,11 +108,9 @@
         { title: '學習與培育', links: [
           ['松年大學彰基分校', 'services.html#senior-uni'], ['切膚之愛獎學金', 'services.html#scholarship'] ] },
       ],
-      feature: { title: '失智照顧服務', text: '五家純失智專責日照中心，陪長輩延緩退化', href: 'services.html#dementia', img: 'svc-dementia' },
     },
     {
       id: 'news', label: '最新動態', href: 'news.html',
-      intro: '公告、活動、媒體報導與愛的故事，一站看完。',
       groups: [
         { title: '動態', links: [
           ['最新公告', 'news.html?cat=最新公告'], ['活動花絮', 'news.html?cat=活動花絮'],
@@ -124,11 +119,9 @@
           ['愛的故事', 'news.html?cat=愛的故事'],
           ['影音專區', 'news.html#videos'] ] },
       ],
-      feature: { title: '愛的故事', text: '照顧路上的真實陪伴', href: 'news.html?cat=愛的故事', img: 'volunteer' },
     },
     {
       id: 'donate', label: '捐款與參與', href: 'donate.html',
-      intro: '每一份支持，都讓照顧走得更遠。',
       groups: [
         { title: '捐款', links: [
           ['捐款試算', 'donate.html#calculator'], ['捐款方式', 'donate.html#channels'],
@@ -137,11 +130,9 @@
           ['志工招募', 'donate.html#volunteer'], ['員工招募', 'donate.html#jobs'],
           ['愛心購物', 'donate.html#shop'] ] },
       ],
-      feature: { title: '複合型全人照護園區', text: '彰化首家 24 小時失智團體家屋', href: 'donate.html#projects', img: 'donate' },
     },
     {
       id: 'transparency', label: '公開徵信', href: 'transparency.html',
-      intro: '每一筆善款都清楚交代，這是我們對您的承諾。',
       groups: [
         { title: '徵信', links: [
           ['捐款芳名錄查詢', 'transparency.html#donors'], ['實物捐贈芳名錄', 'transparency.html#in-kind'],
@@ -150,7 +141,6 @@
           ['年度工作報告與財報', 'transparency.html#reports'], ['隱私權宣告', 'transparency.html#privacy'],
           ['資訊安全政策', 'transparency.html#security'] ] },
       ],
-      feature: { title: '年度財務報告', text: '工作報告・財務報表・補助收入公開', href: 'transparency.html#reports', img: 'founder' },
     },
   ];
 
@@ -174,39 +164,26 @@
     var tools =
       '<a href="transparency.html#donors" class="hidden md:inline-flex h-11 items-center gap-1.5 px-3 rounded-full font-bold text-[0.95rem] text-slate-700 whitespace-nowrap hover:bg-orange-50 hover:text-[#B45309]" title="捐款芳名錄查詢">' + SG.icon('list', 'w-5 h-5') + '<span class="max-xl:sr-only">芳名錄查詢</span></a>';
 
+    /* 主選單（對標暨大：Logo 列下方置中一排分類，滑過出現橘色膠囊並展開子選單） */
     var links = SG.NAV.map(function (n) {
       var cur = n.id === page;
-      return '<li><button type="button" class="nav-link h-[72px] px-2.5 xl:px-4 inline-flex items-center gap-1 whitespace-nowrap font-bold text-base xl:text-[1.05rem] text-slate-800 hover:text-[#B45309]" '
-        + 'aria-expanded="false" aria-controls="mega-' + n.id + '" data-mega="' + n.id + '"' + (cur ? ' aria-current="page"' : '') + '>'
-        + n.label + SG.icon('chevron', 'w-4 h-4 transition-transform') + '</button></li>';
-    }).join('');
-
-    var megas = SG.NAV.map(function (n) {
-      return '<div id="mega-' + n.id + '" class="mega absolute inset-x-0 top-full hidden lg:block" data-mega-panel="' + n.id + '">'
-        + '<div class="max-w-7xl mx-auto px-6 pt-2"><div class="card shadow-2xl shadow-slate-900/10 p-8 grid grid-cols-12 gap-8">'
-        + '<div class="col-span-3"><p class="text-sm font-bold text-[#B45309] tracking-widest mb-2">' + n.label + '</p>'
-        + '<p class="text-2xl font-bold leading-snug text-slate-800 mb-5 font-display">' + n.intro + '</p>'
-        + '<a href="' + n.href + '" class="btn btn-ghost !min-h-[44px] text-sm">前往' + n.label + SG.icon('arrow', 'w-4 h-4') + '</a></div>'
-        + '<div class="col-span-5 grid grid-cols-' + Math.min(n.groups.length, 3) + ' gap-6">'
-        + n.groups.map(function (g) {
-          return '<div><p class="text-xs font-bold text-slate-600 tracking-widest mb-3">' + g.title + '</p><ul class="space-y-1">'
-            + g.links.map(function (l) {
-              return '<li><a href="' + l[1] + '" class="group flex items-center justify-between gap-2 py-2 px-3 -mx-3 rounded-xl text-slate-800 font-medium hover:bg-orange-50 hover:text-[#B45309]">'
-                + l[0] + '<span class="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition">' + SG.icon('arrow', 'w-4 h-4') + '</span></a></li>';
-            }).join('') + '</ul></div>';
-        }).join('') + '</div>'
-        + '<a href="' + n.feature.href + '" class="col-span-4 group relative rounded-2xl overflow-hidden min-h-[200px] block">'
-        + '<div class="img-frame absolute inset-0"><img data-drive="' + n.feature.img + '" data-width="800" alt="' + n.feature.title + '" sizes="400px"></div>'
-        + '<div class="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/20 to-transparent"></div>'
-        + '<div class="absolute bottom-0 p-5 text-white"><p class="font-bold text-lg">' + n.feature.title + '</p><p class="text-sm text-white/85">' + n.feature.text + '</p></div></a>'
-        + '</div></div></div>';
+      var subs = n.groups.reduce(function (a, g) { return a.concat(g.links); }, []);
+      return '<li class="nav-item relative' + (cur ? ' is-current' : '') + '" data-nav-item>'
+        + '<div class="nav-pill">'
+        + '<a href="' + n.href + '" class="nav-top"' + (cur ? ' aria-current="page"' : '') + '>' + n.label + '</a>'
+        + '<button type="button" class="nav-caret" aria-expanded="false" aria-controls="drop-' + n.id + '" aria-label="展開' + n.label + '子選單">' + SG.icon('chevron', 'w-4 h-4') + '</button>'
+        + '</div>'
+        + '<div id="drop-' + n.id + '" class="nav-drop"><ul>'
+        + subs.map(function (l) {
+          return '<li><a href="' + l[1] + '">' + l[0] + SG.icon('arrow', 'w-4 h-4 nav-drop-arrow') + '</a></li>';
+        }).join('')
+        + '</ul></div></li>';
     }).join('');
 
     var mainbar =
       '<div class="relative"><a href="#U" id="U" accesskey="U" class="sg-accesskey absolute left-1 top-1 z-10 text-sm" title="上方功能區塊">:::</a>'
       + '<div class="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between gap-4 h-[72px] md:h-[88px]">'
       + logo()
-      + '<nav aria-label="主選單" class="hidden lg:block shrink-0"><ul class="flex items-center">' + links + '</ul></nav>'
       + '<div class="flex items-center gap-2 shrink-0">'
       + tools
       /* 子頁面顯示「首頁」按鈕（首頁本身不顯示） */
@@ -216,7 +193,8 @@
       + '<a href="news.html#search" class="w-11 h-11 grid place-items-center rounded-full hover:bg-orange-50 hover:text-[#B45309]" aria-label="搜尋網站內容">' + SG.icon('search') + '</a>'
       + '<a href="donate.html" class="btn btn-primary !min-h-[44px] !px-5 hidden sm:inline-flex whitespace-nowrap">' + SG.icon('heart', 'w-4 h-4') + '立即支持</a>'
       + '<button type="button" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-full bg-white border border-stone-200 hover:border-[#E98725] hover:text-[#B45309]" aria-label="開啟網站選單" aria-expanded="false" aria-controls="sg-drawer" data-drawer-open>' + SG.icon('menu') + '</button>'
-      + '</div></div>' + megas + '</div>';
+      + '</div></div></div>'
+      + '<nav aria-label="主選單" class="sg-mainnav hidden lg:block"><ul class="max-w-7xl mx-auto px-6 flex items-center justify-center gap-1 xl:gap-3 h-14">' + links + '</ul></nav>';
 
     var drawer =
       '<div class="drawer-backdrop fixed inset-0 bg-slate-900/40 z-[60] lg:hidden" data-drawer-close></div>'
@@ -296,41 +274,28 @@
   }
 
   /* ---------------- 互動綁定 ---------------- */
-  function bindMega() {
-    var buttons = document.querySelectorAll('[data-mega]');
-    var openId = null, closeTimer = null;
-    function set(id) {
-      openId = id;
-      buttons.forEach(function (b) {
-        var on = b.dataset.mega === id;
-        b.setAttribute('aria-expanded', String(on));
-        b.querySelector('svg').style.transform = on ? 'rotate(180deg)' : '';
+  function bindNav() {
+    var items = [].slice.call(document.querySelectorAll('[data-nav-item]'));
+    if (!items.length) return;
+    var hover = matchMedia('(hover:hover)');
+    var set = function (item, on) {
+      item.classList.toggle('is-open', on);
+      item.querySelector('.nav-caret').setAttribute('aria-expanded', String(on));
+    };
+    var closeAll = function (except) { items.forEach(function (i) { if (i !== except) set(i, false); }); };
+    items.forEach(function (item) {
+      var timer;
+      item.addEventListener('mouseenter', function () { if (!hover.matches) return; clearTimeout(timer); closeAll(item); set(item, true); });
+      item.addEventListener('mouseleave', function () { if (!hover.matches) return; timer = setTimeout(function () { set(item, false); }, 180); });
+      item.querySelector('.nav-caret').addEventListener('click', function () {
+        var on = !item.classList.contains('is-open'); closeAll(item); set(item, on);
       });
-      document.querySelectorAll('[data-mega-panel]').forEach(function (p) {
-        var on = p.dataset.megaPanel === id;
-        p.classList.toggle('is-open', on);
-        if (on) SG.drive.hydrate(p);
+      item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) set(item, false); });
+      item.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && item.classList.contains('is-open')) { set(item, false); item.querySelector('.nav-caret').focus(); }
       });
-    }
-    buttons.forEach(function (b) {
-      b.addEventListener('click', function () { set(openId === b.dataset.mega ? null : b.dataset.mega); });
-      b.addEventListener('mouseenter', function () { if (matchMedia('(hover:hover)').matches) { clearTimeout(closeTimer); set(b.dataset.mega); } });
     });
-    var bar = document.querySelector('.sg-header');
-    bar.addEventListener('mouseleave', function () { closeTimer = setTimeout(function () { set(null); }, 200); });
-    bar.addEventListener('mouseenter', function () { clearTimeout(closeTimer); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && openId) {
-        var btn = document.querySelector('[data-mega="' + openId + '"]');
-        set(null); btn && btn.focus();
-      }
-    });
-    document.addEventListener('focusin', function (e) {
-      if (openId && !e.target.closest('.sg-header')) set(null);
-    });
-    document.addEventListener('click', function (e) {
-      if (openId && !e.target.closest('.sg-header')) set(null);
-    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('[data-nav-item]')) closeAll(); });
   }
 
   function bindDrawer() {
@@ -380,11 +345,12 @@
       if (!nav) return setH();
       if (C().HEADER_NAV === false) { html.classList.add('nav-compact', 'nav-menu-only'); return setH(); }
       html.classList.remove('nav-compact');
-      var row = nav.parentElement;
+      var row = nav.querySelector('ul');
       if (innerWidth >= 1024 && row.scrollWidth > row.clientWidth + 1) html.classList.add('nav-compact');
       setH();
     };
     fit(); addEventListener('resize', fit);
+    if (window.ResizeObserver) new ResizeObserver(setH).observe(h);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     var tick = false;
     addEventListener('scroll', function () {
@@ -541,7 +507,7 @@
       main.style.position = main.style.position || 'relative';
     }
     SG.a11y && SG.a11y.bind();
-    bindMega(); bindDrawer(); bindScroll(); bindToTop();
+    bindNav(); bindDrawer(); bindScroll(); bindToTop();
     SG.icons(); SG.bindCopy();
     SG.drive.hydrate(document);
     SG.reveal(); SG.counters();

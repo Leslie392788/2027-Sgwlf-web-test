@@ -91,18 +91,30 @@ body {
 .sg-header.is-scrolled { box-shadow: 0 8px 30px -12px rgba(30,41,59,.18); }
 .sg-header.is-hidden { transform: translateY(calc(-1 * var(--topbar-h, 0px))); }
 
-.nav-link { position: relative; }
-.nav-link::after {
-  content: ''; position: absolute; left: 1rem; right: 1rem; bottom: .35rem; height: 3px; border-radius: 3px;
-  background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform .3s;
+/* 主選單（桌機）：對標暨大——Logo 列下方置中一排分類，滑過出現橘色膠囊，下方展開深色子選單 */
+.sg-mainnav { border-top: 1px solid rgba(231,229,228,.8); }
+.nav-pill { display: flex; align-items: center; border-radius: 9999px; transition: background-color .2s, color .2s; color: #1E293B; }
+.nav-top { display: inline-flex; align-items: center; height: 2.75rem; padding: 0 .25rem 0 1.1rem; font-weight: 700; font-size: 1.05rem; white-space: nowrap; border-radius: 9999px 0 0 9999px; }
+.nav-caret { display: inline-grid; place-items: center; width: 2.25rem; height: 2.75rem; padding-right: .5rem; border-radius: 0 9999px 9999px 0; color: currentColor; }
+.nav-caret svg { transition: transform .25s; }
+.nav-item.is-current .nav-pill { color: var(--brand-ink); background: var(--tint); }
+.nav-item:hover .nav-pill, .nav-item.is-open .nav-pill { background: var(--brand); color: #1E293B; }
+.nav-item.is-open .nav-caret svg { transform: rotate(180deg); }
+.nav-drop {
+  position: absolute; left: 50%; top: calc(100% + .5rem); min-width: 15rem; z-index: 60;
+  padding: .5rem; border-radius: 1.25rem; background: rgba(30,41,59,.96);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 24px 48px -16px rgba(15,23,42,.45);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -6px);
+  transition: opacity .2s, transform .2s, visibility 0s linear .2s;
 }
-.nav-link:hover::after, .nav-link[aria-expanded="true"]::after, .nav-link[aria-current="page"]::after { transform: scaleX(1); }
-
-.mega {
-  opacity: 0; visibility: hidden; transform: translateY(-8px);
-  transition: opacity .25s, transform .25s, visibility 0s linear .25s;
-}
-.mega.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .25s, transform .25s; }
+.nav-drop::before { content: ''; position: absolute; left: 0; right: 0; top: -.75rem; height: .75rem; } /* 滑鼠移動時的橋接區，避免選單閃退 */
+.nav-item.is-open .nav-drop { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .2s, transform .2s; }
+.nav-drop a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: .5rem 1rem; border-radius: .875rem; color: #fff; font-weight: 500; white-space: nowrap; }
+.nav-drop a:hover, .nav-drop a:focus-visible { background: rgba(255,255,255,.1); color: #F4B26A; }
+.nav-drop-arrow { opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .2s; }
+.nav-drop a:hover .nav-drop-arrow, .nav-drop a:focus-visible .nav-drop-arrow { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .nav-drop, .nav-drop-arrow, .nav-caret svg { transition: none; } }
 
 /* 手機選單 */
 .drawer { transform: translateX(100%); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
@@ -237,7 +249,7 @@ details.acc[open] .acc-icon.acc-chev { transform: rotate(180deg); }
 }
 
 /* ---------- 字級放大時的精簡導覽（由 components.js 自動加上 html.nav-compact） ---------- */
-html.nav-compact nav[aria-label="主選單"], html.nav-compact .mega { display: none !important; }
+html.nav-compact nav[aria-label="主選單"] { display: none !important; }
 html.nav-compact [data-drawer-open] { display: inline-flex !important; }
 html.nav-compact .drawer-backdrop, html.nav-compact #sg-drawer:not([hidden]) { display: block !important; }
 /* HEADER_NAV:false 時：桌機頁首不顯示選單按鈕（「立即支持」置於最右）；
