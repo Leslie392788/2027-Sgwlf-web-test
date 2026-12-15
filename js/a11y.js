@@ -1,5 +1,5 @@
 /* =====================================================================
- * 無障礙工具：字級切換（標準 16 / 放大 18 / 特大 20）、高對比模式、鍵盤支援
+ * 無障礙工具：字級切換（標準 16 / 放大 18 / 特大 20）、鍵盤支援（高對比模式依使用者決議移除）
  * 本檔放在 <head> 不加 defer，先套用使用者偏好，避免畫面閃動。
  * ===================================================================== */
 (function () {
@@ -7,7 +7,6 @@
   window.SG = window.SG || {};
   var root = document.documentElement;
   var KEY_SIZE = 'sg-font-size';
-  var KEY_HC = 'sg-high-contrast';
   var SIZES = { normal: '16px', large: '18px', xlarge: '20px' };
   var LABELS = { normal: '標準', large: '放大', xlarge: '特大' };
 
@@ -28,13 +27,6 @@
     });
   }
 
-  function applyContrast(on) {
-    root.classList.toggle('hc', on);
-    document.querySelectorAll('[data-toggle-contrast]').forEach(function (btn) {
-      btn.setAttribute('aria-pressed', String(on));
-    });
-  }
-
   function announce(msg) {
     var live = document.getElementById('sg-live');
     if (!live) return;
@@ -44,7 +36,8 @@
 
   /* 立即套用（尚未載入 body 時也可執行） */
   applySize(read(KEY_SIZE, 'normal'));
-  applyContrast(read(KEY_HC, '0') === '1');
+  /* 已移除高對比模式：清除舊設定，避免曾開啟者卡在黑底畫面 */
+  try { localStorage.removeItem('sg-high-contrast'); } catch (e) { /* 忽略 */ }
 
   SG.a11y = {
     setSize: function (size) {
@@ -52,22 +45,12 @@
       applySize(size);
       announce('字級已調整為' + LABELS[size]);
     },
-    toggleContrast: function () {
-      var on = !root.classList.contains('hc');
-      write(KEY_HC, on ? '1' : '0');
-      applyContrast(on);
-      announce(on ? '已開啟高對比模式' : '已關閉高對比模式');
-    },
     /* 由 components.js 在頁首渲染完成後呼叫，綁定按鈕 */
     bind: function () {
       document.querySelectorAll('button[data-font-size]').forEach(function (btn) {
         btn.addEventListener('click', function () { SG.a11y.setSize(btn.dataset.fontSize); });
       });
-      document.querySelectorAll('[data-toggle-contrast]').forEach(function (btn) {
-        btn.addEventListener('click', SG.a11y.toggleContrast);
-      });
       applySize(root.dataset.fontSize);
-      applyContrast(root.classList.contains('hc'));
     },
     announce: announce,
   };

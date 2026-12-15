@@ -177,10 +177,10 @@
       '<div class="hidden md:flex items-center gap-0.5">'
       + '<a href="sitemap.html" class="' + tool + '" title="網站導覽">' + SG.icon('sitemap', 'w-5 h-5') + '<span class="max-xl:sr-only">網站導覽</span></a>'
       + '<a href="transparency.html#donors" class="' + tool + '" title="捐款芳名錄查詢">' + SG.icon('list', 'w-5 h-5') + '<span class="max-xl:sr-only">芳名錄查詢</span></a>'
-      + '<button type="button" popovertarget="sg-a11y-pop" class="' + tool + '" title="閱讀設定：字級與高對比">' + SG.icon('accessibility', 'w-5 h-5') + '<span class="max-xl:sr-only">閱讀設定</span></button>'
+      + '<button type="button" popovertarget="sg-a11y-pop" class="' + tool + '" title="閱讀設定：字級大小">' + SG.icon('accessibility', 'w-5 h-5') + '<span class="max-xl:sr-only">閱讀設定</span></button>'
       + '</div>'
       + '<span class="hidden md:block w-px h-7 bg-stone-200 mx-1" aria-hidden="true"></span>';
-    /* 閱讀設定面板（Popover API；支援錨點定位的瀏覽器會貼齊按鈕，其餘固定於右上） */
+    /* 閱讀設定面板（字級；Popover API；支援錨點定位的瀏覽器會貼齊按鈕，其餘固定於右上） */
     var a11yPop =
       '<div id="sg-a11y-pop" popover class="a11y-pop" aria-label="閱讀設定">'
       + '<p class="font-bold text-lg">閱讀設定</p>'
@@ -189,8 +189,6 @@
       + '<button type="button" data-font-size="normal" class="chip justify-center !px-2" aria-pressed="false">標準</button>'
       + '<button type="button" data-font-size="large" class="chip justify-center !px-2" aria-pressed="false">放大</button>'
       + '<button type="button" data-font-size="xlarge" class="chip justify-center !px-2" aria-pressed="false">特大</button></div>'
-      + '<p class="mt-4 mb-2 text-sm font-bold text-slate-600">顯示模式</p>'
-      + '<button type="button" data-toggle-contrast aria-pressed="false" class="chip w-full justify-center">' + SG.icon('contrast', 'w-4 h-4') + '高對比模式（黑底黃字）</button>'
       + '<p class="mt-4 text-xs text-slate-600">設定會自動記憶，換頁後維持不變。</p>'
       + '</div>';
 
@@ -258,7 +256,6 @@
       + '<button type="button" data-font-size="normal" class="chip justify-center" aria-pressed="false">標準</button>'
       + '<button type="button" data-font-size="large" class="chip justify-center" aria-pressed="false">放大</button>'
       + '<button type="button" data-font-size="xlarge" class="chip justify-center" aria-pressed="false">特大</button></div>'
-      + '<button type="button" data-toggle-contrast aria-pressed="false" class="chip w-full justify-center">' + SG.icon('contrast', 'w-4 h-4') + '高對比模式</button>'
       + '<a href="sitemap.html" class="chip w-full justify-center">' + SG.icon('sitemap', 'w-4 h-4') + '網站導覽</a></div>'
       + '</div></div>';
 
