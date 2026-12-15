@@ -118,3 +118,9 @@
 ### 5.7 頁首導覽（使用者決議）
 - 首頁採「全幅輪播橫幅＋下方圖示快捷選單」。為避免與快捷選單重複，**頁首不顯示五大分類橫列**，全站分類收在右上「選單」按鈕（抽屜式選單）。
 - 由 `config.js` 的 `HEADER_NAV` 控制；改為 `true` 即恢復桌機版五大分類＋Mega Menu。
+
+### 5.8 Google Modern Web Guidance（使用者要求遵循）
+- 參考 https://developer.chrome.com/docs/modern-web-guidance ；新增或修改 UI 前，先以 `npx -y modern-web-guidance@latest search "<功能>"` 查詢對應指南。
+- Tailwind 改為**預先建置**：`npm run build:css` 產生 `css/tailwind.css`（不再於瀏覽器載入 Tailwind CDN 編譯）。
+- 每頁設 CSP；頁面腳本一律放 `js/pages/<頁名>.js`，禁止 inline `<script>` 與 `onclick`／`onerror` 等屬性。
+- 原型期間每頁 `<meta name="robots" content="noindex, nofollow">`，正式上線時移除。

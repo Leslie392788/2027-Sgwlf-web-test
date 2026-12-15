@@ -1,7 +1,7 @@
 # 切膚之愛基金會 新世代官網｜互動設計原型
 
 財團法人切膚之愛社會福利慈善事業基金會官網改版的**介面原型**（供內部討論與發包參考，非正式網站）。
-純前端 HTML + Tailwind CSS（CDN）+ 原生 JavaScript，不需安裝或打包。
+純前端 HTML + Tailwind CSS（預先建置成 `css/tailwind.css`）+ 原生 JavaScript。網站本身不需安裝任何東西即可運作。
 
 ## 頁面
 | 檔案 | 內容 |
@@ -27,6 +27,19 @@ python3 -m http.server 8000
 GitHub 專案 → **Settings → Pages** → Source 選 **Deploy from a branch** → Branch 選 `main`、資料夾 `/ (root)` → Save。
 約 1 分鐘後網址為 `https://<帳號>.github.io/<專案名稱>/`。
 
+## 修改樣式（Tailwind）
+網頁使用的 Tailwind 樣式已預先產生在 `css/tailwind.css`。**只有在 HTML／JS 裡新增或修改 Tailwind class 時**，才需要重新產生（需安裝 Node.js）：
+
+```bash
+npm install
+```
+
+```bash
+npm run build:css
+```
+
+（依 Google Modern Web Guidance：不在瀏覽器端即時編譯 CSS，可大幅加快首屏顯示。）
+
 ## 修改內容
 - **基金會資料、捐款帳號、圖片來源**：只改 `js/config.js`，全站自動套用。未確認的資料請寫「（待填入）」。
 - **服務、據點、消息、徵信、橫幅、捐款頁內容**：`data/*.json`
@@ -45,5 +58,10 @@ GitHub 專案 → **Settings → Pages** → Source 選 **Deploy from a branch**
 
 ## 無障礙
 導盲磚與快速鍵（Alt+U／C／Z）、跳至主內容、三段字級、高對比模式（設定會記憶）、鍵盤焦點外框、表單標籤與錯誤提示、輪播暫停鈕、減少動態效果支援。
+
+## 網頁標準（Google Modern Web Guidance）
+- 每頁設有內容安全政策（CSP），頁面腳本放在 `js/pages/`，不使用 inline script／onclick。
+- 原型期間每頁加上 `noindex`，避免公開預覽被搜尋引擎收錄；正式上線時移除。
+- 檢查舊式寫法：`npx -y modern-web-guidance@latest legacy-scan . --json`
 
 詳細規範見 `CLAUDE.md`；交接與待辦見 `HANDOFF.md`。

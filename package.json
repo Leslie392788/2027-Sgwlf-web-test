@@ -1,0 +1,12 @@
+{
+  "name": "sgwlf-prototype",
+  "private": true,
+  "description": "切膚之愛基金會新世代官網原型：只在修改 HTML／JS 的 Tailwind class 後，執行 npm run build:css 重新產生 css/tailwind.css",
+  "scripts": {
+    "build:css": "tailwindcss -i css/tailwind.input.css -o css/tailwind.css --minify",
+    "watch:css": "tailwindcss -i css/tailwind.input.css -o css/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4"
+  }
+}

@@ -2,6 +2,10 @@
 <html lang="zh-Hant-TW" class="no-js">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://lh3.googleusercontent.com https://drive.google.com https://img.youtube.com https://i.ytimg.com; frame-src https://www.youtube-nocookie.com https://www.google.com https://drive.google.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- 設計原型：禁止搜尋引擎收錄，避免被誤認為正式官網（正式上線時移除） -->
+  <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>網站導覽｜切膚之愛基金會</title>
   <meta name="description" content="切膚之愛基金會網站導覽：導盲磚快速鍵說明與全站頁面架構。">
@@ -10,12 +14,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="css/tailwind.css">
   <link rel="stylesheet" href="css/custom.css">
   <script src="js/config.js"></script>
   <script src="js/a11y.js"></script>
   <script src="js/data-loader.js" defer></script>
   <script src="js/components.js" defer></script>
+  <script src="js/pages/sitemap.js" defer></script>
 </head>
 <body data-page="sitemap">
   <div id="sg-header"></div>
@@ -69,19 +74,5 @@
 
   <div id="sg-footer"></div>
 
-  <script>
-  document.addEventListener('sg:ready', function () {
-    var esc = SG.esc, n = 0;
-    var home = '<section class="card p-8"><h3 class="text-xl font-bold"><a href="index.html" class="hover:text-[#C2410C]">' + (++n) + '. 首頁</a></h3><ul class="mt-4 space-y-2 text-slate-700"><li>主視覺輪播橫幅</li><li>快捷選單</li><li>家屬／支持者雙軌入口</li><li>服務 Bento 卡片、影響力數據、最新消息、愛的故事</li></ul></section>';
-    document.getElementById('tree').innerHTML = home + SG.NAV.map(function (c) {
-      var idx = ++n;
-      return '<section class="card p-8"><h3 class="text-xl font-bold"><a href="' + esc(c.href) + '" class="hover:text-[#C2410C]">' + idx + '. ' + esc(c.label) + '</a></h3>'
-        + c.groups.map(function (g, gi) {
-          return '<h4 class="mt-5 text-sm font-bold text-[#C2410C]">' + idx + '.' + (gi + 1) + ' ' + esc(g.title) + '</h4><ul class="mt-2 space-y-1.5">'
-            + g.links.map(function (l) { return '<li><a href="' + esc(l[1]) + '" class="text-slate-700 hover:text-[#C2410C] underline-offset-4 hover:underline">' + esc(l[0]) + '</a></li>'; }).join('') + '</ul>';
-        }).join('') + '</section>';
-    }).join('');
-  });
-  </script>
 </body>
 </html>
