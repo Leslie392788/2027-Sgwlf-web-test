@@ -256,16 +256,6 @@ details.acc[open] .acc-icon.acc-chev { transform: rotate(180deg); }
 } /* end @layer components */
 
 @layer components {
-  /* 組織架構圖 */
-  .org-node { display: inline-flex; align-items: center; justify-content: center; min-width: 9rem; padding: .85rem 1.5rem; border-radius: 1rem; border: 1.5px solid #FED7AA; background: var(--tint); font-weight: 700; color: var(--ink); }
-  .org-line { width: 2px; height: 1.75rem; background: #FDBA74; }
-  .org-branch::before { content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 2px; background: #FDBA74; }
-  .org-col { display: flex; flex-direction: column; align-items: center; position: relative; }
-  .org-col::before { content: ''; position: absolute; top: -1.5rem; height: 1.5rem; width: 2px; background: #FDBA74; }
-  .org-col .org-node { width: 100%; min-width: 0; background: #fff; }
-  .org-leaf { margin-top: .75rem; width: 100%; display: grid; gap: .4rem; font-size: .9rem; }
-  .org-leaf li { padding: .5rem .75rem; border-radius: .75rem; background: var(--canvas); border: 1px solid var(--line); text-align: center; }
-
   /* 據點清單按鈕 */
   .loc-btn { transition: border-color .2s, box-shadow .2s, background-color .2s; }
   .loc-btn:hover { border-color: #FDBA74; }

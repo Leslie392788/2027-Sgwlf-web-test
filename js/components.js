@@ -92,7 +92,7 @@
       groups: [
         { title: '關於我們', links: [
           ['切膚之愛事蹟', 'about.html#story'], ['宗旨・願景・使命', 'about.html#mission'],
-          ['服務大事紀', 'about.html#timeline'], ['組織架構', 'about.html#org'] ] },
+          ['服務大事紀', 'about.html#timeline'], ['數字看切膚', 'about.html#impact'] ] },
         { title: '找到我們', links: [
           ['服務據點地圖', 'about.html#locations'], ['聯絡我們', 'about.html#contact'] ] },
       ],
