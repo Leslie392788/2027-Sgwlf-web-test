@@ -1,0 +1,133 @@
+{
+  "_note": "地址與電話擷取自舊官網各服務頁（2026-12）。標示「待確認」者舊站未列出，請補齊。",
+  "types": ["總會", "失智日照中心", "失智據點", "身障服務", "癌友服務", "教育學習"],
+  "items": [
+    {
+      "id": "hq",
+      "name": "切膚之愛基金會 總會",
+      "type": "總會",
+      "town": "彰化市",
+      "address": "彰化縣彰化市博愛街53巷85號",
+      "phone": "04-7285420",
+      "hours": "週一至週五（時段待確認）",
+      "services": ["長照服務", "家庭照顧者支持", "捐款與徵信", "志工"],
+      "image": "emblem"
+    },
+    {
+      "id": "weiailun",
+      "name": "魏愛倫學苑",
+      "type": "失智日照中心",
+      "town": "彰化市",
+      "address": "彰化縣彰化市民族路209號5樓",
+      "phone": "04-7232937",
+      "contact": "賴護理長",
+      "hours": "週一至週五 08:00–17:00（日照全日托）",
+      "style": "古物懷舊風情・陽台泡腳池・陽台小菜園",
+      "shuttle": "彰化市、和美鎮",
+      "services": ["失智日間照顧"],
+      "image": "assets/img/center-weiailun.jpg"
+    },
+    {
+      "id": "lianmayu",
+      "name": "連瑪玉學苑",
+      "type": "失智日照中心",
+      "town": "大村鄉",
+      "address": "彰化縣大村鄉大橋村慶安路429巷25號2樓",
+      "phone": "04-8534226",
+      "contact": "胡社工督導",
+      "hours": "週一至週五 08:00–17:00（日照全日托）",
+      "style": "北歐鄉村風情・互動廚房・圖書館・槌球場",
+      "shuttle": "待確認",
+      "services": ["失智日間照顧", "小規模多機能（夜間住宿）"],
+      "image": "assets/img/center-lianmayu.jpg"
+    },
+    {
+      "id": "lanmalie",
+      "name": "籃瑪烈學苑",
+      "type": "失智日照中心",
+      "town": "彰化市",
+      "address": "彰化縣彰化市介壽北路108巷8號3樓及4樓",
+      "phone": "04-7138448",
+      "contact": "陳護理長",
+      "hours": "週一至週五 08:00–17:00（參訪或諮詢請先來電預約）",
+      "style": "彰化扇形車庫意象・普悠瑪號橘車廂・藍皮解憂號",
+      "shuttle": "彰化市及鄰近鄉鎮",
+      "services": ["失智日間照顧", "小規模多機能（夜間住宿）"],
+      "image": "assets/img/center-lanmalie.jpg"
+    },
+    {
+      "id": "gaorenai",
+      "name": "高仁愛學苑",
+      "type": "失智日照中心",
+      "town": "埔心鄉",
+      "address": "彰化縣埔心鄉義民村員鹿路二段340號3樓",
+      "phone": "04-8280995",
+      "contact": "邱護理長",
+      "hours": "週一至週五 08:00–17:00（日照全日托）",
+      "style": "地中海洋風情・魚菜共生菜園・衛生所不老健身房",
+      "shuttle": "埔心鄉、埔鹽鄉、永靖鄉、社頭鄉、溪湖鎮",
+      "services": ["失智日間照顧", "小規模多機能（夜間住宿）"],
+      "image": "assets/img/center-gaorenai.jpg"
+    },
+    {
+      "id": "lieyili",
+      "name": "烈以利學苑",
+      "type": "失智日照中心",
+      "town": "員林市",
+      "address": "彰化縣員林市員鹿路245巷111號4樓",
+      "phone": "04-8322165",
+      "contact": "賴護理長",
+      "hours": "週一至週五 08:00–17:00（日照全日托）",
+      "style": "穀倉蜜餞風・員林在地文化・露天陽台",
+      "shuttle": "員林市、永靖鄉、社頭鄉",
+      "services": ["失智日間照顧", "小規模多機能（夜間住宿）"],
+      "image": "assets/img/center-lieyili.jpg"
+    },
+    {
+      "id": "banban",
+      "name": "半伴公益復能咖啡館暨失智據點",
+      "type": "失智據點",
+      "town": "彰化市",
+      "address": "地址待確認",
+      "phone": "04-7138286",
+      "contact": "咖啡館 04-7138186",
+      "hours": "待確認",
+      "services": ["失智據點", "復能咖啡館"],
+      "image": "assets/img/svc-banban-2.jpg"
+    },
+    {
+      "id": "lexiang",
+      "name": "身障自立生活中心－樂翔居",
+      "type": "身障服務",
+      "town": "彰化縣",
+      "address": "地址待確認",
+      "phone": "04-7119550",
+      "contact": "曾社工（傳真 04-7119541）",
+      "hours": "待確認",
+      "services": ["自立生活支持", "個人助理", "體驗服務"],
+      "image": "assets/img/center-lanmalie-2.jpg"
+    },
+    {
+      "id": "zanecuo",
+      "name": "咱e厝癌症病友服務中心",
+      "type": "癌友服務",
+      "town": "彰化市",
+      "address": "彰化縣彰化市介壽北路75巷5弄19號5樓（無電梯）",
+      "phone": "04-7238595 分機 4537、4538",
+      "hours": "週一至週五 08:00–12:00、13:30–17:30（預約制）",
+      "services": ["免費假髮", "康復用品", "癌症轉介"],
+      "image": "assets/img/fund-wig.jpg"
+    },
+    {
+      "id": "senior-uni",
+      "name": "松年大學彰基分校",
+      "type": "教育學習",
+      "town": "彰化市",
+      "address": "彰化縣彰化市中華路176號6樓（彰基中華院區6樓講堂）",
+      "phone": "04-7285420 分機 1307",
+      "hours": "每週二、三 08:00–11:30（上學期 3～6 月、下學期 9～12 月）",
+      "services": ["樂齡學習"],
+      "image": "assets/img/svc-senior-uni.jpg"
+    }
+  ]
+}

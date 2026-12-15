@@ -1,0 +1,219 @@
+/* =====================================================================
+ * 切膚之愛基金會 新世代官網原型：自訂樣式
+ * 色彩規範見 CLAUDE.md 第 2 節；對比度修正見第 5.1 節
+ * ===================================================================== */
+:root {
+  --brand: #F37021;        /* 品牌主橘：裝飾、圖示、色塊（勿當白字底） */
+  --brand-ink: #C2410C;    /* 深橘：白底文字、實心按鈕底色（白字 5.2:1） */
+  --brand-ink-hover: #9A3412;
+  --tint: #FFF7ED;
+  --canvas: #FAFAF9;
+  --line: #E7E5E4;
+  --ink: #1E293B;
+  --ink-2: #475569;
+  --header-h: 0px;         /* 由 components.js 依實際頁首高度設定 */
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  line-height: 1.75;
+  overflow-x: hidden;
+  font-feature-settings: 'palt';
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+.font-display { font-family: 'Noto Serif TC', 'Noto Sans TC', serif; letter-spacing: .02em; }
+
+/* ---------- 焦點外框：鍵盤操作時清楚可見 ---------- */
+:focus-visible {
+  outline: 4px solid #F97316 !important;
+  outline-offset: 3px !important;
+  border-radius: 8px;
+}
+.sg-skip {
+  position: absolute; left: 1rem; top: -100px; z-index: 100;
+  background: var(--ink); color: #fff; padding: .75rem 1.25rem; border-radius: 999px; font-weight: 700;
+}
+.sg-skip:focus { top: 1rem; }
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+/* 導盲磚 ::: 預設低調顯示，取得焦點時明顯 */
+.sg-accesskey { color: transparent; font-weight: 700; text-decoration: none; padding: 0 .25rem; }
+.sg-accesskey:focus { color: var(--brand-ink); }
+.hc .sg-accesskey { color: #000; }
+
+/* ---------- 按鈕 ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 48px; padding: .75rem 1.5rem; border-radius: 999px;
+  font-weight: 700; line-height: 1.2; transition: transform .2s, background-color .2s, box-shadow .2s;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary { background: var(--brand-ink); color: #fff; }
+.btn-primary:hover { background: var(--brand-ink-hover); transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgba(194,65,12,.6); }
+.btn-ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.btn-ghost:hover { border-color: var(--brand); color: var(--brand-ink); }
+.btn-dark { background: var(--ink); color: #fff; }
+.btn-dark:hover { background: #0f172a; }
+
+/* ---------- 卡片與 Bento Grid ---------- */
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: 1.5rem;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s;
+}
+.card-hover:hover, .card-hover:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -24px rgba(30,41,59,.25);
+  border-color: #FED7AA;
+}
+.card-hover:hover .card-arrow { transform: translateX(4px); background: var(--brand-ink); color: #fff; }
+.card-arrow { transition: transform .3s, background-color .3s, color .3s; }
+/* 讓整張卡片可點，但只有標題連結進入 Tab 順序 */
+.stretched-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
+
+/* ---------- 頁首：毛玻璃 ---------- */
+.glass {
+  background: rgba(250,250,249,.78);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+}
+.sg-header { transition: box-shadow .3s, transform .35s; }
+.sg-header.is-scrolled { box-shadow: 0 8px 30px -12px rgba(30,41,59,.18); }
+.sg-header.is-hidden { transform: translateY(calc(-1 * var(--topbar-h, 0px))); }
+
+.nav-link { position: relative; }
+.nav-link::after {
+  content: ''; position: absolute; left: 1rem; right: 1rem; bottom: .35rem; height: 3px; border-radius: 3px;
+  background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform .3s;
+}
+.nav-link:hover::after, .nav-link[aria-expanded="true"]::after, .nav-link[aria-current="page"]::after { transform: scaleX(1); }
+
+.mega {
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity .25s, transform .25s, visibility 0s linear .25s;
+}
+.mega.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .25s, transform .25s; }
+
+/* 手機選單 */
+.drawer { transform: translateX(100%); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.drawer.is-open { transform: none; }
+.drawer-backdrop { opacity: 0; pointer-events: none; transition: opacity .3s; }
+.drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+/* 手機底部快捷列：預留空間避免遮住頁尾 */
+@media (max-width: 767px) { body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); } }
+
+/* ---------- 捲動進場動畫 ---------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: .08s; } .reveal-delay-2 { transition-delay: .16s; }
+.reveal-delay-3 { transition-delay: .24s; } .reveal-delay-4 { transition-delay: .32s; }
+.no-js .reveal { opacity: 1; transform: none; }
+
+/* ---------- Hero ---------- */
+.hero-bg {
+  background:
+    radial-gradient(60% 80% at 85% 10%, rgba(243,112,33,.18), transparent 60%),
+    radial-gradient(50% 60% at 0% 100%, rgba(251,191,36,.16), transparent 60%),
+    linear-gradient(180deg, var(--tint), var(--canvas));
+}
+.hero-title .mark { background: linear-gradient(transparent 62%, rgba(243,112,33,.35) 62%); padding: 0 .1em; }
+.blob { border-radius: 42% 58% 60% 40% / 45% 45% 55% 55%; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.float { animation: float 6s ease-in-out infinite; }
+
+/* 跑馬燈（關鍵字帶） */
+.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee-track { display: flex; gap: 3rem; width: max-content; animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- 圖片佔位（Drive 圖片未設定或載入失敗時） ---------- */
+.img-frame { position: relative; overflow: hidden; background: var(--tint); }
+.img-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.card-hover:hover .img-frame img { transform: scale(1.04); }
+.img-placeholder {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
+  text-align: center; padding: 1rem; color: #9A3412; font-size: .8rem; font-weight: 500;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(243,112,33,.25), transparent 55%),
+    radial-gradient(circle at 75% 70%, rgba(251,191,36,.25), transparent 50%),
+    repeating-linear-gradient(45deg, #FFEDD5 0 12px, #FFF7ED 12px 24px);
+}
+.img-placeholder svg { width: 2.25rem; height: 2.25rem; opacity: .7; }
+
+/* ---------- 時間軸 ---------- */
+.timeline { position: relative; }
+.timeline::before { content: ''; position: absolute; top: 0; bottom: 0; left: 1.25rem; width: 2px; background: linear-gradient(var(--brand), #FED7AA); }
+@media (min-width: 768px) { .timeline::before { left: 50%; transform: translateX(-1px); } }
+.timeline-dot { box-shadow: 0 0 0 6px var(--tint); }
+
+/* ---------- 分頁籤（膠囊） ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .5rem 1.1rem; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff; font-weight: 600; color: var(--ink-2); transition: all .2s; cursor: pointer;
+}
+.chip:hover { border-color: var(--brand); color: var(--brand-ink); }
+.chip[aria-selected="true"], .chip[aria-pressed="true"], .chip.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* ---------- 表單 ---------- */
+.field {
+  width: 100%; min-height: 52px; padding: .75rem 1rem; border-radius: 1rem;
+  border: 1.5px solid #D6D3D1; background: #fff; color: var(--ink); transition: border-color .2s, box-shadow .2s;
+}
+.field:focus { border-color: var(--brand-ink); box-shadow: 0 0 0 4px rgba(243,112,33,.2); outline: none; }
+.field[aria-invalid="true"] { border-color: #B91C1C; }
+.radio-card input { position: absolute; opacity: 0; pointer-events: none; }
+.radio-card label { display: flex; align-items: center; justify-content: center; min-height: 56px; border: 1.5px solid var(--line); border-radius: 1rem; background: #fff; font-weight: 700; cursor: pointer; transition: all .2s; padding: .5rem 1rem; text-align: center; }
+.radio-card input:checked + label { border-color: var(--brand-ink); background: var(--tint); color: var(--brand-ink); box-shadow: inset 0 0 0 1px var(--brand-ink); }
+.radio-card input:focus-visible + label { outline: 4px solid #F97316; outline-offset: 3px; }
+
+/* ---------- 手風琴 ---------- */
+details.acc > summary { list-style: none; cursor: pointer; }
+details.acc > summary::-webkit-details-marker { display: none; }
+details.acc .acc-icon { transition: transform .3s; }
+details.acc[open] .acc-icon { transform: rotate(45deg); }
+
+/* ---------- 原型提示條 ---------- */
+.proto-bar { background: repeating-linear-gradient(45deg, #1E293B 0 14px, #273449 14px 28px); }
+
+/* ---------- 表格（芳名錄） ---------- */
+.data-table th { position: sticky; top: 0; background: #F5F5F4; }
+.data-table tbody tr:nth-child(even) { background: #FAFAF9; }
+
+/* =====================================================================
+ * 高對比模式（黑底黃白字）：html.hc
+ * ===================================================================== */
+.hc body, .hc { background: #000 !important; color: #fff !important; }
+.hc *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):not(polygon) {
+  background-color: transparent !important; background-image: none !important;
+  color: #fff !important; border-color: #fff !important; box-shadow: none !important; text-shadow: none !important;
+}
+.hc body, .hc .sg-header, .hc .mega, .hc .drawer, .hc .glass, .hc dialog, .hc .mobile-bar { background: #000 !important; backdrop-filter: none !important; }
+.hc a, .hc a * { color: #FFE600 !important; text-decoration: underline !important; }
+.hc h1, .hc h2, .hc h3, .hc h4, .hc .text-brand, .hc strong { color: #FFE600 !important; }
+.hc .btn, .hc .chip, .hc .field, .hc .card, .hc .radio-card label { border: 2px solid #FFE600 !important; }
+.hc .btn-primary, .hc .chip[aria-selected="true"], .hc .chip[aria-pressed="true"], .hc .chip.is-active,
+.hc .radio-card input:checked + label { background: #FFE600 !important; color: #000 !important; }
+.hc .btn-primary *, .hc .chip[aria-selected="true"] *, .hc .chip[aria-pressed="true"] *, .hc .radio-card input:checked + label * { color: #000 !important; }
+.hc .img-placeholder { background: #000 !important; border: 2px dashed #fff; }
+.hc img { filter: grayscale(1) contrast(1.2); }
+.hc svg { stroke: currentColor; }
+.hc :focus-visible { outline-color: #FFE600 !important; }
+.hc .proto-bar { background: #000 !important; border-bottom: 2px solid #FFE600; }
+.hc .timeline::before { background: #fff !important; }
+.hc .reveal { opacity: 1 !important; transform: none !important; }
+.hc .marquee-track { animation: none !important; flex-wrap: wrap; width: auto; }
+
+/* ---------- 列印 ---------- */
+@media print {
+  .sg-header, .mobile-bar, .proto-bar, footer, .no-print { display: none !important; }
+  body { padding: 0 !important; background: #fff; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
