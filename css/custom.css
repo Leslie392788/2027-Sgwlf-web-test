@@ -6,10 +6,10 @@
  * 色彩規範見 CLAUDE.md 第 2 節；對比度修正見第 5.1 節
  * ===================================================================== */
 :root {
-  --brand: #F37021;        /* 品牌主橘：裝飾、圖示、色塊（勿當白字底） */
-  --brand-ink: #C2410C;    /* 深橘：白底文字、實心按鈕底色（白字 5.2:1） */
-  --brand-ink-hover: #9A3412;
-  --tint: #FFF7ED;
+  --brand: #E98725;        /* 品牌主橘（沿用舊官網 #E98725）：裝飾、圖示、色塊、線條（勿當白字底，白字僅 2.6:1） */
+  --brand-ink: #B45309;    /* 深橘（同色系加深）：白底文字、實心按鈕底色（白字 5.0:1） */
+  --brand-ink-hover: #92400E;
+  --tint: #FEF6EC;
   --canvas: #FAFAF9;
   --line: #E7E5E4;
   --ink: #1E293B;
@@ -36,7 +36,7 @@ body {
 
 /* ---------- 焦點外框：鍵盤操作時清楚可見 ---------- */
 :focus-visible {
-  outline: 4px solid #F97316 !important;
+  outline: 4px solid #C96A12 !important;
   outline-offset: 3px !important;
   border-radius: 8px;
 }
@@ -60,7 +60,7 @@ body {
   text-decoration: none; cursor: pointer;
 }
 .btn-primary { background: var(--brand-ink); color: #fff; }
-.btn-primary:hover { background: var(--brand-ink-hover); transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgba(194,65,12,.6); }
+.btn-primary:hover { background: var(--brand-ink-hover); transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgba(180,83,9,.6); }
 .btn-ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
 .btn-ghost:hover { border-color: var(--brand); color: var(--brand-ink); }
 .btn-dark { background: var(--ink); color: #fff; }
@@ -123,11 +123,11 @@ body {
 /* ---------- Hero ---------- */
 .hero-bg {
   background:
-    radial-gradient(60% 80% at 85% 10%, rgba(243,112,33,.18), transparent 60%),
+    radial-gradient(60% 80% at 85% 10%, rgba(233,135,37,.18), transparent 60%),
     radial-gradient(50% 60% at 0% 100%, rgba(251,191,36,.16), transparent 60%),
     linear-gradient(180deg, var(--tint), var(--canvas));
 }
-.hero-title .mark { background: linear-gradient(transparent 62%, rgba(243,112,33,.35) 62%); padding: 0 .1em; }
+.hero-title .mark { background: linear-gradient(transparent 62%, rgba(233,135,37,.35) 62%); padding: 0 .1em; }
 .blob { border-radius: 42% 58% 60% 40% / 45% 45% 55% 55%; }
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 .float { animation: float 6s ease-in-out infinite; }
@@ -144,11 +144,11 @@ body {
 .card-hover:hover .img-frame img { transform: scale(1.04); }
 .img-placeholder {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
-  text-align: center; padding: 1rem; color: #9A3412; font-size: .8rem; font-weight: 500;
+  text-align: center; padding: 1rem; color: #92400E; font-size: .8rem; font-weight: 500;
   background:
-    radial-gradient(circle at 30% 30%, rgba(243,112,33,.25), transparent 55%),
+    radial-gradient(circle at 30% 30%, rgba(233,135,37,.25), transparent 55%),
     radial-gradient(circle at 75% 70%, rgba(251,191,36,.25), transparent 50%),
-    repeating-linear-gradient(45deg, #FFEDD5 0 12px, #FFF7ED 12px 24px);
+    repeating-linear-gradient(45deg, #FDEAD2 0 12px, #FEF6EC 12px 24px);
 }
 .img-placeholder svg { width: 2.25rem; height: 2.25rem; opacity: .7; }
 
@@ -164,19 +164,19 @@ body {
   border: 1px solid var(--line); background: #fff; font-weight: 600; color: var(--ink-2); transition: all .2s; cursor: pointer;
 }
 .chip:hover { border-color: var(--brand); color: var(--brand-ink); }
-.chip[aria-selected="true"], .chip[aria-pressed="true"], .chip.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chip[aria-selected="true"], .chip[aria-pressed="true"], .chip.is-active { background: var(--brand-ink); border-color: var(--brand-ink); color: #fff; }
 
 /* ---------- 表單 ---------- */
 .field {
   width: 100%; min-height: 52px; padding: .75rem 1rem; border-radius: 1rem;
   border: 1.5px solid #D6D3D1; background: #fff; color: var(--ink); transition: border-color .2s, box-shadow .2s;
 }
-.field:focus { border-color: var(--brand-ink); box-shadow: 0 0 0 4px rgba(243,112,33,.2); outline: none; }
+.field:focus { border-color: var(--brand-ink); box-shadow: 0 0 0 4px rgba(233,135,37,.2); outline: none; }
 .field[aria-invalid="true"] { border-color: #B91C1C; }
 .radio-card input { position: absolute; opacity: 0; pointer-events: none; }
 .radio-card label { display: flex; align-items: center; justify-content: center; min-height: 56px; border: 1.5px solid var(--line); border-radius: 1rem; background: #fff; font-weight: 700; cursor: pointer; transition: all .2s; padding: .5rem 1rem; text-align: center; }
 .radio-card input:checked + label { border-color: var(--brand-ink); background: var(--tint); color: var(--brand-ink); box-shadow: inset 0 0 0 1px var(--brand-ink); }
-.radio-card input:focus-visible + label { outline: 4px solid #F97316; outline-offset: 3px; }
+.radio-card input:focus-visible + label { outline: 4px solid #C96A12; outline-offset: 3px; }
 
 /* ---------- 手風琴 ---------- */
 details.acc > summary { list-style: none; cursor: pointer; }
@@ -232,7 +232,7 @@ details.acc[open] .acc-icon.acc-chev { transform: rotate(180deg); }
 @layer components {
   /* 據點清單按鈕 */
   .loc-btn { transition: border-color .2s, box-shadow .2s, background-color .2s; }
-  .loc-btn:hover { border-color: #FDBA74; }
+  .loc-btn:hover { border-color: #F4B26A; }
   .loc-btn[aria-pressed="true"] { border-color: var(--brand-ink); box-shadow: inset 0 0 0 1px var(--brand-ink); background: var(--tint); }
 }
 
@@ -255,13 +255,13 @@ html.nav-compact .drawer-backdrop, html.nav-compact #sg-drawer:not([hidden]) { d
   position: fixed; right: 1rem; z-index: 40;
   bottom: calc(68px + env(safe-area-inset-bottom) + 1rem);
   width: 3.25rem; height: 3.25rem; display: grid; place-items: center;
-  border-radius: 9999px; background: #C2410C; color: #fff;
+  border-radius: 9999px; background: #B45309; color: #fff;
   box-shadow: 0 10px 28px -10px rgba(30,41,59,.45);
   opacity: 0; visibility: hidden; translate: 0 .75rem;
   transition: opacity .25s ease, translate .25s ease, visibility 0s linear .25s, background-color .2s;
 }
-.to-top:hover { background: #9A3412; }
-.to-top:focus-visible { outline: 4px solid #F37021; outline-offset: 3px; }
+.to-top:hover { background: #92400E; }
+.to-top:focus-visible { outline: 4px solid #E98725; outline-offset: 3px; }
 @media (min-width: 768px) { .to-top { right: 1.5rem; bottom: 1.5rem; } }
 html.sg-show-top .to-top { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
 @supports (container-type: scroll-state) {
@@ -277,3 +277,13 @@ html.sg-show-top .to-top { opacity: 1; visibility: visible; translate: 0 0; tran
 
 /* 頁內分頁籤定位的段落（程式移入焦點供螢幕報讀，不顯示外框） */
 .pn-target:focus { outline: none; }
+
+/* =====================================================================
+ * 舊官網橘（#E98725）點綴：頁首底線、英文小標前導線
+ * ===================================================================== */
+.sg-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--brand); pointer-events: none; }
+.eyebrow { display: flex; align-items: center; gap: .625rem; }
+.eyebrow::before { content: ''; flex: none; width: 1.75rem; height: 3px; border-radius: 3px; background: var(--brand); }
+.text-center > .eyebrow, .text-center .eyebrow, .eyebrow.text-center { justify-content: center; }
+/* 卡片懸停時箭頭轉實心深橘（放在圖層外，才能蓋過 Tailwind 的 bg-orange-50 工具類別） */
+.card-hover:hover .card-arrow { background: var(--brand-ink); color: #fff; }

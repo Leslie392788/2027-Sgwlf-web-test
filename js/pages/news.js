@@ -19,7 +19,7 @@ document.addEventListener('sg:ready', function () {
     return '<article class="card card-hover relative overflow-hidden flex flex-col">'
       + '<div class="img-frame aspect-[16/10]"><img data-drive="' + esc(n.image) + '" data-width="700" alt=""></div>'
       + '<div class="p-6 flex-1 flex flex-col">'
-      + '<p class="flex items-center gap-3 text-sm"><span class="rounded-full bg-orange-50 text-[#C2410C] font-bold px-3 py-0.5">' + esc(n.category) + '</span><time class="text-slate-600" datetime="' + esc(n.date) + '">' + esc(n.date).replace(/-/g, '.') + '</time></p>'
+      + '<p class="flex items-center gap-3 text-sm"><span class="rounded-full bg-orange-50 text-[#B45309] font-bold px-3 py-0.5">' + esc(n.category) + '</span><time class="text-slate-600" datetime="' + esc(n.date) + '">' + esc(n.date).replace(/-/g, '.') + '</time></p>'
       + '<h2 class="mt-3 text-lg font-bold leading-snug"><a href="' + esc(n.link) + '" class="stretched-link" target="_blank" rel="noopener">' + esc(n.title) + '<span class="sr-only">（另開新視窗）</span></a></h2>'
       + '<p class="mt-2 text-slate-600 text-[0.95rem] line-clamp-3">' + esc(n.summary) + '</p></div></article>';
   }
@@ -66,7 +66,7 @@ document.addEventListener('sg:ready', function () {
     vg.innerHTML = vids.map(function (v, i) {
       return '<div class="video-item"><button type="button" data-v="' + i + '" class="group relative block w-full aspect-video rounded-3xl overflow-hidden bg-slate-700" aria-label="播放影片：' + esc(v.title) + '">'
         + '<img src="https://img.youtube.com/vi/' + esc(v.youtube) + '/hqdefault.jpg" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition duration-500">'
-        + '<span class="absolute inset-0 grid place-items-center"><span class="w-16 h-16 rounded-full bg-white/95 grid place-items-center text-[#C2410C] shadow-xl group-hover:scale-110 transition">' + SG.icon('play', 'w-8 h-8') + '</span></span></button>'
+        + '<span class="absolute inset-0 grid place-items-center"><span class="w-16 h-16 rounded-full bg-white/95 grid place-items-center text-[#B45309] shadow-xl group-hover:scale-110 transition">' + SG.icon('play', 'w-8 h-8') + '</span></span></button>'
         + '<p class="mt-3 font-bold leading-snug">' + esc(v.title) + '</p></div>';
     }).join('');
     vg.addEventListener('click', function (e) {

@@ -173,11 +173,11 @@
 
     /* 上方功能區（使用者決議：不另設頂部橫列；網站導覽、閱讀設定亦移除，只留「芳名錄查詢」） */
     var tools =
-      '<a href="transparency.html#donors" class="hidden md:inline-flex h-11 items-center gap-1.5 px-3 rounded-full font-bold text-[0.95rem] text-slate-700 whitespace-nowrap hover:bg-orange-50 hover:text-[#C2410C]" title="捐款芳名錄查詢">' + SG.icon('list', 'w-5 h-5') + '<span class="max-xl:sr-only">芳名錄查詢</span></a>';
+      '<a href="transparency.html#donors" class="hidden md:inline-flex h-11 items-center gap-1.5 px-3 rounded-full font-bold text-[0.95rem] text-slate-700 whitespace-nowrap hover:bg-orange-50 hover:text-[#B45309]" title="捐款芳名錄查詢">' + SG.icon('list', 'w-5 h-5') + '<span class="max-xl:sr-only">芳名錄查詢</span></a>';
 
     var links = SG.NAV.map(function (n) {
       var cur = n.id === page;
-      return '<li><button type="button" class="nav-link h-[72px] px-2.5 xl:px-4 inline-flex items-center gap-1 whitespace-nowrap font-bold text-base xl:text-[1.05rem] text-slate-800 hover:text-[#C2410C]" '
+      return '<li><button type="button" class="nav-link h-[72px] px-2.5 xl:px-4 inline-flex items-center gap-1 whitespace-nowrap font-bold text-base xl:text-[1.05rem] text-slate-800 hover:text-[#B45309]" '
         + 'aria-expanded="false" aria-controls="mega-' + n.id + '" data-mega="' + n.id + '"' + (cur ? ' aria-current="page"' : '') + '>'
         + n.label + SG.icon('chevron', 'w-4 h-4 transition-transform') + '</button></li>';
     }).join('');
@@ -185,14 +185,14 @@
     var megas = SG.NAV.map(function (n) {
       return '<div id="mega-' + n.id + '" class="mega absolute inset-x-0 top-full hidden lg:block" data-mega-panel="' + n.id + '">'
         + '<div class="max-w-7xl mx-auto px-6 pt-2"><div class="card shadow-2xl shadow-slate-900/10 p-8 grid grid-cols-12 gap-8">'
-        + '<div class="col-span-3"><p class="text-sm font-bold text-[#C2410C] tracking-widest mb-2">' + n.label + '</p>'
+        + '<div class="col-span-3"><p class="text-sm font-bold text-[#B45309] tracking-widest mb-2">' + n.label + '</p>'
         + '<p class="text-2xl font-bold leading-snug text-slate-800 mb-5 font-display">' + n.intro + '</p>'
         + '<a href="' + n.href + '" class="btn btn-ghost !min-h-[44px] text-sm">前往' + n.label + SG.icon('arrow', 'w-4 h-4') + '</a></div>'
         + '<div class="col-span-5 grid grid-cols-' + Math.min(n.groups.length, 3) + ' gap-6">'
         + n.groups.map(function (g) {
           return '<div><p class="text-xs font-bold text-slate-600 tracking-widest mb-3">' + g.title + '</p><ul class="space-y-1">'
             + g.links.map(function (l) {
-              return '<li><a href="' + l[1] + '" class="group flex items-center justify-between gap-2 py-2 px-3 -mx-3 rounded-xl text-slate-800 font-medium hover:bg-orange-50 hover:text-[#C2410C]">'
+              return '<li><a href="' + l[1] + '" class="group flex items-center justify-between gap-2 py-2 px-3 -mx-3 rounded-xl text-slate-800 font-medium hover:bg-orange-50 hover:text-[#B45309]">'
                 + l[0] + '<span class="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition">' + SG.icon('arrow', 'w-4 h-4') + '</span></a></li>';
             }).join('') + '</ul></div>';
         }).join('') + '</div>'
@@ -212,11 +212,11 @@
       + tools
       /* 子頁面顯示「首頁」按鈕（首頁本身不顯示） */
       + (page && page !== 'home'
-        ? '<a href="index.html" class="h-11 inline-flex items-center gap-1.5 px-3 sm:px-4 rounded-full bg-white border border-stone-200 font-bold text-slate-800 whitespace-nowrap hover:border-[#F37021] hover:text-[#C2410C]">' + SG.icon('home', 'w-5 h-5 text-[#C2410C]') + '<span class="max-sm:sr-only">首頁</span></a>'
+        ? '<a href="index.html" class="h-11 inline-flex items-center gap-1.5 px-3 sm:px-4 rounded-full bg-white border border-stone-200 font-bold text-slate-800 whitespace-nowrap hover:border-[#E98725] hover:text-[#B45309]">' + SG.icon('home', 'w-5 h-5 text-[#B45309]') + '<span class="max-sm:sr-only">首頁</span></a>'
         : '')
-      + '<a href="news.html#search" class="w-11 h-11 grid place-items-center rounded-full hover:bg-orange-50 hover:text-[#C2410C]" aria-label="搜尋網站內容">' + SG.icon('search') + '</a>'
+      + '<a href="news.html#search" class="w-11 h-11 grid place-items-center rounded-full hover:bg-orange-50 hover:text-[#B45309]" aria-label="搜尋網站內容">' + SG.icon('search') + '</a>'
       + '<a href="donate.html" class="btn btn-primary !min-h-[44px] !px-5 hidden sm:inline-flex whitespace-nowrap">' + SG.icon('heart', 'w-4 h-4') + '立即支持</a>'
-      + '<button type="button" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-full bg-white border border-stone-200 hover:border-[#F37021] hover:text-[#C2410C]" aria-label="開啟網站選單" aria-expanded="false" aria-controls="sg-drawer" data-drawer-open>' + SG.icon('menu') + '</button>'
+      + '<button type="button" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-full bg-white border border-stone-200 hover:border-[#E98725] hover:text-[#B45309]" aria-label="開啟網站選單" aria-expanded="false" aria-controls="sg-drawer" data-drawer-open>' + SG.icon('menu') + '</button>'
       + '</div></div>' + megas + '</div>';
 
     var drawer =
@@ -228,7 +228,7 @@
       + SG.NAV.map(function (n) {
         return '<details class="acc card !rounded-2xl overflow-hidden"' + (n.id === page ? ' open' : '') + '>'
           + '<summary class="flex items-center justify-between p-4 font-bold text-lg">' + n.label
-          + '<span class="acc-icon text-[#C2410C] text-2xl leading-none" aria-hidden="true">+</span></summary>'
+          + '<span class="acc-icon text-[#B45309] text-2xl leading-none" aria-hidden="true">+</span></summary>'
           + '<ul class="px-4 pb-4 grid grid-cols-1 gap-1">'
           + n.groups.reduce(function (a, g) { return a.concat(g.links); }, []).map(function (l) {
             return '<li><a href="' + l[1] + '" class="flex items-center min-h-[48px] px-3 rounded-xl bg-stone-50 font-medium hover:bg-orange-50">' + l[0] + '</a></li>';
@@ -248,26 +248,26 @@
   function footer() {
     var s = C().SITE, d = C().DONATION;
     var col = function (title, items) {
-      return '<div><p class="font-bold text-white mb-4">' + title + '</p><ul class="space-y-2.5">'
+      return '<div><p class="font-bold text-orange-300 mb-4">' + title + '</p><ul class="space-y-2.5">'
         + items.map(function (l) { return '<li><a href="' + l[1] + '" class="text-slate-300 hover:text-white hover:underline underline-offset-4">' + l[0] + '</a></li>'; }).join('')
         + '</ul></div>';
     };
-    return '<footer class="bg-[#1E293B] text-slate-300 mt-24 relative overflow-hidden" aria-label="頁尾">'
-      + '<div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-[#F37021]/10 blur-3xl" aria-hidden="true"></div>'
+    return '<footer class="bg-[#1E293B] text-slate-300 mt-24 relative overflow-hidden border-t-4 border-[#E98725]" aria-label="頁尾">'
+      + '<div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-[#E98725]/10 blur-3xl" aria-hidden="true"></div>'
       + '<div class="max-w-7xl mx-auto px-6 pt-16 pb-8 relative">'
       + '<a href="#Z" id="Z" accesskey="Z" class="sg-accesskey !text-slate-500 focus:!text-white" title="下方功能區塊">:::</a>'
       + '<div class="grid gap-12 lg:grid-cols-12">'
       + '<div class="lg:col-span-5 space-y-5">'
       + '<p class="text-2xl font-bold text-white font-display leading-snug">愛人如己，<br>把切膚之愛延續到每個家庭。</p>'
       + '<address class="not-italic space-y-2 text-[0.95rem]">'
-      + '<p class="flex gap-3">' + SG.icon('pin', 'w-5 h-5 shrink-0 mt-1 text-[#F37021]') + '<span>會址：' + s.address + '</span></p>'
-      + '<p class="flex gap-3">' + SG.icon('phone', 'w-5 h-5 shrink-0 mt-1 text-[#F37021]') + '<span>電話：<a class="hover:underline text-white" href="' + SG.tel(s.phone) + '">' + s.phoneDisplay + '</a>　傳真：' + s.fax + '</span></p>'
-      + '<p class="flex gap-3">' + SG.icon('mail', 'w-5 h-5 shrink-0 mt-1 text-[#F37021]') + '<span>Email：<a class="hover:underline text-white" href="mailto:' + s.email + '">' + s.email + '</a></span></p>'
-      + '<p class="flex gap-3">' + SG.icon('clock', 'w-5 h-5 shrink-0 mt-1 text-[#F37021]') + '<span>' + s.hours + '</span></p>'
+      + '<p class="flex gap-3">' + SG.icon('pin', 'w-5 h-5 shrink-0 mt-1 text-[#E98725]') + '<span>會址：' + s.address + '</span></p>'
+      + '<p class="flex gap-3">' + SG.icon('phone', 'w-5 h-5 shrink-0 mt-1 text-[#E98725]') + '<span>電話：<a class="hover:underline text-white" href="' + SG.tel(s.phone) + '">' + s.phoneDisplay + '</a>　傳真：' + s.fax + '</span></p>'
+      + '<p class="flex gap-3">' + SG.icon('mail', 'w-5 h-5 shrink-0 mt-1 text-[#E98725]') + '<span>Email：<a class="hover:underline text-white" href="mailto:' + s.email + '">' + s.email + '</a></span></p>'
+      + '<p class="flex gap-3">' + SG.icon('clock', 'w-5 h-5 shrink-0 mt-1 text-[#E98725]') + '<span>' + s.hours + '</span></p>'
       + '</address>'
       + '<div class="flex gap-2">'
-      + '<a href="' + s.social.facebook + '" class="w-11 h-11 grid place-items-center rounded-full bg-white/10 text-white hover:bg-[#C2410C]" aria-label="Facebook 粉絲專頁（另開新視窗）" target="_blank" rel="noopener">' + SG.icon('facebook', 'w-5 h-5') + '</a>'
-      + '<a href="' + s.social.youtube + '" class="w-11 h-11 grid place-items-center rounded-full bg-white/10 text-white hover:bg-[#C2410C]" aria-label="YouTube 頻道（另開新視窗）" target="_blank" rel="noopener">' + SG.icon('youtube', 'w-5 h-5') + '</a>'
+      + '<a href="' + s.social.facebook + '" class="w-11 h-11 grid place-items-center rounded-full bg-white/10 text-white hover:bg-[#B45309]" aria-label="Facebook 粉絲專頁（另開新視窗）" target="_blank" rel="noopener">' + SG.icon('facebook', 'w-5 h-5') + '</a>'
+      + '<a href="' + s.social.youtube + '" class="w-11 h-11 grid place-items-center rounded-full bg-white/10 text-white hover:bg-[#B45309]" aria-label="YouTube 頻道（另開新視窗）" target="_blank" rel="noopener">' + SG.icon('youtube', 'w-5 h-5') + '</a>'
       + '</div>'
       + '<div class="rounded-2xl bg-white/5 border border-white/10 p-4 text-sm space-y-1">'
       + '<p class="font-bold text-white">郵政劃撥捐款</p><p>帳號：<span class="text-white font-bold tracking-wider">' + d.postal.account + '</span></p><p>戶名：' + d.postal.name + '</p></div>'
@@ -289,8 +289,8 @@
       /* 手機底部快捷列 */
       + '<nav class="mobile-bar md:hidden fixed bottom-0 inset-x-0 z-40 glass border-t border-stone-200 pb-[env(safe-area-inset-bottom)]" aria-label="手機快捷功能">'
       + '<ul class="grid grid-cols-3">'
-      + '<li><a href="services.html#finder" class="flex flex-col items-center justify-center gap-1 h-[68px] font-bold text-sm text-slate-800">' + SG.icon('search', 'w-6 h-6 text-[#C2410C]') + '尋找資源</a></li>'
-      + '<li><a href="' + SG.tel(s.phone) + '" class="flex flex-col items-center justify-center gap-1 h-[68px] font-bold text-sm text-slate-800">' + SG.icon('phone', 'w-6 h-6 text-[#C2410C]') + '撥打專線</a></li>'
+      + '<li><a href="services.html#finder" class="flex flex-col items-center justify-center gap-1 h-[68px] font-bold text-sm text-slate-800">' + SG.icon('search', 'w-6 h-6 text-[#B45309]') + '尋找資源</a></li>'
+      + '<li><a href="' + SG.tel(s.phone) + '" class="flex flex-col items-center justify-center gap-1 h-[68px] font-bold text-sm text-slate-800">' + SG.icon('phone', 'w-6 h-6 text-[#B45309]') + '撥打專線</a></li>'
       + '<li class="p-2 h-[68px]"><a href="donate.html" class="btn btn-primary w-full h-full !min-h-0 !rounded-2xl flex-col !gap-0.5 !py-1 !px-2 text-sm whitespace-nowrap">' + SG.icon('heart', 'w-5 h-5') + '立即捐款</a></li>'
       + '</ul></nav>'
       /* 回到頁首（顯示時機由 CSS scroll-state 查詢控制，舊瀏覽器由 JS 補上 .sg-show-top） */

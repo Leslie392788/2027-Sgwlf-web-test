@@ -23,7 +23,7 @@ document.addEventListener('sg:ready', function () {
         + '<div class="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/45 to-slate-950/5" aria-hidden="true"></div>'
         + '<div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" aria-hidden="true"></div>'
         + '<div class="relative h-full max-w-7xl mx-auto px-5 md:px-6 flex flex-col justify-center pb-36 md:pb-40">'
-        + '<p class="slide-in inline-flex self-start items-center gap-2 rounded-full bg-white/15 backdrop-blur border border-white/25 px-4 py-1.5 text-sm font-bold"><span class="w-2 h-2 rounded-full bg-[#F37021]"></span>' + esc(b.eyebrow) + '</p>'
+        + '<p class="slide-in inline-flex self-start items-center gap-2 rounded-full bg-white/15 backdrop-blur border border-white/25 px-4 py-1.5 text-sm font-bold"><span class="w-2 h-2 rounded-full bg-[#E98725]"></span>' + esc(b.eyebrow) + '</p>'
         + '<' + (i ? 'h2' : 'h1') + ' class="slide-in mt-5 font-display text-[2.1rem] leading-[1.25] sm:text-5xl lg:text-6xl lg:leading-[1.18] font-bold max-w-5xl text-balance drop-shadow-lg">' + b.title + '</' + (i ? 'h2' : 'h1') + '>'
         + '<p class="slide-in mt-5 text-base md:text-xl text-white/90 max-w-2xl">' + esc(b.text) + '</p>'
         + '<div class="slide-in mt-8 flex flex-wrap gap-3">' + (b.cta || []).map(function (c) {
@@ -107,7 +107,7 @@ document.addEventListener('sg:ready', function () {
           + '<div class="img-frame absolute inset-0"><img data-drive="' + s.image + '" data-width="1200" alt="' + esc(s.name) + '服務情境" class="absolute inset-0"></div>'
           + '<div class="absolute inset-0 bg-gradient-to-t from-slate-900/95 via-slate-900/45 to-slate-900/0" aria-hidden="true"></div>'
           + '<div class="relative p-8 md:p-10">'
-          + '<span class="w-12 h-12 grid place-items-center rounded-2xl bg-[#F37021] text-[#1E293B] mb-5">' + SG.icon(s.icon, 'w-6 h-6') + '</span>'
+          + '<span class="w-12 h-12 grid place-items-center rounded-2xl bg-[#E98725] text-[#1E293B] mb-5">' + SG.icon(s.icon, 'w-6 h-6') + '</span>'
           + '<h3 class="text-3xl md:text-4xl font-bold font-display text-white"><a href="services.html#' + s.id + '" class="stretched-link">' + esc(s.name) + '</a></h3>'
           + '<p class="mt-3 text-lg text-white/90 max-w-md">' + esc(s.tagline) + '</p>'
           + '<ul class="mt-5 flex flex-wrap gap-2">' + s.features.slice(0, 4).map(function (f) { return '<li class="rounded-full bg-white/15 backdrop-blur px-3 py-1 text-sm">' + esc(f.name) + '</li>'; }).join('') + '</ul>'
@@ -116,17 +116,17 @@ document.addEventListener('sg:ready', function () {
       if (wide) {
         return '<article class="reveal card card-hover relative overflow-hidden ' + cls + ' grid sm:grid-cols-2">'
           + '<div class="p-8 flex flex-col">'
-          + '<span class="w-12 h-12 grid place-items-center rounded-2xl bg-orange-50 text-[#C2410C]">' + SG.icon(s.icon, 'w-6 h-6') + '</span>'
+          + '<span class="w-12 h-12 grid place-items-center rounded-2xl bg-orange-50 text-[#B45309]">' + SG.icon(s.icon, 'w-6 h-6') + '</span>'
           + '<h3 class="mt-5 text-2xl font-bold"><a href="services.html#' + s.id + '" class="stretched-link">' + esc(s.name) + '</a></h3>'
           + '<p class="mt-2 text-slate-600 flex-1">' + esc(s.tagline) + '</p>'
-          + '<span class="card-arrow mt-5 w-11 h-11 grid place-items-center rounded-full bg-stone-100">' + SG.icon('arrow') + '</span></div>'
+          + '<span class="card-arrow mt-5 w-11 h-11 grid place-items-center rounded-full bg-orange-50 text-[#B45309]">' + SG.icon('arrow') + '</span></div>'
           + '<div class="img-frame relative min-h-[220px]"><img data-drive="' + s.image + '" data-width="700" alt="' + esc(s.name) + '服務情境" class="absolute inset-0"></div></article>';
       }
       return '<article class="reveal reveal-delay-' + (i % 4) + ' card card-hover relative p-7 flex flex-col">'
-        + '<span class="w-12 h-12 grid place-items-center rounded-2xl bg-orange-50 text-[#C2410C]">' + SG.icon(s.icon, 'w-6 h-6') + '</span>'
+        + '<span class="w-12 h-12 grid place-items-center rounded-2xl bg-orange-50 text-[#B45309]">' + SG.icon(s.icon, 'w-6 h-6') + '</span>'
         + '<h3 class="mt-5 text-xl font-bold leading-snug"><a href="services.html#' + s.id + '" class="stretched-link">' + esc(s.name) + '</a></h3>'
         + '<p class="mt-2 text-slate-600 text-[0.95rem] flex-1">' + esc(s.tagline) + '</p>'
-        + '<span class="card-arrow mt-5 w-10 h-10 grid place-items-center rounded-full bg-stone-100">' + SG.icon('arrow', 'w-4 h-4') + '</span></article>';
+        + '<span class="card-arrow mt-5 w-10 h-10 grid place-items-center rounded-full bg-orange-50 text-[#B45309]">' + SG.icon('arrow', 'w-4 h-4') + '</span></article>';
     }).join('');
     var box = document.getElementById('bento');
     box.innerHTML = html; SG.drive.hydrate(box); SG.reveal(box);
@@ -140,13 +140,13 @@ document.addEventListener('sg:ready', function () {
     box.innerHTML =
       '<article class="reveal lg:col-span-7 card card-hover relative overflow-hidden flex flex-col">'
       + '<div class="img-frame aspect-[16/9]"><img data-drive="' + esc(f.image) + '" data-width="1200" alt="' + esc(f.title) + '"></div>'
-      + '<div class="p-7 md:p-8"><p class="flex items-center gap-3 text-sm"><span class="rounded-full bg-orange-50 text-[#C2410C] font-bold px-3 py-0.5">' + esc(f.category) + '</span><time class="text-slate-600" datetime="' + f.date + '">' + f.date.replace(/-/g, '.') + '</time></p>'
+      + '<div class="p-7 md:p-8"><p class="flex items-center gap-3 text-sm"><span class="rounded-full bg-orange-50 text-[#B45309] font-bold px-3 py-0.5">' + esc(f.category) + '</span><time class="text-slate-600" datetime="' + f.date + '">' + f.date.replace(/-/g, '.') + '</time></p>'
       + '<h3 class="mt-3 text-2xl font-bold leading-snug"><a href="' + esc(f.link) + '" class="stretched-link" target="_blank" rel="noopener">' + esc(f.title) + '</a></h3>'
       + '<p class="mt-3 text-slate-600 line-clamp-3">' + esc(f.summary) + '</p></div></article>'
       + '<ul class="lg:col-span-5 flex flex-col gap-3">' + rest.map(function (n, i) {
         return '<li class="reveal reveal-delay-' + (i + 1) + ' card card-hover relative flex gap-4 p-3 pr-5 items-center">'
           + '<div class="img-frame w-28 h-24 md:w-32 md:h-24 rounded-2xl shrink-0"><img data-drive="' + esc(n.image) + '" data-width="400" alt=""></div>'
-          + '<div class="min-w-0"><p class="text-xs text-slate-600"><span class="font-bold text-[#C2410C]">' + esc(n.category) + '</span>・<time datetime="' + n.date + '">' + n.date.replace(/-/g, '.') + '</time></p>'
+          + '<div class="min-w-0"><p class="text-xs text-slate-600"><span class="font-bold text-[#B45309]">' + esc(n.category) + '</span>・<time datetime="' + n.date + '">' + n.date.replace(/-/g, '.') + '</time></p>'
           + '<h3 class="mt-1 font-bold leading-snug line-clamp-2"><a href="' + esc(n.link) + '" class="stretched-link" target="_blank" rel="noopener">' + esc(n.title) + '</a></h3></div></li>';
       }).join('') + '</ul>';
     SG.drive.hydrate(box); SG.reveal(box);

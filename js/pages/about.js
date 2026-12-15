@@ -29,9 +29,9 @@ document.addEventListener('sg:ready', function () {
   document.getElementById('timeline-list').innerHTML = T.map(function (t, i) {
     var right = i % 2 === 1;
     return '<li class="reveal relative pl-14 md:pl-0 md:grid md:grid-cols-2 md:gap-14">'
-      + '<span class="timeline-dot absolute left-[0.85rem] md:left-1/2 md:-translate-x-1/2 top-2 w-4 h-4 rounded-full bg-[#F37021]" aria-hidden="true"></span>'
+      + '<span class="timeline-dot absolute left-[0.85rem] md:left-1/2 md:-translate-x-1/2 top-2 w-4 h-4 rounded-full bg-[#E98725]" aria-hidden="true"></span>'
       + '<div class="' + (right ? 'md:col-start-2' : 'md:text-right') + '">'
-      + '<p class="font-display text-4xl md:text-5xl font-bold text-[#C2410C]">' + t[0] + '</p>'
+      + '<p class="font-display text-4xl md:text-5xl font-bold text-[#B45309]">' + t[0] + '</p>'
       + '<h3 class="mt-2 text-xl font-bold">' + esc(t[1]) + '</h3>'
       + '<p class="mt-2 text-slate-600">' + esc(t[2]) + '</p></div></li>';
   }).join('');
@@ -44,7 +44,7 @@ document.addEventListener('sg:ready', function () {
     ['file', '傳真', esc(S.fax)],
     ['mail', 'Email', '<a href="mailto:' + esc(S.email) + '" class="underline underline-offset-4">' + esc(S.email) + '</a>'],
   ].map(function (r) {
-    return '<div class="flex gap-4"><dt class="w-12 h-12 shrink-0 grid place-items-center rounded-2xl bg-orange-50 text-[#C2410C]">' + SG.icon(r[0]) + '<span class="sr-only">' + r[1] + '</span></dt><dd><span class="block text-sm text-slate-600" aria-hidden="true">' + r[1] + '</span><span class="text-lg font-bold">' + r[2] + '</span></dd></div>';
+    return '<div class="flex gap-4"><dt class="w-12 h-12 shrink-0 grid place-items-center rounded-2xl bg-orange-50 text-[#B45309]">' + SG.icon(r[0]) + '<span class="sr-only">' + r[1] + '</span></dt><dd><span class="block text-sm text-slate-600" aria-hidden="true">' + r[1] + '</span><span class="text-lg font-bold">' + r[2] + '</span></dd></div>';
   }).join('');
 
   /* 服務據點 */
@@ -57,13 +57,13 @@ document.addEventListener('sg:ready', function () {
       var q = loc.address.indexOf('待確認') > -1 ? loc.name + ' 彰化' : loc.address.replace(/（.*）/, '');
       map.src = 'https://www.google.com/maps?q=' + encodeURIComponent(q) + '&output=embed';
       map.title = loc.name + ' 位置地圖';
-      detail.innerHTML = '<p class="text-sm font-bold text-[#C2410C]">' + esc(loc.type) + '・' + esc(loc.town) + '</p><h3 class="text-2xl font-bold mt-1">' + esc(loc.name) + '</h3>'
+      detail.innerHTML = '<p class="text-sm font-bold text-[#B45309]">' + esc(loc.type) + '・' + esc(loc.town) + '</p><h3 class="text-2xl font-bold mt-1">' + esc(loc.name) + '</h3>'
         + (loc.style ? '<p class="mt-2 text-slate-600">' + esc(loc.style) + '</p>' : '')
         + '<div class="mt-4 grid sm:grid-cols-2 gap-3 text-[0.95rem]">'
-        + '<p class="flex gap-2">' + SG.icon('pin', 'w-5 h-5 shrink-0 mt-0.5 text-[#C2410C]') + esc(loc.address) + '</p>'
-        + '<p class="flex gap-2">' + SG.icon('phone', 'w-5 h-5 shrink-0 mt-0.5 text-[#C2410C]') + '<a href="' + SG.tel(loc.phone) + '" class="font-bold underline underline-offset-4">' + esc(loc.phone) + '</a>' + (loc.contact ? '<span class="text-slate-600">' + esc(loc.contact) + '</span>' : '') + '</p>'
-        + '<p class="flex gap-2">' + SG.icon('clock', 'w-5 h-5 shrink-0 mt-0.5 text-[#C2410C]') + esc(loc.hours) + '</p>'
-        + (loc.shuttle ? '<p class="flex gap-2">' + SG.icon('car', 'w-5 h-5 shrink-0 mt-0.5 text-[#C2410C]') + '接送區域：' + esc(loc.shuttle) + '</p>' : '')
+        + '<p class="flex gap-2">' + SG.icon('pin', 'w-5 h-5 shrink-0 mt-0.5 text-[#B45309]') + esc(loc.address) + '</p>'
+        + '<p class="flex gap-2">' + SG.icon('phone', 'w-5 h-5 shrink-0 mt-0.5 text-[#B45309]') + '<a href="' + SG.tel(loc.phone) + '" class="font-bold underline underline-offset-4">' + esc(loc.phone) + '</a>' + (loc.contact ? '<span class="text-slate-600">' + esc(loc.contact) + '</span>' : '') + '</p>'
+        + '<p class="flex gap-2">' + SG.icon('clock', 'w-5 h-5 shrink-0 mt-0.5 text-[#B45309]') + esc(loc.hours) + '</p>'
+        + (loc.shuttle ? '<p class="flex gap-2">' + SG.icon('car', 'w-5 h-5 shrink-0 mt-0.5 text-[#B45309]') + '接送區域：' + esc(loc.shuttle) + '</p>' : '')
         + '</div><a class="btn btn-ghost mt-5" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '">' + SG.icon('external', 'w-4 h-4') + '在 Google 地圖開啟導航</a>';
     }
     function render() {
@@ -71,7 +71,7 @@ document.addEventListener('sg:ready', function () {
       list.innerHTML = shown.map(function (l) {
         return '<li><button type="button" data-loc="' + l.id + '" aria-pressed="false" class="loc-btn card w-full text-left p-3 pr-5 flex gap-4 items-center">'
           + '<span class="img-frame w-24 h-20 rounded-2xl shrink-0"><img data-drive="' + esc(l.image) + '" data-width="300" alt=""></span>'
-          + '<span class="min-w-0"><span class="block text-xs font-bold text-[#C2410C]">' + esc(l.type) + '・' + esc(l.town) + '</span><span class="block font-bold text-lg leading-snug">' + esc(l.name) + '</span><span class="block text-sm text-slate-600 truncate">' + esc(l.phone) + '</span></span></button></li>';
+          + '<span class="min-w-0"><span class="block text-xs font-bold text-[#B45309]">' + esc(l.type) + '・' + esc(l.town) + '</span><span class="block font-bold text-lg leading-snug">' + esc(l.name) + '</span><span class="block text-sm text-slate-600 truncate">' + esc(l.phone) + '</span></span></button></li>';
       }).join('');
       SG.drive.hydrate(list);
       list.querySelectorAll('[data-loc]').forEach(function (b) {

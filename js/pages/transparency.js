@@ -54,13 +54,13 @@ document.addEventListener('sg:ready', function () {
     /* ---------- 年度報告 ---------- */
     $('rp-list').innerHTML = d.reports.map(function (y, i) {
       return '<details class="acc card"' + (i === 0 ? ' open' : '') + '><summary class="p-6 md:p-7 flex items-center gap-4">'
-        + '<span class="font-display text-3xl font-bold text-[#C2410C] w-24 shrink-0">' + esc(y.year) + '</span>'
+        + '<span class="font-display text-3xl font-bold text-[#B45309] w-24 shrink-0">' + esc(y.year) + '</span>'
         + '<span class="flex-1"><span class="block font-bold text-lg">民國 ' + esc(y.year) + ' 年度</span><span class="block text-sm text-slate-600">' + y.items.length + ' 份文件</span></span>'
         + '<span class="acc-icon acc-chev w-10 h-10 rounded-full border border-stone-200 grid place-items-center shrink-0">' + SG.icon('chevron', 'w-5 h-5') + '</span></summary>'
         + '<ul class="px-6 md:px-7 pb-7 space-y-3">' + y.items.map(function (r, j) {
           var pv = SG.drive.pdfPreview(r.driveId), dl = SG.drive.pdfDownload(r.driveId);
           return '<li class="rounded-2xl border border-stone-200 p-5"><div class="flex flex-col md:flex-row md:items-center gap-4">'
-            + '<span class="w-11 h-11 rounded-xl bg-orange-50 text-[#C2410C] grid place-items-center shrink-0">' + SG.icon('file', 'w-5 h-5') + '</span>'
+            + '<span class="w-11 h-11 rounded-xl bg-orange-50 text-[#B45309] grid place-items-center shrink-0">' + SG.icon('file', 'w-5 h-5') + '</span>'
             + '<span class="flex-1"><span class="block font-bold">' + esc(r.title) + '</span><span class="block text-sm text-slate-600">' + esc(r.type) + '・公告 ' + esc(r.date).replace(/-/g, '.') + '</span></span>'
             + '<span class="flex flex-wrap gap-2">'
             + (pv ? '<button type="button" class="btn btn-ghost !min-h-[44px] text-sm" data-preview="' + esc(pv) + '" aria-expanded="false" aria-controls="pv-' + i + '-' + j + '">' + SG.icon('eye', 'w-4 h-4') + '線上預覽</button>'

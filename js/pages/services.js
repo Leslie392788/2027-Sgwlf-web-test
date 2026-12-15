@@ -21,20 +21,20 @@ document.addEventListener('sg:ready', function () {
         + '<div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">'
         /* 文字 */
         + '<div class="lg:col-span-7 ' + (flip ? 'lg:order-2' : '') + '">'
-        + '<p class="flex items-center gap-3 text-sm font-bold text-[#C2410C]"><span class="w-11 h-11 grid place-items-center rounded-2xl bg-orange-50">' + SG.icon(s.icon, 'w-6 h-6') + '</span>服務 ' + String(idx + 1).padStart(2, '0') + '</p>'
+        + '<p class="flex items-center gap-3 text-sm font-bold text-[#B45309]"><span class="w-11 h-11 grid place-items-center rounded-2xl bg-orange-50">' + SG.icon(s.icon, 'w-6 h-6') + '</span>服務 ' + String(idx + 1).padStart(2, '0') + '</p>'
         + '<h2 id="' + s.id + '-title" class="mt-4 font-display text-3xl md:text-[2.6rem] md:leading-tight font-bold">' + esc(s.name) + '</h2>'
         + '<p class="mt-2 text-xl text-slate-700 font-medium">' + esc(s.tagline) + '</p>'
         + '<p class="mt-5 text-lg text-slate-600 leading-relaxed">' + esc(s.intro) + '</p>'
         + '<div class="mt-8 rounded-3xl bg-orange-50 border border-orange-100 p-6">'
-        + '<h3 class="font-bold flex items-center gap-2">' + SG.icon('users', 'w-5 h-5 text-[#C2410C]') + '服務對象</h3>'
-        + '<ul class="mt-3 space-y-2">' + s.audience.map(function (a) { return '<li class="flex gap-2">' + SG.icon('check', 'w-5 h-5 text-[#C2410C] shrink-0 mt-1') + '<span>' + esc(a) + '</span></li>'; }).join('') + '</ul></div>'
+        + '<h3 class="font-bold flex items-center gap-2">' + SG.icon('users', 'w-5 h-5 text-[#B45309]') + '服務對象</h3>'
+        + '<ul class="mt-3 space-y-2">' + s.audience.map(function (a) { return '<li class="flex gap-2">' + SG.icon('check', 'w-5 h-5 text-[#B45309] shrink-0 mt-1') + '<span>' + esc(a) + '</span></li>'; }).join('') + '</ul></div>'
         + '</div>'
         /* 圖片＋聯絡 */
         + '<div class="lg:col-span-5 ' + (flip ? 'lg:order-1' : '') + ' lg:sticky lg:top-40 space-y-4">'
         + '<div class="img-frame rounded-[2rem] aspect-[4/3]"><img data-drive="' + s.image + '" data-width="900" alt="' + esc(s.name) + '服務情境照片"></div>'
         + '<div class="card p-6 !bg-[#1E293B] !border-[#1E293B] text-white">'
         + '<p class="text-sm text-slate-300">' + esc(s.contact.label) + '</p>'
-        + '<a href="' + SG.tel(s.contact.phone) + '" class="mt-1 flex items-center gap-3 text-2xl font-black text-white hover:text-orange-200">' + SG.icon('phone', 'w-6 h-6 text-[#F37021]') + esc(s.contact.phone) + '</a>'
+        + '<a href="' + SG.tel(s.contact.phone) + '" class="mt-1 flex items-center gap-3 text-2xl font-black text-white hover:text-orange-200">' + SG.icon('phone', 'w-6 h-6 text-[#E98725]') + esc(s.contact.phone) + '</a>'
         + (s.contact.extra ? '<p class="mt-2 text-sm text-slate-300">' + esc(s.contact.extra) + '</p>' : '')
         + (s.address ? '<p class="mt-2 text-sm text-slate-300 flex gap-2">' + SG.icon('pin', 'w-4 h-4 shrink-0 mt-1') + esc(s.address) + '</p>' : '')
         + '</div></div>'
@@ -46,10 +46,10 @@ document.addEventListener('sg:ready', function () {
         + s.features.map(function (f, i) {
           var big = s.features.length === 5 && i === 0;
           return '<li class="card card-hover p-6 md:p-7 flex flex-col ' + (big ? 'lg:col-span-2 lg:row-span-1 !bg-orange-50 !border-orange-200' : '') + '">'
-            + '<span class="w-11 h-11 grid place-items-center rounded-2xl ' + (big ? 'bg-white' : 'bg-orange-50') + ' text-[#C2410C]">' + SG.icon(f.icon || 'check', 'w-5 h-5') + '</span>'
+            + '<span class="w-11 h-11 grid place-items-center rounded-2xl ' + (big ? 'bg-white' : 'bg-orange-50') + ' text-[#B45309]">' + SG.icon(f.icon || 'check', 'w-5 h-5') + '</span>'
             + '<h4 class="mt-4 text-lg font-bold">' + esc(f.name) + '</h4>'
             + '<p class="mt-2 text-slate-600 text-[0.95rem] flex-1">' + esc(f.desc) + '</p>'
-            + (f.phone ? '<p class="mt-4 text-sm font-bold text-slate-800 flex items-center gap-1.5">' + SG.icon('phone', 'w-4 h-4 text-[#C2410C]') + esc(f.phone) + '</p>' : '')
+            + (f.phone ? '<p class="mt-4 text-sm font-bold text-slate-800 flex items-center gap-1.5">' + SG.icon('phone', 'w-4 h-4 text-[#B45309]') + esc(f.phone) + '</p>' : '')
             + '</li>';
         }).join('') + '</ul></div>';
 
@@ -67,7 +67,7 @@ document.addEventListener('sg:ready', function () {
       /* 申請流程 */
       html += '<div class="mt-10"><h3 class="text-xl font-bold mb-5">申請流程</h3><ol class="grid md:grid-cols-' + Math.min(s.steps.length, 4) + ' gap-4">'
         + s.steps.map(function (st, i) {
-          return '<li class="relative card p-6 pt-14"><span class="absolute top-5 left-6 font-black text-3xl text-[#F37021]/70 leading-none" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><span class="sr-only">步驟 ' + (i + 1) + '：</span>' + esc(st) + '</li>';
+          return '<li class="relative card p-6 pt-14"><span class="absolute top-5 left-6 font-black text-3xl text-[#E98725]/70 leading-none" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><span class="sr-only">步驟 ' + (i + 1) + '：</span>' + esc(st) + '</li>';
         }).join('') + '</ol></div>';
 
       /* 下載與來源 */
@@ -108,7 +108,7 @@ document.addEventListener('sg:ready', function () {
     var q2f = document.getElementById('q2'), out = document.getElementById('finder-result'), reset = document.getElementById('finder-reset');
     var radio = function (name, val, label, icon, i) {
       return '<div class="radio-card relative"><input type="radio" name="' + name + '" id="' + name + '-' + i + '" value="' + val + '">'
-        + '<label for="' + name + '-' + i + '" class="!justify-start gap-3 !text-left !min-h-[64px]"><span class="w-10 h-10 shrink-0 grid place-items-center rounded-xl bg-orange-50 text-[#C2410C]">' + SG.icon(icon, 'w-5 h-5') + '</span>' + esc(label) + '</label></div>';
+        + '<label for="' + name + '-' + i + '" class="!justify-start gap-3 !text-left !min-h-[64px]"><span class="w-10 h-10 shrink-0 grid place-items-center rounded-xl bg-orange-50 text-[#B45309]">' + SG.icon(icon, 'w-5 h-5') + '</span>' + esc(label) + '</label></div>';
     };
     q1.innerHTML = Q1.map(function (o, i) { return radio('who', o.id, o.label, o.icon, i); }).join('');
     q1.addEventListener('change', function (e) {
@@ -129,7 +129,7 @@ document.addEventListener('sg:ready', function () {
           return '<article class="card card-hover relative p-6 md:p-7 !bg-orange-50 !border-orange-200 flex flex-col">'
             + '<h3 class="text-2xl font-bold"><a href="#' + s.id + '" class="stretched-link">' + esc(s.name) + '</a></h3>'
             + '<p class="mt-2 text-slate-700">' + esc(s.tagline) + '</p>'
-            + '<p class="mt-4 font-bold flex items-center gap-2">' + SG.icon('phone', 'w-5 h-5 text-[#C2410C]') + esc(s.contact.label) + '：<a href="' + SG.tel(s.contact.phone) + '" class="relative z-10 text-[#C2410C] underline underline-offset-4">' + esc(s.contact.phone) + '</a></p>'
+            + '<p class="mt-4 font-bold flex items-center gap-2">' + SG.icon('phone', 'w-5 h-5 text-[#B45309]') + esc(s.contact.label) + '：<a href="' + SG.tel(s.contact.phone) + '" class="relative z-10 text-[#B45309] underline underline-offset-4">' + esc(s.contact.phone) + '</a></p>'
             + '</article>';
         }).join('') + '</div>';
       }

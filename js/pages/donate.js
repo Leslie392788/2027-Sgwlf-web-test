@@ -65,12 +65,12 @@ document.addEventListener('sg:ready', function () {
           + '<a class="btn btn-primary !min-h-[48px] text-sm" target="_blank" rel="noopener" href="' + esc(D.online.once) + '">單筆捐款（照護園區）<span class="sr-only">（另開新視窗）</span></a>'
           + '<a class="btn btn-ghost !min-h-[48px] text-sm" target="_blank" rel="noopener" href="' + esc(D.online.monthlyMeal) + '">定期定額｜老人送餐<span class="sr-only">（另開新視窗）</span></a>'
           + '<a class="btn btn-ghost !min-h-[48px] text-sm" target="_blank" rel="noopener" href="' + esc(D.online.monthlyWig) + '">定期定額｜癌友製髮<span class="sr-only">（另開新視窗）</span></a></div>'
-        : (c.detail ? '<ul class="mt-4 space-y-2 text-sm text-slate-600">' + c.detail.map(function (d) { return '<li class="flex gap-2"><span class="text-[#F37021] shrink-0" aria-hidden="true">•</span><span>' + esc(d) + '</span></li>'; }).join('') + '</ul>' : '');
+        : (c.detail ? '<ul class="mt-4 space-y-2 text-sm text-slate-600">' + c.detail.map(function (d) { return '<li class="flex gap-2"><span class="text-[#E98725] shrink-0" aria-hidden="true">•</span><span>' + esc(d) + '</span></li>'; }).join('') + '</ul>' : '');
       var big = c.id === 'postal' ? '<p class="mt-4 font-display text-3xl font-bold tracking-wider">2251-7405</p>'
-        : c.id === 'invoice' ? '<p class="mt-4 font-display text-5xl font-bold tracking-[0.2em] text-[#C2410C]">9866</p>' : '';
+        : c.id === 'invoice' ? '<p class="mt-4 font-display text-5xl font-bold tracking-[0.2em] text-[#B45309]">9866</p>' : '';
       var copy = c.copy ? '<button type="button" class="btn btn-ghost !min-h-[44px] text-sm mt-5 self-start" data-copy="' + esc(c.copy) + '">' + (c.id === 'invoice' ? '複製愛心碼' : '複製帳號') + '</button>' : '';
       return '<article class="card p-7 md:p-8 flex flex-col' + '' + '">'
-        + '<span class="w-12 h-12 rounded-2xl bg-orange-50 text-[#C2410C] grid place-items-center">' + SG.icon(c.icon, 'w-6 h-6') + '</span>'
+        + '<span class="w-12 h-12 rounded-2xl bg-orange-50 text-[#B45309] grid place-items-center">' + SG.icon(c.icon, 'w-6 h-6') + '</span>'
         + '<h3 class="mt-5 text-xl font-bold">' + esc(c.name) + '</h3><p class="mt-2 text-slate-600">' + esc(c.desc) + '</p>' + big + body + copy + '</article>';
     }).join('');
     SG.bindCopy($('ch-grid'));
@@ -81,7 +81,7 @@ document.addEventListener('sg:ready', function () {
       return '<article class="card overflow-hidden flex flex-col' + (i === 0 ? ' lg:col-span-1' : '') + '">'
         + '<div class="img-frame aspect-[16/10]"><img data-drive="' + esc(p.image) + '" data-width="800" alt=""></div>'
         + '<div class="p-7 flex-1 flex flex-col"><h3 class="text-xl font-bold">' + esc(p.name) + '</h3>'
-        + (p.permit ? '<p class="mt-2 text-xs font-bold text-[#C2410C]">勸募字號：' + esc(p.permit) + '</p>' : '')
+        + (p.permit ? '<p class="mt-2 text-xs font-bold text-[#B45309]">勸募字號：' + esc(p.permit) + '</p>' : '')
         + '<p class="mt-3 text-slate-600 flex-1">' + esc(p.desc) + '</p>'
         + '<div class="mt-6 flex flex-wrap gap-2">' + links[p.id].map(function (l) { return '<a class="btn btn-primary !min-h-[48px] text-sm" target="_blank" rel="noopener" href="' + esc(l[1]) + '">' + l[0] + '<span class="sr-only">：' + esc(p.short) + '（另開新視窗）</span></a>'; }).join('') + '</div></div></article>';
     }).join('');
@@ -92,14 +92,14 @@ document.addEventListener('sg:ready', function () {
     $('vol-phone').href = SG.tel(SG.config.SITE.phone);
     $('vol-phone').textContent = SG.config.SITE.phoneDisplay;
     $('vol-types').innerHTML = V.types.map(function (t) { return '<div class="card p-6"><h3 class="font-bold text-lg">' + esc(t.name) + '</h3><p class="mt-2 text-slate-600 text-[0.95rem]">' + esc(t.desc) + '</p></div>'; }).join('');
-    $('vol-groups').innerHTML = V.groups.map(function (g) { return '<li class="flex items-center gap-3 rounded-2xl bg-white border border-stone-200 p-4"><span class="text-[#C2410C]">' + SG.icon(g.icon, 'w-6 h-6') + '</span><span class="font-bold text-[0.95rem]">' + esc(g.name) + '</span></li>'; }).join('');
+    $('vol-groups').innerHTML = V.groups.map(function (g) { return '<li class="flex items-center gap-3 rounded-2xl bg-white border border-stone-200 p-4"><span class="text-[#B45309]">' + SG.icon(g.icon, 'w-6 h-6') + '</span><span class="font-bold text-[0.95rem]">' + esc(g.name) + '</span></li>'; }).join('');
 
     /* ---------- 職缺 ---------- */
     $('jobs-more').href = data.jobsUrl;
     $('job-list').innerHTML = data.jobs.map(function (j) {
       return '<details class="acc card"><summary class="p-6 md:p-7 flex gap-4 items-start cursor-pointer list-none">'
-        + '<span class="flex-1"><span class="flex flex-wrap gap-2 text-xs font-bold"><span class="rounded-full bg-orange-50 text-[#C2410C] px-3 py-1">' + esc(j.type) + '</span><span class="rounded-full bg-stone-100 text-slate-700 px-3 py-1">需求 ' + esc(j.need) + '</span></span>'
-        + '<span class="block mt-3 text-xl font-bold">' + esc(j.title) + '</span><span class="block mt-1 font-bold text-[#C2410C]">' + esc(j.pay) + '</span></span>'
+        + '<span class="flex-1"><span class="flex flex-wrap gap-2 text-xs font-bold"><span class="rounded-full bg-orange-50 text-[#B45309] px-3 py-1">' + esc(j.type) + '</span><span class="rounded-full bg-stone-100 text-slate-700 px-3 py-1">需求 ' + esc(j.need) + '</span></span>'
+        + '<span class="block mt-3 text-xl font-bold">' + esc(j.title) + '</span><span class="block mt-1 font-bold text-[#B45309]">' + esc(j.pay) + '</span></span>'
         + '<span class="acc-icon acc-chev w-10 h-10 rounded-full border border-stone-200 grid place-items-center shrink-0">' + SG.icon('chevron', 'w-5 h-5') + '</span></summary>'
         + '<dl class="px-6 md:px-7 pb-7 grid gap-3 text-[0.95rem]"><div><dt class="font-bold">工作內容</dt><dd class="text-slate-600">' + esc(j.duty) + '</dd></div><div><dt class="font-bold">任用資格</dt><dd class="text-slate-600">' + esc(j.req) + '</dd></div><div><dt class="font-bold">上班地點</dt><dd class="text-slate-600">' + esc(j.place) + '</dd></div>'
         + '<div class="pt-2"><a href="tel:+88647285420" class="btn btn-ghost !min-h-[44px] text-sm">' + SG.icon('phone', 'w-4 h-4') + '應徵洽詢 04-7285420</a></div></dl></details>';
@@ -110,7 +110,7 @@ document.addEventListener('sg:ready', function () {
     $('shop-more').href = data.shop.more;
     $('shop-grid').innerHTML = data.shop.items.map(function (s) {
       return '<li class="card overflow-hidden"><div class="img-frame aspect-[4/3] bg-white"><img data-drive="' + esc(s.image) + '" data-width="400" alt="' + esc(s.name) + '商品照片" class="!object-contain"></div>'
-        + '<div class="p-4"><h3 class="font-bold text-[0.95rem] leading-snug">' + esc(s.name) + '</h3><p class="mt-1 font-bold text-[#C2410C]">NT$ ' + fmt(s.price) + '</p></div></li>';
+        + '<div class="p-4"><h3 class="font-bold text-[0.95rem] leading-snug">' + esc(s.name) + '</h3><p class="mt-1 font-bold text-[#B45309]">NT$ ' + fmt(s.price) + '</p></div></li>';
     }).join('');
 
     SG.drive.hydrate(document.getElementById('main'));

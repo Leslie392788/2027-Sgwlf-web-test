@@ -1,6 +1,21 @@
 /* Tailwind 原始檔：執行 npm run build:css 產生 css/tailwind.css（已預先建置並提交，網站本身不需要 Node.js）。 */
 @import "tailwindcss";
 
+/* 橘色色階改為舊官網 #E98725 色系（orange-500），全站 bg-orange-50 等類別自動套用 */
+@theme {
+  --color-orange-50: #FEF6EC;
+  --color-orange-100: #FDEAD2;
+  --color-orange-200: #FAD2A3;
+  --color-orange-300: #F4B26A;
+  --color-orange-400: #EE9A42;
+  --color-orange-500: #E98725;
+  --color-orange-600: #C96A12;
+  --color-orange-700: #B45309;
+  --color-orange-800: #92400E;
+  --color-orange-900: #78350F;
+  --color-orange-950: #451A03;
+}
+
 /* 掃描 HTML、JS 與 data/*.json（JSON 內的橫幅標題含 <br class="sm:hidden">） */
 @source "../*.html";
 @source "../js";
