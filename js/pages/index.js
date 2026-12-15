@@ -92,11 +92,6 @@ document.addEventListener('sg:ready', function () {
     show(0);
   });
 
-  /* 年數依今年自動計算 */
-  var y = new Date().getFullYear();
-  document.getElementById('years-since').dataset.count = y - 1992;
-  document.getElementById('uni-years').dataset.count = y - 1993;
-
   /* ---------- Bento Grid ---------- */
   var layout = {
     dementia: 'lg:col-span-2 lg:row-span-2 sm:col-span-2 lg:order-first feature',
@@ -137,9 +132,8 @@ document.addEventListener('sg:ready', function () {
     box.innerHTML = html; SG.drive.hydrate(box); SG.reveal(box);
   });
 
-  /* ---------- 最新動態 + 愛的故事 + 影片 ---------- */
-  Promise.all([SG.data.news(), SG.data.load('news')]).then(function (r) {
-    var items = r[0], videos = r[1].videos || [];
+  /* ---------- 最新動態 + 愛的故事 ---------- */
+  SG.data.news().then(function (items) {
     var news = items.filter(function (n) { return ['最新公告', '活動花絮', '媒體報導'].indexOf(n.category) > -1; });
     var f = news[0], rest = news.slice(1, 5);
     var box = document.getElementById('home-news');
@@ -169,18 +163,5 @@ document.addEventListener('sg:ready', function () {
     document.querySelectorAll('[data-scroll]').forEach(function (b) {
       b.addEventListener('click', function () { track.scrollBy({ left: track.clientWidth * 0.8 * b.dataset.scroll, behavior: 'smooth' }); });
     });
-
-    /* 影片：點擊後才載入 YouTube（隱私與效能） */
-    var v = videos[0];
-    if (v) {
-      var hv = document.getElementById('home-video');
-      hv.innerHTML = '<button type="button" class="group relative block w-full aspect-video rounded-[2rem] overflow-hidden bg-slate-800" aria-label="播放影片：' + esc(v.title) + '">'
-        + '<img src="https://img.youtube.com/vi/' + v.youtube + '/hqdefault.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition">'
-        + '<span class="absolute inset-0 grid place-items-center"><span class="w-20 h-20 rounded-full bg-white/95 grid place-items-center text-[#C2410C] shadow-xl group-hover:scale-110 transition">' + SG.icon('play', 'w-10 h-10') + '</span></span>'
-        + '<span class="absolute left-0 right-0 bottom-0 p-6 text-left text-white font-bold bg-gradient-to-t from-black/70">' + esc(v.title) + '</span></button>';
-      hv.querySelector('button').addEventListener('click', function () {
-        hv.innerHTML = '<div class="aspect-video rounded-[2rem] overflow-hidden"><iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/' + v.youtube + '?autoplay=1" title="' + esc(v.title) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
-      });
-    }
   });
 });

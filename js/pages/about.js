@@ -3,6 +3,11 @@ document.addEventListener('sg:ready', function () {
   'use strict';
   var esc = SG.esc, S = SG.config.SITE;
 
+  /* 數字看切膚：年數依今年自動計算 */
+  var y = new Date().getFullYear();
+  document.getElementById('years-since').dataset.count = y - 1992;
+  document.getElementById('uni-years').dataset.count = y - 1993;
+
   /* 頁內導覽捲動偵測 */
   var spyLinks = document.querySelectorAll('#about-nav [data-spy]');
   var spy = new IntersectionObserver(function (es) {
