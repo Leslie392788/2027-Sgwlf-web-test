@@ -184,11 +184,14 @@ details.acc > summary { list-style: none; cursor: pointer; }
 details.acc > summary::-webkit-details-marker { display: none; }
 details.acc .acc-icon { transition: transform .3s; }
 details.acc[open] .acc-icon { transform: rotate(45deg); }
+details.acc[open] .acc-icon.acc-chev { transform: rotate(180deg); }
 
 /* ---------- 原型提示條 ---------- */
 .proto-bar { background: repeating-linear-gradient(45deg, #1E293B 0 14px, #273449 14px 28px); }
 
 /* ---------- 表格（芳名錄） ---------- */
+.data-table th, .data-table td { padding: .85rem 1.25rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.data-table thead th { font-size: .875rem; color: #334155; white-space: nowrap; }
 .data-table th { position: sticky; top: 0; background: #F5F5F4; }
 .data-table tbody tr:nth-child(even) { background: #FAFAF9; }
 
@@ -251,3 +254,28 @@ details.acc[open] .acc-icon { transform: rotate(45deg); }
 .track-link-dark:hover { background: #fff; color: var(--ink); }
 
 } /* end @layer components */
+
+@layer components {
+  /* 組織架構圖 */
+  .org-node { display: inline-flex; align-items: center; justify-content: center; min-width: 9rem; padding: .85rem 1.5rem; border-radius: 1rem; border: 1.5px solid #FED7AA; background: var(--tint); font-weight: 700; color: var(--ink); }
+  .org-line { width: 2px; height: 1.75rem; background: #FDBA74; }
+  .org-branch::before { content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 2px; background: #FDBA74; }
+  .org-col { display: flex; flex-direction: column; align-items: center; position: relative; }
+  .org-col::before { content: ''; position: absolute; top: -1.5rem; height: 1.5rem; width: 2px; background: #FDBA74; }
+  .org-col .org-node { width: 100%; min-width: 0; background: #fff; }
+  .org-leaf { margin-top: .75rem; width: 100%; display: grid; gap: .4rem; font-size: .9rem; }
+  .org-leaf li { padding: .5rem .75rem; border-radius: .75rem; background: var(--canvas); border: 1px solid var(--line); text-align: center; }
+
+  /* 據點清單按鈕 */
+  .loc-btn { transition: border-color .2s, box-shadow .2s, background-color .2s; }
+  .loc-btn:hover { border-color: #FDBA74; }
+  .loc-btn[aria-pressed="true"] { border-color: var(--brand-ink); box-shadow: inset 0 0 0 1px var(--brand-ink); background: var(--tint); }
+}
+
+/* ---------- 字級放大時的精簡導覽（由 components.js 自動加上 html.nav-compact） ---------- */
+html.nav-compact nav[aria-label="主選單"], html.nav-compact .mega { display: none !important; }
+html.nav-compact [data-drawer-open] { display: inline-flex !important; }
+html.nav-compact .drawer-backdrop, html.nav-compact #sg-drawer:not([hidden]) { display: block !important; }
+/* HEADER_NAV:false 時，桌機也以「選單」按鈕開啟全站選單，並顯示文字標籤 */
+@media (min-width: 640px) { html.nav-menu-only .menu-label { display: inline !important; } html.nav-menu-only [data-drawer-open] { padding-inline: 1.1rem; } }
+@media (min-width: 1024px) { html.nav-menu-only #sg-drawer { max-width: 30rem; } }

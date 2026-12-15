@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>網站導覽｜切膚之愛基金會</title>
+  <meta name="description" content="切膚之愛基金會網站導覽：導盲磚快速鍵說明與全站頁面架構。">
+  <meta name="theme-color" content="#FAFAF9">
+  <link rel="icon" href="assets/img/fund-campus.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="css/custom.css">
+  <script src="js/config.js"></script>
+  <script src="js/a11y.js"></script>
+  <script src="js/data-loader.js" defer></script>
+  <script src="js/components.js" defer></script>
+</head>
+<body data-page="sitemap">
+  <div id="sg-header"></div>
+
+  <main id="main" tabindex="-1">
+    <section class="hero-bg border-b border-orange-100" aria-labelledby="page-title">
+      <div class="max-w-7xl mx-auto px-5 md:px-6 pt-8 pb-12 md:pt-12 md:pb-16">
+        <nav aria-label="麵包屑" class="text-sm text-slate-600 mb-8">
+          <ol class="flex items-center gap-2"><li><a href="index.html" class="hover:text-[#C2410C]">首頁</a></li><li aria-hidden="true">/</li><li aria-current="page" class="font-bold text-slate-800">網站導覽</li></ol>
+        </nav>
+        <p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">SITEMAP</p>
+        <h1 id="page-title" class="font-display text-4xl md:text-6xl font-bold">網站導覽</h1>
+        <p class="mt-5 text-lg text-slate-600 max-w-2xl">本網站依無障礙網頁規範設計，提供導盲磚快速鍵、字級調整與高對比模式。以下為全站架構與操作說明。</p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-5 md:px-6 pt-16 md:pt-20" aria-labelledby="ak-title">
+      <h2 id="ak-title" class="font-display text-3xl font-bold">快速鍵（Accesskey）說明</h2>
+      <p class="mt-3 text-slate-600">本網站的導盲磚（:::）分為三個區塊，可用鍵盤快速跳轉：</p>
+      <div class="mt-8 grid md:grid-cols-3 gap-5">
+        <div class="card p-8"><p class="font-display text-5xl font-bold text-[#C2410C]">Alt + U</p><h3 class="mt-4 text-xl font-bold">上方功能區塊</h3><p class="mt-2 text-slate-600">網站標題、主選單、字級與高對比切換。</p></div>
+        <div class="card p-8"><p class="font-display text-5xl font-bold text-[#C2410C]">Alt + C</p><h3 class="mt-4 text-xl font-bold">中央內容區塊</h3><p class="mt-2 text-slate-600">各頁面的主要內容。</p></div>
+        <div class="card p-8"><p class="font-display text-5xl font-bold text-[#C2410C]">Alt + Z</p><h3 class="mt-4 text-xl font-bold">下方頁尾區塊</h3><p class="mt-2 text-slate-600">聯絡資訊、立案與勸募字號、網站政策。</p></div>
+      </div>
+      <div class="mt-5 grid md:grid-cols-2 gap-5">
+        <div class="card p-8">
+          <h3 class="text-lg font-bold">不同瀏覽器的快速鍵</h3>
+          <ul class="mt-4 space-y-2 text-slate-700">
+            <li><strong>Chrome、Edge：</strong>Alt + 字母（Mac 為 Control + Option + 字母）</li>
+            <li><strong>Firefox：</strong>Alt + Shift + 字母</li>
+            <li><strong>Safari：</strong>Control + Option + 字母</li>
+          </ul>
+        </div>
+        <div class="card p-8">
+          <h3 class="text-lg font-bold">其他操作</h3>
+          <ul class="mt-4 space-y-2 text-slate-700">
+            <li><strong>Tab / Shift + Tab：</strong>移至下一個／上一個可操作項目</li>
+            <li><strong>Enter：</strong>開啟連結或展開選單；<strong>Esc：</strong>關閉選單</li>
+            <li><strong>字級：</strong>右上角「A- / A / A+」或手機選單「閱讀設定」</li>
+            <li><strong>高對比：</strong>右上角「高對比」，設定會自動記憶</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-5 md:px-6 pt-20 md:pt-24" aria-labelledby="tree-title">
+      <h2 id="tree-title" class="font-display text-3xl font-bold">全站架構</h2>
+      <div id="tree" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+  </main>
+
+  <div id="sg-footer"></div>
+
+  <script>
+  document.addEventListener('sg:ready', function () {
+    var esc = SG.esc, n = 0;
+    var home = '<section class="card p-8"><h3 class="text-xl font-bold"><a href="index.html" class="hover:text-[#C2410C]">' + (++n) + '. 首頁</a></h3><ul class="mt-4 space-y-2 text-slate-700"><li>主視覺輪播橫幅</li><li>快捷選單</li><li>家屬／支持者雙軌入口</li><li>服務 Bento 卡片、影響力數據、最新消息、愛的故事</li></ul></section>';
+    document.getElementById('tree').innerHTML = home + SG.NAV.map(function (c) {
+      var idx = ++n;
+      return '<section class="card p-8"><h3 class="text-xl font-bold"><a href="' + esc(c.href) + '" class="hover:text-[#C2410C]">' + idx + '. ' + esc(c.label) + '</a></h3>'
+        + c.groups.map(function (g, gi) {
+          return '<h4 class="mt-5 text-sm font-bold text-[#C2410C]">' + idx + '.' + (gi + 1) + ' ' + esc(g.title) + '</h4><ul class="mt-2 space-y-1.5">'
+            + g.links.map(function (l) { return '<li><a href="' + esc(l[1]) + '" class="text-slate-700 hover:text-[#C2410C] underline-offset-4 hover:underline">' + esc(l[0]) + '</a></li>'; }).join('') + '</ul>';
+        }).join('') + '</section>';
+    }).join('');
+  });
+  </script>
+</body>
+</html>

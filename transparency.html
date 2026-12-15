@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>公開徵信｜切膚之愛基金會</title>
+  <meta name="description" content="切膚之愛基金會公開徵信：捐款芳名錄查詢、實物捐贈、勸募字號與專案、年度工作報告與財務報表、隱私權與資訊安全政策。">
+  <meta name="theme-color" content="#FAFAF9">
+  <link rel="icon" href="assets/img/fund-campus.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="css/custom.css">
+  <script src="js/config.js"></script>
+  <script src="js/a11y.js"></script>
+  <script src="js/data-loader.js" defer></script>
+  <script src="js/components.js" defer></script>
+</head>
+<body data-page="transparency">
+  <div id="sg-header"></div>
+
+  <main id="main" tabindex="-1">
+    <section class="hero-bg border-b border-orange-100" aria-labelledby="page-title">
+      <div class="max-w-7xl mx-auto px-5 md:px-6 pt-8 pb-14 md:pt-12 md:pb-20">
+        <nav aria-label="麵包屑" class="text-sm text-slate-600 mb-8">
+          <ol class="flex items-center gap-2"><li><a href="index.html" class="hover:text-[#C2410C]">首頁</a></li><li aria-hidden="true">/</li><li aria-current="page" class="font-bold text-slate-800">公開徵信</li></ol>
+        </nav>
+        <div class="grid lg:grid-cols-[1.2fr_1fr] gap-10 items-end">
+          <div>
+            <p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">TRANSPARENCY</p>
+            <h1 id="page-title" class="font-display text-4xl md:text-6xl font-bold">公開徵信</h1>
+            <p class="mt-5 text-lg text-slate-600 max-w-xl">每一筆善款的來源與去向都公開透明。您可以查詢捐款芳名錄、勸募核准文號，以及歷年工作報告與財務報表。</p>
+          </div>
+          <ul class="grid grid-cols-2 gap-3">
+            <li><a href="#donors" class="card card-hover p-5 flex flex-col gap-3 h-full"><span data-icon="search" class="text-[#C2410C]"></span><span class="font-bold">捐款芳名錄</span></a></li>
+            <li><a href="#permits" class="card card-hover p-5 flex flex-col gap-3 h-full"><span data-icon="shield" class="text-[#C2410C]"></span><span class="font-bold">勸募字號與專案</span></a></li>
+            <li><a href="#reports" class="card card-hover p-5 flex flex-col gap-3 h-full"><span data-icon="file" class="text-[#C2410C]"></span><span class="font-bold">年度財務報表</span></a></li>
+            <li><a href="#privacy" class="card card-hover p-5 flex flex-col gap-3 h-full"><span data-icon="eye" class="text-[#C2410C]"></span><span class="font-bold">隱私與資安政策</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 捐款芳名錄 ============ -->
+    <section id="donors" class="max-w-7xl mx-auto px-5 md:px-6 pt-20 md:pt-24 scroll-mt-32" aria-labelledby="donor-title">
+      <p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">DONOR LIST</p>
+      <h2 id="donor-title" class="font-display text-3xl md:text-[2.6rem] font-bold">捐款芳名錄查詢</h2>
+      <p class="mt-3 text-slate-600">選擇年度、月份或輸入感謝狀抬頭關鍵字，即時篩選。</p>
+
+      <form id="donor-form" class="card p-6 md:p-8 mt-8 grid sm:grid-cols-2 lg:grid-cols-[1fr_1fr_2fr_auto] gap-5 items-end" role="search" onsubmit="return false">
+        <div><label for="f-year" class="block font-bold mb-2">所屬年度</label><select id="f-year" class="field"><option value="">全部年度</option></select></div>
+        <div><label for="f-month" class="block font-bold mb-2">所屬月份</label><select id="f-month" class="field"><option value="">全部月份</option></select></div>
+        <div class="sm:col-span-2 lg:col-span-1"><label for="f-kw" class="block font-bold mb-2">關鍵字（感謝狀抬頭）</label><input id="f-kw" type="search" class="field" placeholder="例如：陳、善心人士" autocomplete="off"></div>
+        <button type="reset" class="btn btn-ghost">重設</button>
+      </form>
+
+      <div class="mt-6 grid sm:grid-cols-3 gap-4" aria-live="polite">
+        <div class="rounded-3xl bg-white border border-stone-200 p-5"><p class="text-sm text-slate-600">符合筆數</p><p id="s-count" class="font-display text-3xl font-bold mt-1">0</p></div>
+        <div class="rounded-3xl bg-white border border-stone-200 p-5"><p class="text-sm text-slate-600">金額合計（新台幣）</p><p id="s-sum" class="font-display text-3xl font-bold mt-1">0</p></div>
+        <div class="rounded-3xl bg-[#FFF7ED] border border-orange-100 p-5 text-sm text-[#9A3412]"><p class="font-bold">原型示意資料</p><p class="mt-1">姓名已遮蔽、筆數為隨機樣本。正式版由資料庫即時查詢；目前完整名單請見 <a id="donor-old" href="#" target="_blank" rel="noopener" class="underline font-bold">舊官網芳名錄</a>。</p></div>
+      </div>
+
+      <div class="card mt-6 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="data-table w-full min-w-[560px] text-left">
+            <caption class="sr-only" id="donor-caption">捐款芳名錄查詢結果</caption>
+            <thead><tr><th scope="col">年度</th><th scope="col">月份</th><th scope="col">開立日期</th><th scope="col" class="text-right">金額（元）</th><th scope="col">感謝狀抬頭</th></tr></thead>
+            <tbody id="donor-body"></tbody>
+          </table>
+        </div>
+        <nav id="pager" aria-label="芳名錄分頁" class="flex flex-wrap items-center justify-between gap-3 p-4 border-t border-stone-200"></nav>
+      </div>
+    </section>
+
+    <!-- ============ 實物捐贈 ============ -->
+    <section id="in-kind" class="max-w-7xl mx-auto px-5 md:px-6 pt-10 scroll-mt-32" aria-labelledby="ik-title">
+      <div class="card p-8 md:p-10 flex flex-col md:flex-row gap-6 md:items-center">
+        <span class="w-14 h-14 rounded-2xl bg-orange-50 text-[#C2410C] grid place-items-center shrink-0" data-icon="gift"></span>
+        <div class="flex-1"><h2 id="ik-title" class="text-2xl font-bold">實物捐贈芳名錄</h2><p class="text-slate-600 mt-2">依半年度公告實物捐贈徵信錄（日期、品項、捐贈者、單位與數量），例如「115 年度 1–6 月實物捐贈徵信錄」。</p></div>
+        <a id="ik-link" href="#" target="_blank" rel="noopener" class="btn btn-ghost shrink-0">查看徵信錄<span class="sr-only">（另開新視窗）</span><span data-icon="external"></span></a>
+      </div>
+    </section>
+
+    <!-- ============ 勸募字號 ============ -->
+    <section id="permits" class="mt-24 md:mt-32 bg-[#1E293B] text-white scroll-mt-32" aria-labelledby="pm-title">
+      <div class="max-w-7xl mx-auto px-5 md:px-6 py-20 md:py-24">
+        <div class="grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16">
+          <div>
+            <p class="text-sm font-bold tracking-[0.2em] text-orange-300 mb-3">FUNDRAISING PERMITS</p>
+            <h2 id="pm-title" class="font-display text-3xl md:text-[2.6rem] font-bold">勸募字號與專案成果</h2>
+            <p class="mt-4 text-slate-300">依《公益勸募條例》辦理，每項勸募活動皆經衛生福利部核准，並公告募得款使用情形。</p>
+            <div class="mt-8 rounded-3xl bg-white/10 border border-white/15 p-6">
+              <p class="text-sm text-orange-200 font-bold">目前核准中</p>
+              <p id="pm-current" class="mt-2 font-display text-2xl font-bold leading-snug"></p>
+            </div>
+          </div>
+          <ol id="pm-list" class="space-y-3"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 年度報告 ============ -->
+    <section id="reports" class="max-w-7xl mx-auto px-5 md:px-6 pt-24 md:pt-32 scroll-mt-32" aria-labelledby="rp-title">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+        <div><p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">ANNUAL REPORTS</p>
+        <h2 id="rp-title" class="font-display text-3xl md:text-[2.6rem] font-bold">年度工作報告與財務報表</h2>
+        <p class="mt-3 text-slate-600">依年度展開，可線上預覽或下載 PDF。</p></div>
+      </div>
+      <div id="rp-list" class="space-y-4"></div>
+      <p class="mt-6 text-sm text-slate-600 rounded-2xl border border-dashed border-stone-300 p-4">＊原型說明：檔案改放 Google Drive 後，於 <code>data/transparency.json</code> 填入 <code>driveId</code>，即可在本頁直接預覽與下載；未填時連到舊官網原頁。</p>
+    </section>
+
+    <!-- ============ 隱私權與資安 ============ -->
+    <section class="max-w-7xl mx-auto px-5 md:px-6 pt-24 md:pt-32" aria-label="網站政策">
+      <div class="grid lg:grid-cols-2 gap-5">
+        <details id="privacy" class="acc card scroll-mt-32">
+          <summary class="p-7 md:p-8 flex items-center gap-4"><span class="w-12 h-12 rounded-2xl bg-orange-50 text-[#C2410C] grid place-items-center shrink-0" data-icon="eye"></span><span class="flex-1"><span class="block text-xl font-bold">隱私權宣告</span><span class="block text-sm text-slate-600 mt-1">個人資料的蒐集、保護與您的權利</span></span><span class="acc-icon acc-chev w-10 h-10 rounded-full border border-stone-200 grid place-items-center shrink-0" data-icon="chevron"></span></summary>
+          <div class="px-7 md:px-8 pb-8 space-y-4 text-slate-700 text-[0.95rem]">
+            <div><h3 class="font-bold text-slate-900">資料之蒐集與運用</h3><p class="mt-1">使用服務信箱、問卷等互動功能時，本網站會保留您提供的姓名、電子郵件、聯絡方式及使用時間；一般瀏覽時伺服器會記錄 IP、瀏覽器與點選紀錄，僅供內部改善服務，決不對外公布。</p></div>
+            <div><h3 class="font-bold text-slate-900">資料之保護</h3><p class="mt-1">主機設有防火牆、防毒系統等安全防護措施，僅經授權人員可接觸個人資料，相關處理人員皆簽有保密合約。</p></div>
+            <div><h3 class="font-bold text-slate-900">與第三人共用之政策</h3><p class="mt-1">絕不提供、交換、出租或出售您的個人資料，但經您書面同意、法律明文規定或為免除您生命財產危險等情形不在此限。</p></div>
+            <div><h3 class="font-bold text-slate-900">您的權利</h3><p class="mt-1">依個人資料保護法第 3 條，您可請求查詢、閱覽、製給複製本、補充更正、停止蒐集處理利用或刪除。請洽 04-7285420 或 D9098@cch.org.tw。</p></div>
+            <div><h3 class="font-bold text-slate-900">Cookie 之使用</h3><p class="mt-1">為提供最佳服務會使用 Cookie，您可於瀏覽器設定拒絕，但部分功能可能無法正常執行。</p></div>
+            <a href="https://www.sgwlf.org.tw/private.php" target="_blank" rel="noopener" class="track-link">完整條文（舊官網）<span data-icon="external"></span></a>
+          </div>
+        </details>
+        <details id="security" class="acc card scroll-mt-32">
+          <summary class="p-7 md:p-8 flex items-center gap-4"><span class="w-12 h-12 rounded-2xl bg-orange-50 text-[#C2410C] grid place-items-center shrink-0" data-icon="shield"></span><span class="flex-1"><span class="block text-xl font-bold">資訊安全政策</span><span class="block text-sm text-slate-600 mt-1">資安作業、網路安全與存取控制</span></span><span class="acc-icon acc-chev w-10 h-10 rounded-full border border-stone-200 grid place-items-center shrink-0" data-icon="chevron"></span></summary>
+          <div class="px-7 md:px-8 pb-8 space-y-4 text-slate-700 text-[0.95rem]">
+            <div><h3 class="font-bold text-slate-900">資訊安全作業及保護</h3><p class="mt-1">建立資安事件處理程序與變更管理通報機制，依個資法審慎處理個人資訊，並定期備份與備援，確保災害時可迅速回復。</p></div>
+            <div><h3 class="font-bold text-slate-900">網路安全管理</h3><p class="mt-1">對外網點設立防火牆並執行嚴謹身分辨識；機密資料不存放於對外系統、不以電子郵件傳送；定期查核並更新防毒系統。</p></div>
+            <div><h3 class="font-bold text-slate-900">系統存取控制管理</h3><p class="mt-1">訂定通行密碼核發與變更程序，依職務必要權限設定帳號密碼並定期更新。</p></div>
+            <a href="https://www.sgwlf.org.tw/policy.php" target="_blank" rel="noopener" class="track-link">完整條文（舊官網）<span data-icon="external"></span></a>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div id="sg-footer"></div>
+
+  <script>
+  document.addEventListener('sg:ready', function () {
+    'use strict';
+    var esc = SG.esc, $ = function (id) { return document.getElementById(id); };
+    var fmt = function (n) { return Number(n).toLocaleString('zh-TW'); };
+    /* 從頁尾或選單連到 #privacy / #security 時自動展開 */
+    function openHash() { var t = location.hash && document.querySelector(location.hash); if (t && t.tagName === 'DETAILS') t.open = true; }
+    openHash(); window.addEventListener('hashchange', openHash);
+
+    SG.data.load('transparency').then(function (d) {
+      /* ---------- 芳名錄 ---------- */
+      $('donor-old').href = d.donorsUrl; $('ik-link').href = d.inKindUrl;
+      var rows = d.donorsSample.slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
+      var years = rows.map(function (r) { return r.year; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      $('f-year').insertAdjacentHTML('beforeend', years.map(function (y) { return '<option value="' + y + '">' + y + ' 年</option>'; }).join(''));
+      $('f-month').insertAdjacentHTML('beforeend', Array.from({ length: 12 }, function (_, i) { return '<option value="' + (i + 1) + '">' + String(i + 1).padStart(2, '0') + ' 月</option>'; }).join(''));
+      var PER = 15, page = 1, list = rows;
+      function filter() {
+        var y = $('f-year').value, m = $('f-month').value, kw = $('f-kw').value.trim();
+        list = rows.filter(function (r) { return (!y || r.year == y) && (!m || r.month == m) && (!kw || r.name.indexOf(kw) > -1); });
+        page = 1; draw();
+      }
+      function draw() {
+        var pages = Math.max(1, Math.ceil(list.length / PER));
+        $('s-count').textContent = fmt(list.length);
+        $('s-sum').textContent = fmt(list.reduce(function (s, r) { return s + r.amount; }, 0));
+        $('donor-caption').textContent = '捐款芳名錄查詢結果，共 ' + list.length + ' 筆，第 ' + page + ' / ' + pages + ' 頁';
+        $('donor-body').innerHTML = list.length ? list.slice((page - 1) * PER, page * PER).map(function (r) {
+          return '<tr><td>' + r.year + '</td><td>' + String(r.month).padStart(2, '0') + '</td><td>' + esc(r.date) + '</td><td class="text-right font-bold tabular-nums">' + fmt(r.amount) + '</td><td>' + esc(r.name) + '</td></tr>';
+        }).join('') : '<tr><td colspan="5" class="text-center py-10 text-slate-600">查無符合條件的資料，請調整篩選條件。</td></tr>';
+        $('pager').innerHTML = '<p class="text-sm text-slate-600">第 ' + page + ' / ' + pages + ' 頁</p><div class="flex gap-2">'
+          + '<button type="button" class="btn btn-ghost !min-h-[44px] text-sm" data-p="-1"' + (page <= 1 ? ' disabled aria-disabled="true"' : '') + '>上一頁</button>'
+          + '<button type="button" class="btn btn-ghost !min-h-[44px] text-sm" data-p="1"' + (page >= pages ? ' disabled aria-disabled="true"' : '') + '>下一頁</button></div>';
+      }
+      $('pager').addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (!b || b.disabled) return; page += +b.dataset.p; draw(); $('donor-body').closest('.card').scrollIntoView({ block: 'start' }); });
+      var t;
+      $('donor-form').addEventListener('input', function () { clearTimeout(t); t = setTimeout(filter, 150); });
+      $('donor-form').addEventListener('change', filter);
+      $('donor-form').addEventListener('reset', function () { setTimeout(filter, 0); });
+      filter();
+
+      /* ---------- 勸募 ---------- */
+      $('pm-current').textContent = d.campaigns[0].permit;
+      $('pm-list').innerHTML = d.campaigns.map(function (c) {
+        var pending = /待填入/.test(c.permit);
+        return '<li><a href="' + esc(c.url) + '" target="_blank" rel="noopener" class="group flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 p-5 transition">'
+          + '<time class="text-sm text-slate-300 shrink-0 tabular-nums" datetime="' + esc(c.date) + '">' + esc(c.date).replace(/-/g, '.') + '</time>'
+          + '<span class="flex-1"><span class="block font-bold leading-snug">' + esc(c.title) + '</span><span class="block mt-1 text-sm ' + (pending ? 'text-slate-400' : 'text-orange-200') + '">勸募字號：' + esc(c.permit) + '</span></span>'
+          + '<span class="text-xs font-bold rounded-full px-3 py-1 self-start sm:self-center ' + (c.status === '進行中' ? 'bg-orange-200 text-[#7C2D12]' : 'bg-white/15 text-white') + '">' + esc(c.status || '已結案') + '</span>'
+          + '<span class="sr-only">（另開新視窗）</span></a></li>';
+      }).join('');
+
+      /* ---------- 年度報告 ---------- */
+      $('rp-list').innerHTML = d.reports.map(function (y, i) {
+        return '<details class="acc card"' + (i === 0 ? ' open' : '') + '><summary class="p-6 md:p-7 flex items-center gap-4">'
+          + '<span class="font-display text-3xl font-bold text-[#C2410C] w-24 shrink-0">' + esc(y.year) + '</span>'
+          + '<span class="flex-1"><span class="block font-bold text-lg">民國 ' + esc(y.year) + ' 年度</span><span class="block text-sm text-slate-600">' + y.items.length + ' 份文件</span></span>'
+          + '<span class="acc-icon acc-chev w-10 h-10 rounded-full border border-stone-200 grid place-items-center shrink-0">' + SG.icon('chevron', 'w-5 h-5') + '</span></summary>'
+          + '<ul class="px-6 md:px-7 pb-7 space-y-3">' + y.items.map(function (r, j) {
+            var pv = SG.drive.pdfPreview(r.driveId), dl = SG.drive.pdfDownload(r.driveId);
+            return '<li class="rounded-2xl border border-stone-200 p-5"><div class="flex flex-col md:flex-row md:items-center gap-4">'
+              + '<span class="w-11 h-11 rounded-xl bg-orange-50 text-[#C2410C] grid place-items-center shrink-0">' + SG.icon('file', 'w-5 h-5') + '</span>'
+              + '<span class="flex-1"><span class="block font-bold">' + esc(r.title) + '</span><span class="block text-sm text-slate-600">' + esc(r.type) + '・公告 ' + esc(r.date).replace(/-/g, '.') + '</span></span>'
+              + '<span class="flex flex-wrap gap-2">'
+              + (pv ? '<button type="button" class="btn btn-ghost !min-h-[44px] text-sm" data-preview="' + esc(pv) + '" aria-expanded="false" aria-controls="pv-' + i + '-' + j + '">' + SG.icon('eye', 'w-4 h-4') + '線上預覽</button>'
+                    + '<a class="btn btn-primary !min-h-[44px] text-sm" href="' + esc(dl) + '">' + SG.icon('download', 'w-4 h-4') + '下載 PDF</a>'
+                    : '<a class="btn btn-ghost !min-h-[44px] text-sm" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + SG.icon('external', 'w-4 h-4') + '檢視文件<span class="sr-only">：' + esc(r.title) + '（另開新視窗，舊官網）</span></a>')
+              + '</span></div>' + (pv ? '<div id="pv-' + i + '-' + j + '" class="mt-4" hidden></div>' : '') + '</li>';
+          }).join('') + '</ul></details>';
+      }).join('');
+      $('rp-list').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-preview]'); if (!b) return;
+        var box = $(b.getAttribute('aria-controls')), open = b.getAttribute('aria-expanded') === 'true';
+        if (!open && !box.firstChild) box.innerHTML = '<iframe src="' + b.dataset.preview + '" title="文件預覽" class="w-full h-[70vh] rounded-2xl border border-stone-200" loading="lazy"></iframe>';
+        box.hidden = open; b.setAttribute('aria-expanded', String(!open));
+      });
+      SG.icons($('main'));
+    });
+  });
+  </script>
+</body>
+</html>

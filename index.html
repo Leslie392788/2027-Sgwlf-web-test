@@ -29,7 +29,7 @@
 
     <!-- ========== 1. 全幅輪播橫幅（內容：data/banners.json） ========== -->
     <section id="banner" class="relative bg-slate-900 text-white" aria-roledescription="carousel" aria-label="首頁焦點橫幅">
-      <div id="banner-track" class="relative h-[min(78svh,640px)] min-h-[460px] md:h-[clamp(500px,72vh,720px)] overflow-hidden" aria-live="off"></div>
+      <div id="banner-track" class="relative h-[min(78svh,40rem)] min-h-[31rem] md:h-[clamp(34rem,72vh,45rem)] overflow-hidden" aria-live="off"></div>
       <!-- 控制列 -->
       <div class="absolute inset-x-0 bottom-24 md:bottom-28 z-20 pointer-events-none">
         <div class="max-w-7xl mx-auto px-5 md:px-6 flex items-center gap-3 md:gap-5">
@@ -284,14 +284,14 @@
         var label = 'role="group" aria-roledescription="slide" aria-label="第 ' + (i + 1) + ' 張，共 ' + n + ' 張"';
         if (b.type === 'image') {
           return '<div class="slide absolute inset-0" ' + label + ' style="background:' + (b.bg || '#1E293B') + '">'
-            + '<a href="' + esc(b.href || '#') + '" class="absolute inset-0 flex items-center justify-center pb-24 md:pb-28">'
+            + '<a href="' + esc(b.href || '#') + '" class="absolute inset-0 flex items-center justify-center pb-36 md:pb-40">'
             + '<img data-drive="' + esc(b.image) + '" data-width="1920" alt="' + esc(b.alt) + '" class="w-full max-w-[1600px] h-auto max-h-full object-contain"' + (i ? '' : ' loading="eager"') + '></a></div>';
         }
         return '<div class="slide absolute inset-0" ' + label + '>'
           + '<div class="img-frame absolute inset-0 !bg-slate-800"><img data-drive="' + esc(b.image) + '" data-width="1920" alt="' + esc(b.alt) + '" class="kb absolute inset-0"' + (i ? '' : ' loading="eager" fetchpriority="high"') + '></div>'
           + '<div class="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/45 to-slate-950/5" aria-hidden="true"></div>'
           + '<div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" aria-hidden="true"></div>'
-          + '<div class="relative h-full max-w-7xl mx-auto px-5 md:px-6 flex flex-col justify-center pb-24 md:pb-28">'
+          + '<div class="relative h-full max-w-7xl mx-auto px-5 md:px-6 flex flex-col justify-center pb-36 md:pb-40">'
           + '<p class="slide-in inline-flex self-start items-center gap-2 rounded-full bg-white/15 backdrop-blur border border-white/25 px-4 py-1.5 text-sm font-bold"><span class="w-2 h-2 rounded-full bg-[#F37021]"></span>' + esc(b.eyebrow) + '</p>'
           + '<' + (i ? 'h2' : 'h1') + ' class="slide-in mt-5 font-display text-[2.1rem] leading-[1.25] sm:text-5xl lg:text-6xl lg:leading-[1.18] font-bold max-w-5xl text-balance drop-shadow-lg">' + b.title + '</' + (i ? 'h2' : 'h1') + '>'
           + '<p class="slide-in mt-5 text-base md:text-xl text-white/90 max-w-2xl">' + esc(b.text) + '</p>'

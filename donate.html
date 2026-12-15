@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>捐款與參與｜切膚之愛基金會</title>
+  <meta name="description" content="支持切膚之愛基金會：線上捐款、郵政劃撥、電子發票愛心碼 9866、志工招募、人才招募與愛心義賣。">
+  <meta name="theme-color" content="#FAFAF9">
+  <link rel="icon" href="assets/img/fund-campus.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="css/custom.css">
+  <script src="js/config.js"></script>
+  <script src="js/a11y.js"></script>
+  <script src="js/data-loader.js" defer></script>
+  <script src="js/components.js" defer></script>
+</head>
+<body data-page="donate">
+  <div id="sg-header"></div>
+
+  <main id="main" tabindex="-1">
+    <!-- ============ Hero ============ -->
+    <section class="relative overflow-hidden bg-[#1E293B] text-white" aria-labelledby="page-title">
+      <img data-drive="heroCare" data-width="1600" alt="" class="absolute inset-0 w-full h-full object-cover opacity-35">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#1E293B] via-[#1E293B]/85 to-transparent" aria-hidden="true"></div>
+      <div class="relative max-w-7xl mx-auto px-5 md:px-6 pt-8 pb-16 md:pt-12 md:pb-24">
+        <nav aria-label="麵包屑" class="text-sm text-slate-300 mb-10">
+          <ol class="flex items-center gap-2"><li><a href="index.html" class="hover:text-white">首頁</a></li><li aria-hidden="true">/</li><li aria-current="page" class="font-bold text-white">捐款與參與</li></ol>
+        </nav>
+        <p class="text-sm font-bold tracking-[0.2em] text-orange-300 mb-4">GIVE · VOLUNTEER · JOIN US</p>
+        <h1 id="page-title" class="font-display text-4xl md:text-6xl font-bold leading-tight">您的每一份心意，<br>都是切膚之愛的延續</h1>
+        <p class="mt-6 text-lg text-slate-200 max-w-xl">捐款、擔任志工、加入團隊或購買紀念商品，都是陪伴長輩與家庭的方式。</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="#calculator" class="btn btn-primary">開始捐款試算</a>
+          <a href="#volunteer" class="btn bg-white/10 border border-white/30 text-white hover:bg-white hover:text-slate-900">成為志工</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 頁內導覽 -->
+    <nav aria-label="本頁章節" class="sticky z-30 bg-[#FAFAF9]/90 backdrop-blur border-b border-stone-200" style="top:var(--header-h,72px)">
+      <ul id="page-nav" class="max-w-7xl mx-auto px-5 md:px-6 flex gap-2 overflow-x-auto py-3" style="scrollbar-width:none">
+        <li><a class="chip shrink-0 text-sm" href="#calculator">捐款試算</a></li>
+        <li><a class="chip shrink-0 text-sm" href="#channels">捐款管道</a></li>
+        <li><a class="chip shrink-0 text-sm" href="#projects">捐款方案</a></li>
+        <li><a class="chip shrink-0 text-sm" href="#volunteer">志工招募</a></li>
+        <li><a class="chip shrink-0 text-sm" href="#jobs">人才招募</a></li>
+        <li><a class="chip shrink-0 text-sm" href="#shop">愛心義賣</a></li>
+      </ul>
+    </nav>
+
+    <!-- ============ 捐款試算器 ============ -->
+    <section id="calculator" class="max-w-7xl mx-auto px-5 md:px-6 pt-20 md:pt-24 scroll-mt-40" aria-labelledby="calc-title">
+      <p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">DONATE</p>
+      <h2 id="calc-title" class="font-display text-3xl md:text-[2.6rem] font-bold">三步驟，完成您的愛心</h2>
+      <p class="mt-4 text-slate-600 max-w-2xl">選擇方式、金額與用途，右側即時告訴您這份心意將帶來什麼。實際付款於藍新金流安全頁面完成，本網站不經手任何信用卡資料。</p>
+
+      <form id="calc" class="mt-10 grid lg:grid-cols-[1fr_420px] gap-6 lg:gap-8 items-start" onsubmit="return false" novalidate>
+        <div class="card p-6 md:p-10 space-y-10">
+          <fieldset>
+            <legend class="text-lg font-bold flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-[#1E293B] text-white grid place-items-center text-sm">1</span>捐款方式</legend>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <div class="radio-card relative"><input type="radio" name="freq" id="freq-once" value="once" checked><label for="freq-once">單筆捐款</label></div>
+              <div class="radio-card relative"><input type="radio" name="freq" id="freq-month" value="month"><label for="freq-month">定期定額（每月）</label></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="text-lg font-bold flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-[#1E293B] text-white grid place-items-center text-sm">2</span>捐款金額</legend>
+            <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="radio-card relative"><input type="radio" name="amt" id="amt-500" value="500"><label for="amt-500">NT$ 500</label></div>
+              <div class="radio-card relative"><input type="radio" name="amt" id="amt-1200" value="1200" checked><label for="amt-1200">NT$ 1,200</label></div>
+              <div class="radio-card relative"><input type="radio" name="amt" id="amt-3000" value="3000"><label for="amt-3000">NT$ 3,000</label></div>
+              <div class="radio-card relative"><input type="radio" name="amt" id="amt-custom" value="custom"><label for="amt-custom">自訂金額</label></div>
+            </div>
+            <div id="custom-wrap" class="mt-4" hidden>
+              <label for="custom" class="block font-bold mb-2">請輸入金額（新台幣，最低 100 元）</label>
+              <div class="relative max-w-xs"><span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-bold">NT$</span>
+              <input id="custom" type="number" inputmode="numeric" min="100" step="1" class="field !pl-14 text-lg font-bold" aria-describedby="custom-err"></div>
+              <p id="custom-err" class="mt-2 text-sm text-red-700 font-bold" hidden>請輸入 100 元以上的整數金額。</p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="text-lg font-bold flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-[#1E293B] text-white grid place-items-center text-sm">3</span>指定用途</legend>
+            <div id="purposes" class="mt-4 grid sm:grid-cols-2 gap-3"></div>
+          </fieldset>
+        </div>
+
+        <!-- 即時結果 -->
+        <aside class="lg:sticky" style="top:calc(var(--header-h,72px) + 80px)" aria-labelledby="result-title">
+          <div class="card overflow-hidden">
+            <div class="img-frame aspect-[16/9]"><img id="r-img" data-drive="campaign" data-width="800" alt=""></div>
+            <div class="p-7 md:p-8" aria-live="polite">
+              <h3 id="result-title" class="text-sm font-bold text-[#C2410C]">您的愛心試算</h3>
+              <p class="mt-2 flex items-baseline gap-2 flex-wrap"><span id="r-amt" class="font-display text-5xl font-bold">1,200</span><span id="r-unit" class="text-slate-600 font-bold">元／單筆</span></p>
+              <p id="r-year" class="mt-1 text-sm text-slate-600"></p>
+              <p id="r-purpose" class="mt-5 font-bold text-lg"></p>
+              <p id="r-impact" class="mt-2 text-slate-600"></p>
+              <p id="r-note" class="mt-4 text-sm rounded-2xl bg-orange-50 text-[#9A3412] p-4" hidden></p>
+              <a id="r-go" href="#" target="_blank" rel="noopener" class="btn btn-primary w-full mt-6 !min-h-[60px] text-lg"><span data-icon="heart"></span><span id="r-go-text">前往安全付款頁</span><span class="sr-only">（另開新視窗，藍新金流）</span></a>
+              <p class="mt-4 text-xs text-slate-600 flex gap-2"><span data-icon="shield" class="shrink-0"></span>付款由藍新金流（NewebPay）處理，採 SSL 加密；本會不會以電話要求您操作 ATM。</p>
+            </div>
+          </div>
+        </aside>
+      </form>
+      <p class="mt-6 text-sm text-slate-600 rounded-2xl border border-dashed border-stone-300 p-4">＊原型說明：試算結果以文字描述捐款用途，<strong>未換算為「幾份便當、幾頂假髮」</strong>，因舊官網未公開單位成本；如財務組提供，可在 <code>data/donate.json</code> 加入單價後自動顯示。<span id="receipt-note"></span></p>
+    </section>
+
+    <!-- ============ 捐款管道 ============ -->
+    <section id="channels" class="max-w-7xl mx-auto px-5 md:px-6 pt-24 md:pt-32 scroll-mt-40" aria-labelledby="ch-title">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+        <div><p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">WAYS TO GIVE</p>
+        <h2 id="ch-title" class="font-display text-3xl md:text-[2.6rem] font-bold">多元捐款管道</h2></div>
+        <p class="text-slate-600">捐款專線：<a id="don-phone" class="font-bold underline underline-offset-4" href="tel:+88647285420">04-7285420 分機 1304、1306</a></p>
+      </div>
+      <div id="ch-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <div class="mt-5 grid md:grid-cols-2 gap-5">
+        <div class="card p-8 flex flex-col sm:flex-row gap-6 sm:items-center">
+          <span class="w-14 h-14 rounded-2xl bg-orange-50 text-[#C2410C] grid place-items-center shrink-0" data-icon="file"></span>
+          <div class="flex-1"><h3 class="text-lg font-bold">信用卡捐款授權書</h3><p class="text-slate-600 text-sm mt-1">不便線上刷卡者，可下載填寫後傳真或郵寄至本會。</p></div>
+          <div class="flex gap-2 shrink-0"><a id="cc-pdf" href="#" class="btn btn-ghost !min-h-[44px] text-sm" target="_blank" rel="noopener"><span data-icon="download"></span>PDF</a></div>
+        </div>
+        <div class="card p-8 bg-[#FFF7ED] border-orange-100 flex gap-5 items-start">
+          <span class="w-14 h-14 rounded-2xl bg-white text-[#C2410C] grid place-items-center shrink-0" data-icon="calendar"></span>
+          <div><h3 class="text-lg font-bold">年度收據提醒</h3><p id="receipt" class="text-slate-700 mt-1"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 捐款方案 ============ -->
+    <section id="projects" class="mt-24 md:mt-32 bg-[#FFF7ED] scroll-mt-40" aria-labelledby="pj-title">
+      <div class="max-w-7xl mx-auto px-5 md:px-6 py-20 md:py-24">
+        <p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">CAMPAIGNS</p>
+        <h2 id="pj-title" class="font-display text-3xl md:text-[2.6rem] font-bold">進行中的捐款方案</h2>
+        <div id="pj-grid" class="mt-10 grid lg:grid-cols-3 gap-5"></div>
+        <p class="mt-6 text-sm text-slate-600">勸募字號與歷年專案成果，請見 <a href="transparency.html#permits" class="font-bold underline underline-offset-4 text-[#C2410C]">公開徵信</a>。</p>
+      </div>
+    </section>
+
+    <!-- ============ 志工招募 ============ -->
+    <section id="volunteer" class="max-w-7xl mx-auto px-5 md:px-6 pt-24 md:pt-32 scroll-mt-40" aria-labelledby="vol-title">
+      <div class="grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16">
+        <div>
+          <p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">VOLUNTEER</p>
+          <h2 id="vol-title" class="font-display text-3xl md:text-[2.6rem] font-bold">成為切膚之愛志工</h2>
+          <p class="mt-4 text-slate-600">用您的時間與專長，陪伴失智長輩、關懷癌友，或在活動與行政上一起出力。</p>
+          <div class="img-frame aspect-[4/3] rounded-3xl mt-8"><img data-drive="volunteer" data-width="900" alt="志工陪伴失智長輩進行團體活動"></div>
+          <div id="vol-types" class="mt-6 space-y-4"></div>
+          <h3 class="mt-8 font-bold text-lg">服務組別</h3>
+          <ul id="vol-groups" class="mt-3 grid sm:grid-cols-2 gap-3"></ul>
+        </div>
+
+        <div class="card p-6 md:p-10 self-start">
+          <h3 class="text-2xl font-bold">線上報名</h3>
+          <p class="mt-2 text-slate-600 text-sm">填寫後由志工督導與您聯繫。也可下載 <a id="vol-doc" href="#" class="font-bold underline underline-offset-4 text-[#C2410C]">志工基本資料表（Word）</a> 填寫後寄回。</p>
+          <form id="vol-form" class="mt-8 space-y-6" novalidate>
+            <div id="vol-err" class="hidden rounded-2xl bg-red-50 border border-red-200 text-red-800 p-4 text-sm font-bold" role="alert" tabindex="-1"></div>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div><label for="v-name" class="block font-bold mb-2">姓名 <span class="text-red-700" aria-hidden="true">*</span></label><input id="v-name" name="name" class="field" required autocomplete="name"></div>
+              <div><label for="v-phone" class="block font-bold mb-2">聯絡電話 <span class="text-red-700" aria-hidden="true">*</span></label><input id="v-phone" name="phone" type="tel" class="field" required autocomplete="tel" pattern="[0-9\-#\s]{8,}"></div>
+            </div>
+            <div><label for="v-email" class="block font-bold mb-2">電子信箱</label><input id="v-email" name="email" type="email" class="field" autocomplete="email"></div>
+            <fieldset><legend class="font-bold mb-3">志工類型 <span class="text-red-700" aria-hidden="true">*</span></legend>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="radio-card relative"><input type="radio" name="vtype" id="vt-long" value="長期志工" required><label for="vt-long">長期志工</label></div>
+                <div class="radio-card relative"><input type="radio" name="vtype" id="vt-short" value="短期（活動）志工"><label for="vt-short">短期（活動）志工</label></div>
+              </div>
+            </fieldset>
+            <fieldset><legend class="font-bold mb-3">有興趣的組別（可複選）</legend>
+              <div id="vol-checks" class="space-y-2"></div>
+            </fieldset>
+            <div><label for="v-time" class="block font-bold mb-2">可服務時段</label>
+              <select id="v-time" name="time" class="field"><option>平日上午</option><option>平日下午</option><option>週末</option><option>依活動配合</option></select></div>
+            <label class="flex gap-3 items-start text-sm"><input type="checkbox" id="v-age" required class="mt-1 w-5 h-5 accent-[#C2410C]"><span>我已年滿 18 歲（短期志工之在學學生請由督導聯繫確認）<span class="text-red-700" aria-hidden="true">*</span></span></label>
+            <label class="flex gap-3 items-start text-sm"><input type="checkbox" id="v-privacy" required class="mt-1 w-5 h-5 accent-[#C2410C]"><span>我已閱讀並同意 <a href="transparency.html#privacy" class="underline text-[#C2410C] font-bold">隱私權宣告</a><span class="text-red-700" aria-hidden="true">*</span></span></label>
+            <button type="submit" class="btn btn-primary w-full sm:w-auto">送出報名</button>
+            <p class="text-xs text-slate-500">＊原型展示：資料不會送出。正式版建議串接 Google 表單或後台系統。</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 人才招募 ============ -->
+    <section id="jobs" class="max-w-7xl mx-auto px-5 md:px-6 pt-24 md:pt-32 scroll-mt-40" aria-labelledby="job-title">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+        <div><p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">CAREERS</p>
+        <h2 id="job-title" class="font-display text-3xl md:text-[2.6rem] font-bold">人才招募</h2>
+        <p class="mt-3 text-slate-600">和我們一起，把照顧做成一份有溫度的專業。</p></div>
+        <a id="jobs-more" href="#" target="_blank" rel="noopener" class="track-link self-start">舊官網完整職缺說明<span data-icon="external"></span></a>
+      </div>
+      <div id="job-list" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- ============ 愛心義賣 ============ -->
+    <section id="shop" class="max-w-7xl mx-auto px-5 md:px-6 pt-24 md:pt-32 scroll-mt-40" aria-labelledby="shop-title">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+        <div><p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">CHARITY SHOP</p>
+        <h2 id="shop-title" class="font-display text-3xl md:text-[2.6rem] font-bold">切膚之愛紀念商品</h2>
+        <p class="mt-3 text-slate-600">義賣所得全數投入服務。訂購請來電：<a id="shop-phone" href="tel:+88647285420" class="font-bold underline underline-offset-4"></a></p></div>
+        <a id="shop-more" href="#" target="_blank" rel="noopener" class="track-link self-start">查看全部商品<span data-icon="external"></span></a>
+      </div>
+      <ul id="shop-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5"></ul>
+      <div class="mt-10 card p-8 flex flex-col md:flex-row gap-6 md:items-center">
+        <span class="w-14 h-14 rounded-2xl bg-orange-50 text-[#C2410C] grid place-items-center shrink-0" data-icon="gift"></span>
+        <div class="flex-1"><h3 class="text-lg font-bold">實物捐贈</h3><p class="text-slate-600 mt-1">如欲捐贈物資（如年菜、民生用品、照護耗材），請先來電洽詢目前需求，避免物資重複或無法使用。實物捐贈徵信請見公開徵信。</p></div>
+        <a href="transparency.html#in-kind" class="btn btn-ghost shrink-0">實物捐贈芳名錄</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="sg-footer"></div>
+
+  <script>
+  document.addEventListener('sg:ready', function () {
+    'use strict';
+    var esc = SG.esc, D = SG.config.DONATION, $ = function (id) { return document.getElementById(id); };
+    var fmt = function (n) { return Number(n).toLocaleString('zh-TW'); };
+
+    $('cc-pdf').href = D.creditCardForm;
+    $('receipt').textContent = D.receiptNotice;
+    $('receipt-note').textContent = ' ' + D.receiptNotice;
+
+    SG.data.load('donate').then(function (data) {
+      var P = data.purposes;
+
+      /* ---------- 試算器 ---------- */
+      $('purposes').innerHTML = P.map(function (p, i) {
+        return '<div class="radio-card relative"><input type="radio" name="purpose" id="pp-' + p.id + '" value="' + p.id + '"' + (i === 0 ? ' checked' : '') + '>'
+          + '<label for="pp-' + p.id + '" class="!justify-start gap-3 !text-left">' + SG.icon(p.icon, 'w-6 h-6 shrink-0') + '<span>' + esc(p.name) + '</span></label></div>';
+      }).join('');
+
+      var form = $('calc'), custom = $('custom');
+      function val(n) { var el = form.querySelector('input[name=' + n + ']:checked'); return el ? el.value : ''; }
+      function update() {
+        var freq = val('freq'), a = val('amt'), pid = val('purpose');
+        var p = P.find(function (x) { return x.id === pid; });
+        $('custom-wrap').hidden = a !== 'custom';
+        var amt = a === 'custom' ? parseInt(custom.value, 10) : +a;
+        var bad = a === 'custom' && (!amt || amt < 100);
+        $('custom-err').hidden = !(bad && custom.value !== '');
+        custom.setAttribute('aria-invalid', String(bad && custom.value !== ''));
+        $('r-amt').textContent = bad ? '—' : fmt(amt);
+        $('r-unit').textContent = freq === 'month' ? '元／每月' : '元／單筆';
+        $('r-year').textContent = (freq === 'month' && !bad) ? '一年累計 NT$ ' + fmt(amt * 12) + '，持續陪伴最需要的人。' : '';
+        $('r-purpose').textContent = '用於：' + p.name;
+        $('r-impact').textContent = p.impact;
+        var img = $('r-img'); if (img.dataset.drive !== p.image) { img.dataset.drive = p.image; img.removeAttribute('data-hydrated'); SG.drive.hydrate(img.parentNode); }
+
+        /* 對應舊站實際的藍新金流頁面 */
+        var url, note = '';
+        if (freq === 'once') {
+          url = D.online.once;
+          if (pid !== 'campus') note = '單筆線上捐款頁為「複合型全人照護園區」專案；如需指定「' + p.short + '」，請於付款頁備註欄註明，或來電 ' + D.contact + '。';
+        } else if (pid === 'meal') { url = D.online.monthlyMeal; }
+        else if (pid === 'wig') { url = D.online.monthlyWig; }
+        else {
+          url = D.creditCardForm;
+          note = '目前線上定期定額開放「老人送餐」與「癌友製髮」兩項；「' + p.short + '」定期捐款請下載信用卡授權書填寫後寄回。';
+        }
+        $('r-go').href = url;
+        $('r-go-text').textContent = url === D.creditCardForm ? '下載信用卡授權書' : (freq === 'month' ? '前往定期定額付款頁' : '前往單筆捐款付款頁');
+        $('r-go').setAttribute('aria-disabled', String(bad));
+        $('r-go').classList.toggle('opacity-50', bad);
+        $('r-go').classList.toggle('pointer-events-none', bad);
+        $('r-note').hidden = !note; $('r-note').textContent = note;
+      }
+      form.addEventListener('change', update);
+      custom.addEventListener('input', update);
+      form.querySelector('#amt-custom').addEventListener('change', function () { custom.focus(); });
+      update();
+
+      /* ---------- 捐款管道 ---------- */
+      $('ch-grid').innerHTML = data.channels.map(function (c) {
+        var body = c.id === 'online'
+          ? '<div class="mt-5 flex flex-col gap-2">'
+            + '<a class="btn btn-primary !min-h-[48px] text-sm" target="_blank" rel="noopener" href="' + esc(D.online.once) + '">單筆捐款（照護園區）<span class="sr-only">（另開新視窗）</span></a>'
+            + '<a class="btn btn-ghost !min-h-[48px] text-sm" target="_blank" rel="noopener" href="' + esc(D.online.monthlyMeal) + '">定期定額｜老人送餐<span class="sr-only">（另開新視窗）</span></a>'
+            + '<a class="btn btn-ghost !min-h-[48px] text-sm" target="_blank" rel="noopener" href="' + esc(D.online.monthlyWig) + '">定期定額｜癌友製髮<span class="sr-only">（另開新視窗）</span></a></div>'
+          : (c.detail ? '<ul class="mt-4 space-y-2 text-sm text-slate-600">' + c.detail.map(function (d) { return '<li class="flex gap-2"><span class="text-[#F37021] shrink-0" aria-hidden="true">•</span><span>' + esc(d) + '</span></li>'; }).join('') + '</ul>' : '');
+        var big = c.id === 'postal' ? '<p class="mt-4 font-display text-3xl font-bold tracking-wider">2251-7405</p>'
+          : c.id === 'invoice' ? '<p class="mt-4 font-display text-5xl font-bold tracking-[0.2em] text-[#C2410C]">9866</p>' : '';
+        var copy = c.copy ? '<button type="button" class="btn btn-ghost !min-h-[44px] text-sm mt-5 self-start" data-copy="' + esc(c.copy) + '">' + (c.id === 'invoice' ? '複製愛心碼' : '複製帳號') + '</button>' : '';
+        return '<article class="card p-7 md:p-8 flex flex-col' + '' + '">'
+          + '<span class="w-12 h-12 rounded-2xl bg-orange-50 text-[#C2410C] grid place-items-center">' + SG.icon(c.icon, 'w-6 h-6') + '</span>'
+          + '<h3 class="mt-5 text-xl font-bold">' + esc(c.name) + '</h3><p class="mt-2 text-slate-600">' + esc(c.desc) + '</p>' + big + body + copy + '</article>';
+      }).join('');
+      SG.bindCopy($('ch-grid'));
+
+      /* ---------- 捐款方案 ---------- */
+      var links = { campus: [['單筆捐款', D.online.once]], meal: [['定期定額捐款', D.online.monthlyMeal]], wig: [['定期定額捐款', D.online.monthlyWig]] };
+      $('pj-grid').innerHTML = P.filter(function (p) { return links[p.id]; }).map(function (p, i) {
+        return '<article class="card overflow-hidden flex flex-col' + (i === 0 ? ' lg:col-span-1' : '') + '">'
+          + '<div class="img-frame aspect-[16/10]"><img data-drive="' + esc(p.image) + '" data-width="800" alt=""></div>'
+          + '<div class="p-7 flex-1 flex flex-col"><h3 class="text-xl font-bold">' + esc(p.name) + '</h3>'
+          + (p.permit ? '<p class="mt-2 text-xs font-bold text-[#C2410C]">勸募字號：' + esc(p.permit) + '</p>' : '')
+          + '<p class="mt-3 text-slate-600 flex-1">' + esc(p.desc) + '</p>'
+          + '<div class="mt-6 flex flex-wrap gap-2">' + links[p.id].map(function (l) { return '<a class="btn btn-primary !min-h-[48px] text-sm" target="_blank" rel="noopener" href="' + esc(l[1]) + '">' + l[0] + '<span class="sr-only">：' + esc(p.short) + '（另開新視窗）</span></a>'; }).join('') + '</div></div></article>';
+      }).join('');
+
+      /* ---------- 志工 ---------- */
+      var V = data.volunteer;
+      $('vol-doc').href = V.form;
+      $('vol-types').innerHTML = V.types.map(function (t) { return '<div class="card p-6"><h3 class="font-bold text-lg">' + esc(t.name) + '</h3><p class="mt-2 text-slate-600 text-[0.95rem]">' + esc(t.desc) + '</p></div>'; }).join('');
+      $('vol-groups').innerHTML = V.groups.map(function (g) { return '<li class="flex items-center gap-3 rounded-2xl bg-white border border-stone-200 p-4"><span class="text-[#C2410C]">' + SG.icon(g.icon, 'w-6 h-6') + '</span><span class="font-bold text-[0.95rem]">' + esc(g.name) + '</span></li>'; }).join('');
+      $('vol-checks').innerHTML = V.groups.map(function (g, i) { return '<label class="flex gap-3 items-center rounded-xl border border-stone-200 bg-white px-4 py-3 cursor-pointer has-[:checked]:border-[#C2410C] has-[:checked]:bg-orange-50"><input type="checkbox" name="group" value="' + esc(g.name) + '" class="w-5 h-5 accent-[#C2410C]"><span>' + esc(g.name) + '</span></label>'; }).join('');
+
+      /* ---------- 職缺 ---------- */
+      $('jobs-more').href = data.jobsUrl;
+      $('job-list').innerHTML = data.jobs.map(function (j) {
+        return '<details class="acc card"><summary class="p-6 md:p-7 flex gap-4 items-start cursor-pointer list-none">'
+          + '<span class="flex-1"><span class="flex flex-wrap gap-2 text-xs font-bold"><span class="rounded-full bg-orange-50 text-[#C2410C] px-3 py-1">' + esc(j.type) + '</span><span class="rounded-full bg-stone-100 text-slate-700 px-3 py-1">需求 ' + esc(j.need) + '</span></span>'
+          + '<span class="block mt-3 text-xl font-bold">' + esc(j.title) + '</span><span class="block mt-1 font-bold text-[#C2410C]">' + esc(j.pay) + '</span></span>'
+          + '<span class="acc-icon acc-chev w-10 h-10 rounded-full border border-stone-200 grid place-items-center shrink-0">' + SG.icon('chevron', 'w-5 h-5') + '</span></summary>'
+          + '<dl class="px-6 md:px-7 pb-7 grid gap-3 text-[0.95rem]"><div><dt class="font-bold">工作內容</dt><dd class="text-slate-600">' + esc(j.duty) + '</dd></div><div><dt class="font-bold">任用資格</dt><dd class="text-slate-600">' + esc(j.req) + '</dd></div><div><dt class="font-bold">上班地點</dt><dd class="text-slate-600">' + esc(j.place) + '</dd></div>'
+          + '<div class="pt-2"><a href="tel:+88647285420" class="btn btn-ghost !min-h-[44px] text-sm">' + SG.icon('phone', 'w-4 h-4') + '應徵洽詢 04-7285420</a></div></dl></details>';
+      }).join('');
+
+      /* ---------- 義賣 ---------- */
+      $('shop-phone').textContent = data.shop.contact;
+      $('shop-more').href = data.shop.more;
+      $('shop-grid').innerHTML = data.shop.items.map(function (s) {
+        return '<li class="card overflow-hidden"><div class="img-frame aspect-[4/3] bg-white"><img data-drive="' + esc(s.image) + '" data-width="400" alt="' + esc(s.name) + '商品照片" class="!object-contain"></div>'
+          + '<div class="p-4"><h3 class="font-bold text-[0.95rem] leading-snug">' + esc(s.name) + '</h3><p class="mt-1 font-bold text-[#C2410C]">NT$ ' + fmt(s.price) + '</p></div></li>';
+      }).join('');
+
+      SG.drive.hydrate(document.getElementById('main'));
+      SG.icons(document.getElementById('main'));
+    });
+
+    /* ---------- 志工表單驗證 ---------- */
+    var vf = $('vol-form'), err = $('vol-err');
+    vf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msgs = [], first = null;
+      function chk(el, ok, msg) { el.setAttribute('aria-invalid', String(!ok)); if (!ok) { msgs.push(msg); first = first || el; } }
+      chk($('v-name'), $('v-name').value.trim() !== '', '請填寫姓名');
+      chk($('v-phone'), /^[0-9\-#\s]{8,}$/.test($('v-phone').value.trim()), '請填寫正確的聯絡電話');
+      var em = $('v-email').value.trim(); chk($('v-email'), !em || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em), '電子信箱格式不正確');
+      chk($('vt-long'), !!vf.querySelector('input[name=vtype]:checked'), '請選擇志工類型');
+      chk($('v-age'), $('v-age').checked, '請確認年齡條件');
+      chk($('v-privacy'), $('v-privacy').checked, '請勾選同意隱私權宣告');
+      if (msgs.length) {
+        err.innerHTML = '請修正以下 ' + msgs.length + ' 個欄位：<ul class="list-disc pl-5 mt-2 font-normal">' + msgs.map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ul>';
+        err.classList.remove('hidden'); err.focus();
+        return;
+      }
+      err.classList.add('hidden');
+      vf.innerHTML = '<div class="text-center py-10" role="status"><span class="inline-grid w-16 h-16 rounded-full bg-green-50 text-green-700 place-items-center">' + SG.icon('check', 'w-8 h-8') + '</span><p class="mt-5 text-2xl font-bold">感謝您的報名！</p><p class="mt-2 text-slate-600">（原型展示）志工督導將於 7 個工作天內與您聯繫。</p></div>';
+      vf.querySelector('[role=status]').setAttribute('tabindex', '-1'); vf.querySelector('[role=status]').focus();
+    });
+
+    /* 頁內導覽高亮 */
+    var links = [].slice.call(document.querySelectorAll('#page-nav a'));
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { var on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('is-active', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); s && io.observe(s); });
+  });
+  </script>
+</body>
+</html>

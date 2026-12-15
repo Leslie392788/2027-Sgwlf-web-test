@@ -194,7 +194,7 @@
 
     var links = SG.NAV.map(function (n) {
       var cur = n.id === page;
-      return '<li><button type="button" class="nav-link h-[72px] px-4 inline-flex items-center gap-1 font-bold text-[1.05rem] text-slate-800 hover:text-[#C2410C]" '
+      return '<li><button type="button" class="nav-link h-[72px] px-2.5 xl:px-4 inline-flex items-center gap-1 whitespace-nowrap font-bold text-base xl:text-[1.05rem] text-slate-800 hover:text-[#C2410C]" '
         + 'aria-expanded="false" aria-controls="mega-' + n.id + '" data-mega="' + n.id + '"' + (cur ? ' aria-current="page"' : '') + '>'
         + n.label + SG.icon('chevron', 'w-4 h-4 transition-transform') + '</button></li>';
     }).join('');
@@ -223,11 +223,11 @@
     var mainbar =
       '<div class="relative"><div class="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between gap-4 h-[72px]">'
       + logo()
-      + '<nav aria-label="主選單" class="hidden lg:block"><ul class="flex items-center">' + links + '</ul></nav>'
-      + '<div class="flex items-center gap-2">'
+      + '<nav aria-label="主選單" class="hidden lg:block shrink-0"><ul class="flex items-center">' + links + '</ul></nav>'
+      + '<div class="flex items-center gap-2 shrink-0">'
       + '<a href="news.html#search" class="w-11 h-11 grid place-items-center rounded-full hover:bg-orange-50 hover:text-[#C2410C]" aria-label="搜尋網站內容">' + SG.icon('search') + '</a>'
-      + '<a href="donate.html" class="btn btn-primary !min-h-[44px] !px-5 hidden sm:inline-flex">' + SG.icon('heart', 'w-4 h-4') + '立即支持</a>'
-      + '<button type="button" class="lg:hidden w-11 h-11 grid place-items-center rounded-full bg-white border border-stone-200" aria-label="開啟選單" aria-expanded="false" aria-controls="sg-drawer" data-drawer-open>' + SG.icon('menu') + '</button>'
+      + '<a href="donate.html" class="btn btn-primary !min-h-[44px] !px-5 hidden sm:inline-flex whitespace-nowrap">' + SG.icon('heart', 'w-4 h-4') + '立即支持</a>'
+      + '<button type="button" class="lg:hidden h-11 min-w-11 px-3 inline-flex items-center justify-center gap-2 rounded-full bg-white border border-stone-200 font-bold hover:border-[#F37021] hover:text-[#C2410C]" aria-label="開啟網站選單" aria-expanded="false" aria-controls="sg-drawer" data-drawer-open>' + SG.icon('menu') + '<span class="menu-label hidden">選單</span></button>'
       + '</div></div>' + megas + '</div>';
 
     var drawer =
@@ -384,7 +384,20 @@
   function bindScroll() {
     var h = document.querySelector('.sg-header');
     var setH = function () { document.documentElement.style.setProperty('--header-h', h.offsetHeight + 'px'); };
-    setH(); addEventListener('resize', setH);
+    /* 字級放大（A+）或視窗偏窄時，主選單放不下就自動改用漢堡選單，避免文字擠成多行 */
+    var html = document.documentElement;
+    var nav = document.querySelector('nav[aria-label="主選單"]');
+    var fit = function () {
+      if (!nav) return setH();
+      if (C().HEADER_NAV === false) { html.classList.add('nav-compact', 'nav-menu-only'); return setH(); }
+      html.classList.remove('nav-compact');
+      var row = nav.parentElement;
+      if (innerWidth >= 1024 && row.scrollWidth > row.clientWidth + 1) html.classList.add('nav-compact');
+      setH();
+    };
+    fit(); addEventListener('resize', fit);
+    document.addEventListener('click', function (e) { if (e.target.closest('[data-font-size]')) requestAnimationFrame(fit); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     var tick = false;
     addEventListener('scroll', function () {
       if (tick) return; tick = true;
