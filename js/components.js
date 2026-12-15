@@ -109,10 +109,9 @@
           ['家庭照顧者支持', 'services.html#caregiver'], ['身障自立生活・樂翔居', 'services.html#independent'],
           ['咱e厝癌友服務', 'services.html#cancer'] ] },
         { title: '學習與培育', links: [
-          ['松年大學彰基分校', 'services.html#senior-uni'], ['切膚之愛獎學金', 'services.html#scholarship'],
-          ['照護資源小幫手', 'services.html#finder'] ] },
+          ['松年大學彰基分校', 'services.html#senior-uni'], ['切膚之愛獎學金', 'services.html#scholarship'] ] },
       ],
-      feature: { title: '不知道從哪裡開始？', text: '回答兩個問題，找到適合的服務', href: 'services.html#finder', img: 'svc-dementia' },
+      feature: { title: '失智照顧服務', text: '五家純失智專責日照中心，陪長輩延緩退化', href: 'services.html#dementia', img: 'svc-dementia' },
     },
     {
       id: 'news', label: '最新動態', href: 'news.html',
@@ -288,7 +287,7 @@
       /* 手機底部快捷列 */
       + '<nav class="mobile-bar md:hidden fixed bottom-0 inset-x-0 z-40 glass border-t border-stone-200 pb-[env(safe-area-inset-bottom)]" aria-label="手機快捷功能">'
       + '<ul class="grid grid-cols-3">'
-      + '<li><a href="services.html#finder" class="flex flex-col items-center justify-center gap-1 h-[68px] font-bold text-sm text-slate-800">' + SG.icon('search', 'w-6 h-6 text-[#B45309]') + '尋找資源</a></li>'
+      + '<li><a href="services.html" class="flex flex-col items-center justify-center gap-1 h-[68px] font-bold text-sm text-slate-800">' + SG.icon('search', 'w-6 h-6 text-[#B45309]') + '尋找資源</a></li>'
       + '<li><a href="' + SG.tel(s.phone) + '" class="flex flex-col items-center justify-center gap-1 h-[68px] font-bold text-sm text-slate-800">' + SG.icon('phone', 'w-6 h-6 text-[#B45309]') + '撥打專線</a></li>'
       + '<li class="p-2 h-[68px]"><a href="donate.html" class="btn btn-primary w-full h-full !min-h-0 !rounded-2xl flex-col !gap-0.5 !py-1 !px-2 text-sm whitespace-nowrap">' + SG.icon('heart', 'w-5 h-5') + '立即捐款</a></li>'
       + '</ul></nav>'

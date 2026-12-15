@@ -82,63 +82,9 @@ document.addEventListener('sg:ready', function () {
     /* 分頁籤：點擊定位＋目前段落加亮（共用 SG.pageNav；內容渲染完才啟用，帶 #錨點 進來也能精準定位） */
     SG.pageNav(document.getElementById('svc-nav'));
 
-    if (location.hash && location.hash !== '#finder') {
+    if (location.hash) {
       var t = document.getElementById(location.hash.slice(1));
       if (t) setTimeout(function () { t.scrollIntoView(); }, 50);
     }
-
-    /* ---------- 照護資源小幫手 ---------- */
-    var Q1 = [
-      { id: 'elder', label: '失能或年長的家人', icon: 'home' },
-      { id: 'dementia', label: '失智症的家人', icon: 'brain' },
-      { id: 'disabled', label: '身心障礙的家人或自己', icon: 'accessibility' },
-      { id: 'cancer', label: '癌症病友', icon: 'ribbon' },
-      { id: 'caregiver', label: '我是照顧者，需要喘口氣', icon: 'users' },
-      { id: 'learn', label: '55 歲以上想學習／學生想申請獎學金', icon: 'school' },
-    ];
-    var Q2 = {
-      elder: [['home', '有人到家協助照顧', ['longterm']], ['meal', '每天送餐', ['longterm']], ['car', '就醫復健接送', ['longterm']], ['bath', '到宅沐浴', ['longterm']]],
-      dementia: [['home', '白天有地方安心托顧', ['dementia']], ['coffee', '輕度失智的活動與復能', ['banban']], ['pin', '防走失（BBCall）', ['dementia']], ['users', '家屬支持與課程', ['caregiver', 'dementia']]],
-      disabled: [['accessibility', '自立生活、個人助理', ['independent']], ['home', '居家照顧與喘息', ['longterm']], ['users', '照顧者支持', ['caregiver']], ['home', '先體驗自立生活', ['independent']]],
-      cancer: [['heart', '化療落髮需要假髮', ['cancer']], ['gift', '康復用品、飲食手冊', ['cancer']], ['phone', '癌症資源轉介諮詢', ['cancer']], ['users', '照顧家屬的支持', ['caregiver']]],
-      caregiver: [['clock', '喘息服務（找人替手）', ['longterm']], ['heart', '心理協談、支持團體', ['caregiver']], ['hand', '學習照顧技巧', ['caregiver']], ['sparkle', '紓壓活動', ['caregiver']]],
-      learn: [['school', '松年大學（55 歲以上）', ['senior-uni']], ['award', '醫護神學清寒獎學金', ['scholarship']], ['hand', '我想當志工', []], ['users', '來日照中心參訪', ['dementia']]],
-    };
-    var q1 = document.getElementById('q1-options'), q2 = document.getElementById('q2-options');
-    var q2f = document.getElementById('q2'), out = document.getElementById('finder-result'), reset = document.getElementById('finder-reset');
-    var radio = function (name, val, label, icon, i) {
-      return '<div class="radio-card relative"><input type="radio" name="' + name + '" id="' + name + '-' + i + '" value="' + val + '">'
-        + '<label for="' + name + '-' + i + '" class="!justify-start gap-3 !text-left !min-h-[64px]"><span class="w-10 h-10 shrink-0 grid place-items-center rounded-xl bg-orange-50 text-[#B45309]">' + SG.icon(icon, 'w-5 h-5') + '</span>' + esc(label) + '</label></div>';
-    };
-    q1.innerHTML = Q1.map(function (o, i) { return radio('who', o.id, o.label, o.icon, i); }).join('');
-    q1.addEventListener('change', function (e) {
-      var opts = Q2[e.target.value];
-      q2.innerHTML = opts.map(function (o, i) { return radio('need', i, o[1], o[0], i); }).join('');
-      q2f.hidden = false; out.replaceChildren(); reset.hidden = false;
-      q2f.querySelector('legend').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-    q2.addEventListener('change', function (e) {
-      var who = q1.querySelector('input:checked').value;
-      var opt = Q2[who][+e.target.value];
-      var ids = opt[2];
-      if (!ids.length) {
-        out.innerHTML = '<div class="rounded-3xl bg-orange-50 border border-orange-200 p-6 md:p-8"><p class="text-xl font-bold">歡迎加入志工行列！</p><p class="mt-2 text-slate-700">長期與短期志工都需要您，請到志工招募專區了解服務內容與報名方式。</p><a href="donate.html#volunteer" class="btn btn-primary mt-5">前往志工招募</a></div>';
-      } else {
-        out.innerHTML = '<p class="text-lg font-bold mb-4">建議您先了解：</p><div class="grid md:grid-cols-2 gap-4">' + ids.map(function (id) {
-          var s = byId[id];
-          return '<article class="card card-hover relative p-6 md:p-7 !bg-orange-50 !border-orange-200 flex flex-col">'
-            + '<h3 class="text-2xl font-bold"><a href="#' + s.id + '" class="stretched-link">' + esc(s.name) + '</a></h3>'
-            + '<p class="mt-2 text-slate-700">' + esc(s.tagline) + '</p>'
-            + '<p class="mt-4 font-bold flex items-center gap-2">' + SG.icon('phone', 'w-5 h-5 text-[#B45309]') + esc(s.contact.label) + '：<a href="' + SG.tel(s.contact.phone) + '" class="relative z-10 text-[#B45309] underline underline-offset-4">' + esc(s.contact.phone) + '</a></p>'
-            + '</article>';
-        }).join('') + '</div>';
-      }
-      out.setAttribute('tabindex', '-1'); out.focus({ preventScroll: true });
-      out.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-    reset.addEventListener('click', function () {
-      q1.querySelectorAll('input').forEach(function (i) { i.checked = false; });
-      q2f.hidden = true; out.replaceChildren(); reset.hidden = true; q1.querySelector('input').focus();
-    });
   });
 });

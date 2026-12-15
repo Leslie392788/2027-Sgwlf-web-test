@@ -51,46 +51,12 @@
             <h1 id="page-title" class="font-display text-4xl md:text-6xl font-bold text-slate-800 leading-tight">服務項目</h1>
             <p class="mt-5 text-lg text-slate-600 max-w-2xl">以「老人服務」為事工主軸，從居家、社區到日照中心；也陪伴照顧者、身心障礙者、癌症病友與樂齡長輩。每項服務都附上服務對象、申請流程與諮詢專線。</p>
           </div>
-          <div class="lg:col-span-5 card p-6 md:p-7 !bg-white/80">
-            <p class="font-bold text-slate-800">不確定該找哪一項？</p>
-            <p class="text-slate-600 mt-1">撥打總會，由社工協助您評估。</p>
-            <div class="mt-4 flex flex-wrap gap-3">
-              <a href="tel:047285420" class="btn btn-primary"><span data-icon="phone"></span>04-728-5420</a>
-              <a href="#finder" class="btn btn-ghost">照護資源小幫手</a>
-            </div>
-          </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 照護資源小幫手 -->
-    <section id="finder" class="max-w-7xl mx-auto px-5 md:px-6 mt-16 md:mt-20" aria-labelledby="finder-title">
-      <div class="card p-6 md:p-10 lg:p-12 !rounded-[2rem]">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
-          <div>
-            <p class="eyebrow text-sm font-bold tracking-[0.2em] text-[#B45309] mb-2">CARE FINDER</p>
-            <h2 id="finder-title" class="font-display text-3xl md:text-4xl font-bold">照護資源小幫手</h2>
-            <p class="mt-2 text-slate-600">回答兩個問題，幫您找到合適的服務與聯絡窗口。</p>
-          </div>
-          <button type="button" id="finder-reset" class="btn btn-ghost self-start md:self-auto" hidden>重新選擇</button>
-        </div>
-
-        <fieldset id="q1">
-          <legend class="text-lg font-bold mb-4"><span class="inline-grid place-items-center w-8 h-8 rounded-full bg-[#1E293B] text-white text-sm mr-2">1</span>需要照顧的是誰？</legend>
-          <div class="grid grid-cols-2 md:grid-cols-3 gap-3" id="q1-options"></div>
-        </fieldset>
-
-        <fieldset id="q2" class="mt-10" hidden>
-          <legend class="text-lg font-bold mb-4"><span class="inline-grid place-items-center w-8 h-8 rounded-full bg-[#1E293B] text-white text-sm mr-2">2</span>目前最需要什麼協助？</legend>
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3" id="q2-options"></div>
-        </fieldset>
-
-        <div id="finder-result" class="mt-10" aria-live="polite"></div>
       </div>
     </section>
 
     <!-- 服務分頁導覽（黏性） -->
-    <nav id="svc-nav" aria-label="服務項目快速切換" class="sticky z-30 mt-16 md:mt-24 glass border-y border-stone-200" style="top: var(--header-h)">
+    <nav id="svc-nav" aria-label="服務項目快速切換" class="sticky z-30 glass border-b border-stone-200" style="top: var(--header-h)">
       <ul class="max-w-7xl mx-auto px-5 md:px-6 flex gap-2 overflow-x-auto py-3" style="scrollbar-width:none"></ul>
     </nav>
 

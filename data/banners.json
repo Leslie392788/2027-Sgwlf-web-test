@@ -12,7 +12,7 @@
       "cta": [
         {
           "label": "尋找照護資源",
-          "href": "services.html#finder",
+          "href": "services.html",
           "primary": true
         },
         {
