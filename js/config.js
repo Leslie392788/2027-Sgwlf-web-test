@@ -80,8 +80,6 @@ SG.config = {
     volunteer: 'assets/img/svc-dementia-3.jpg',
     donate: 'assets/img/fund-meal.jpg',
     founder: 'assets/img/center-weiailun.jpg',
-    chairman: '',                                  /* 董事長照片（待提供） */
-    ceo: '',                                       /* 執行長照片（待提供） */
   },
 
   /* ---------- Google Sheets（選用） ----------
