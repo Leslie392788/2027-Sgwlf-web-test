@@ -17,7 +17,7 @@ document.addEventListener('sg:ready', function () {
     var list = document.getElementById('svc-list');
     list.innerHTML = items.map(function (s, idx) {
       var flip = idx % 2 === 1;
-      var html = '<section id="' + s.id + '" class="pt-20 md:pt-28 scroll-mt-40" aria-labelledby="' + s.id + '-title">'
+      var html = '<section id="' + s.id + '" class="pt-20 md:pt-28" aria-labelledby="' + s.id + '-title">'
         + '<div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">'
         /* 文字 */
         + '<div class="lg:col-span-7 ' + (flip ? 'lg:order-2' : '') + '">'
@@ -79,20 +79,8 @@ document.addEventListener('sg:ready', function () {
     }).join('');
     SG.drive.hydrate(list);
 
-    /* 捲動偵測：目前段落的分頁籤加亮 */
-    var links = nav.querySelectorAll('[data-spy]');
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) {
-          var on = a.dataset.spy === e.target.id;
-          a.classList.toggle('is-active', on);
-          if (on) { a.setAttribute('aria-current', 'location'); a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }
-          else a.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    items.forEach(function (s) { io.observe(document.getElementById(s.id)); });
+    /* 分頁籤：點擊定位＋目前段落加亮（共用 SG.pageNav；內容渲染完才啟用，帶 #錨點 進來也能精準定位） */
+    SG.pageNav(document.getElementById('svc-nav'));
 
     if (location.hash && location.hash !== '#finder') {
       var t = document.getElementById(location.hash.slice(1));

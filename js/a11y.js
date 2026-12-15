@@ -1,32 +1,11 @@
 /* =====================================================================
- * 無障礙工具：字級切換（標準 16 / 放大 18 / 特大 20）、鍵盤支援（高對比模式依使用者決議移除）
- * 本檔放在 <head> 不加 defer，先套用使用者偏好，避免畫面閃動。
+ * 無障礙工具：鍵盤焦點、導盲磚、螢幕報讀即時通知。
+ * （字級切換、高對比模式依使用者決議移除；需要時可用瀏覽器縮放 Ctrl + / Ctrl -）
  * ===================================================================== */
 (function () {
   'use strict';
   window.SG = window.SG || {};
   var root = document.documentElement;
-  var KEY_SIZE = 'sg-font-size';
-  var SIZES = { normal: '16px', large: '18px', xlarge: '20px' };
-  var LABELS = { normal: '標準', large: '放大', xlarge: '特大' };
-
-  function read(key, fallback) {
-    try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
-  }
-  function write(key, value) {
-    try { localStorage.setItem(key, value); } catch (e) { /* 隱私模式下忽略 */ }
-  }
-
-  function applySize(size) {
-    if (!SIZES[size]) size = 'normal';
-    root.style.fontSize = SIZES[size];
-    root.dataset.fontSize = size;
-    document.querySelectorAll('[data-font-size]').forEach(function (btn) {
-      if (btn === root) return;
-      btn.setAttribute('aria-pressed', String(btn.dataset.fontSize === size));
-    });
-  }
-
   function announce(msg) {
     var live = document.getElementById('sg-live');
     if (!live) return;
@@ -34,24 +13,11 @@
     setTimeout(function () { live.textContent = msg; }, 50);
   }
 
-  /* 立即套用（尚未載入 body 時也可執行） */
-  applySize(read(KEY_SIZE, 'normal'));
-  /* 已移除高對比模式：清除舊設定，避免曾開啟者卡在黑底畫面 */
-  try { localStorage.removeItem('sg-high-contrast'); } catch (e) { /* 忽略 */ }
+  /* 字級切換、高對比模式已依使用者決議移除：清除舊設定，避免曾調整者卡在放大字級或黑底畫面 */
+  try { localStorage.removeItem('sg-font-size'); localStorage.removeItem('sg-high-contrast'); } catch (e) { /* 忽略 */ }
 
   SG.a11y = {
-    setSize: function (size) {
-      write(KEY_SIZE, size);
-      applySize(size);
-      announce('字級已調整為' + LABELS[size]);
-    },
-    /* 由 components.js 在頁首渲染完成後呼叫，綁定按鈕 */
-    bind: function () {
-      document.querySelectorAll('button[data-font-size]').forEach(function (btn) {
-        btn.addEventListener('click', function () { SG.a11y.setSize(btn.dataset.fontSize); });
-      });
-      applySize(root.dataset.fontSize);
-    },
+    bind: function () {},
     announce: announce,
   };
 

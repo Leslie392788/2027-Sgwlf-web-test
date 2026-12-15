@@ -8,15 +8,8 @@ document.addEventListener('sg:ready', function () {
   document.getElementById('years-since').dataset.count = y - 1992;
   document.getElementById('uni-years').dataset.count = y - 1993;
 
-  /* 頁內導覽捲動偵測 */
-  var spyLinks = document.querySelectorAll('#about-nav [data-spy]');
-  var spy = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      spyLinks.forEach(function (a) { var on = a.dataset.spy === e.target.id; a.classList.toggle('is-active', on); if (on) a.scrollIntoView({ block: 'nearest', inline: 'center' }); });
-    });
-  }, { rootMargin: '-35% 0px -60% 0px' });
-  spyLinks.forEach(function (a) { var t = document.getElementById(a.dataset.spy); t && spy.observe(t); });
+  /* 頁內分頁籤：點擊定位＋目前段落加亮（共用 SG.pageNav） */
+  SG.pageNav(document.getElementById('about-nav').closest('nav'));
 
   /* 大事紀（依舊官網資料整理） */
   var T = [

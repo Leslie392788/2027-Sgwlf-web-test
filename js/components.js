@@ -171,26 +171,9 @@
         + SG.icon('info', 'w-4 h-4 shrink-0') + '<span><strong>新世代官網設計原型</strong>｜非正式網站，供內部討論與發包參考</span></div></div>'
       : '';
 
-    /* 上方功能區（使用者決議：不另設頂部橫列，併入主列右側，與「立即支持」同列） */
-    var tool = 'h-11 min-w-11 inline-flex items-center justify-center gap-1.5 px-2.5 xl:px-3 rounded-full font-bold text-[0.95rem] text-slate-700 whitespace-nowrap hover:bg-orange-50 hover:text-[#C2410C]';
+    /* 上方功能區（使用者決議：不另設頂部橫列；網站導覽、閱讀設定亦移除，只留「芳名錄查詢」） */
     var tools =
-      '<div class="hidden md:flex items-center gap-0.5">'
-      + '<a href="sitemap.html" class="' + tool + '" title="網站導覽">' + SG.icon('sitemap', 'w-5 h-5') + '<span class="max-xl:sr-only">網站導覽</span></a>'
-      + '<a href="transparency.html#donors" class="' + tool + '" title="捐款芳名錄查詢">' + SG.icon('list', 'w-5 h-5') + '<span class="max-xl:sr-only">芳名錄查詢</span></a>'
-      + '<button type="button" popovertarget="sg-a11y-pop" class="' + tool + '" title="閱讀設定：字級大小">' + SG.icon('accessibility', 'w-5 h-5') + '<span class="max-xl:sr-only">閱讀設定</span></button>'
-      + '</div>'
-      + '<span class="hidden md:block w-px h-7 bg-stone-200 mx-1" aria-hidden="true"></span>';
-    /* 閱讀設定面板（字級；Popover API；支援錨點定位的瀏覽器會貼齊按鈕，其餘固定於右上） */
-    var a11yPop =
-      '<div id="sg-a11y-pop" popover class="a11y-pop" aria-label="閱讀設定">'
-      + '<p class="font-bold text-lg">閱讀設定</p>'
-      + '<p class="mt-4 mb-2 text-sm font-bold text-slate-600">字級大小</p>'
-      + '<div role="group" aria-label="字級大小" class="grid grid-cols-3 gap-2">'
-      + '<button type="button" data-font-size="normal" class="chip justify-center !px-2" aria-pressed="false">標準</button>'
-      + '<button type="button" data-font-size="large" class="chip justify-center !px-2" aria-pressed="false">放大</button>'
-      + '<button type="button" data-font-size="xlarge" class="chip justify-center !px-2" aria-pressed="false">特大</button></div>'
-      + '<p class="mt-4 text-xs text-slate-600">設定會自動記憶，換頁後維持不變。</p>'
-      + '</div>';
+      '<a href="transparency.html#donors" class="hidden md:inline-flex h-11 items-center gap-1.5 px-3 rounded-full font-bold text-[0.95rem] text-slate-700 whitespace-nowrap hover:bg-orange-50 hover:text-[#C2410C]" title="捐款芳名錄查詢">' + SG.icon('list', 'w-5 h-5') + '<span class="max-xl:sr-only">芳名錄查詢</span></a>';
 
     var links = SG.NAV.map(function (n) {
       var cur = n.id === page;
@@ -251,19 +234,12 @@
             return '<li><a href="' + l[1] + '" class="flex items-center min-h-[48px] px-3 rounded-xl bg-stone-50 font-medium hover:bg-orange-50">' + l[0] + '</a></li>';
           }).join('') + '</ul></details>';
       }).join('')
-      + '<div class="card !rounded-2xl p-4 space-y-3"><p class="font-bold">閱讀設定</p>'
-      + '<div role="group" aria-label="字級大小" class="grid grid-cols-3 gap-2">'
-      + '<button type="button" data-font-size="normal" class="chip justify-center" aria-pressed="false">標準</button>'
-      + '<button type="button" data-font-size="large" class="chip justify-center" aria-pressed="false">放大</button>'
-      + '<button type="button" data-font-size="xlarge" class="chip justify-center" aria-pressed="false">特大</button></div>'
-      + '<a href="sitemap.html" class="chip w-full justify-center">' + SG.icon('sitemap', 'w-4 h-4') + '網站導覽</a></div>'
       + '</div></div>';
 
     return '<span id="top" tabindex="-1" class="sr-only">頁面頂端</span>'
       + proto
       + '<a href="#main" class="sg-skip">跳到主要內容</a>'
       + '<header class="sg-header glass sticky top-0 z-50 border-b border-stone-200/70">' + mainbar + '</header>'
-      + a11yPop
       + drawer
       + '<div id="sg-live" class="sr-only" aria-live="polite"></div>';
   }
@@ -315,7 +291,7 @@
       + '<ul class="grid grid-cols-3">'
       + '<li><a href="services.html#finder" class="flex flex-col items-center justify-center gap-1 h-[68px] font-bold text-sm text-slate-800">' + SG.icon('search', 'w-6 h-6 text-[#C2410C]') + '尋找資源</a></li>'
       + '<li><a href="' + SG.tel(s.phone) + '" class="flex flex-col items-center justify-center gap-1 h-[68px] font-bold text-sm text-slate-800">' + SG.icon('phone', 'w-6 h-6 text-[#C2410C]') + '撥打專線</a></li>'
-      + '<li class="p-2"><a href="donate.html" class="btn btn-primary w-full h-full !min-h-[52px] !rounded-2xl flex-col !gap-0.5 !py-1 text-sm">' + SG.icon('heart', 'w-5 h-5') + '立即捐款</a></li>'
+      + '<li class="p-2 h-[68px]"><a href="donate.html" class="btn btn-primary w-full h-full !min-h-0 !rounded-2xl flex-col !gap-0.5 !py-1 !px-2 text-sm whitespace-nowrap">' + SG.icon('heart', 'w-5 h-5') + '立即捐款</a></li>'
       + '</ul></nav>'
       /* 回到頁首（顯示時機由 CSS scroll-state 查詢控制，舊瀏覽器由 JS 補上 .sg-show-top） */
       + '<a href="#top" class="to-top" aria-label="回到頁首" title="回到頁首" data-to-top>' + SG.icon('arrowUp', 'w-6 h-6') + '</a>';
@@ -411,7 +387,6 @@
       setH();
     };
     fit(); addEventListener('resize', fit);
-    document.addEventListener('click', function (e) { if (e.target.closest('[data-font-size]')) requestAnimationFrame(fit); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     var tick = false;
     addEventListener('scroll', function () {
@@ -436,6 +411,94 @@
       top.focus({ preventScroll: true });
     });
   }
+
+  /* ---------------- 頁內分頁籤（sticky 子導覽）：點擊定位＋目前段落加亮 ----------------
+   * 用於 認識切膚／服務項目／捐款 的分頁籤列。
+   * - 點擊：段落內容對齊到分頁籤列下方 24px（扣除頁首與分頁籤高度、段落上內距）
+   * - 點擊後「鎖定」該分頁籤，直到使用者自己捲動（滾輪、觸控、鍵盤）為止，避免短段落被誤判
+   * - 分頁籤列只做水平捲動（不用 scrollIntoView，避免打斷頁面捲動）
+   * - 從其他頁帶 #錨點 進來時，同樣精準定位
+   */
+  SG.pageNav = function (nav) {
+    if (!nav) return null;
+    var root = document.documentElement;
+    var list = nav.querySelector('ul') || nav;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = [].slice.call(nav.querySelectorAll('a[href^="#"]')).map(function (a) {
+      return { a: a, el: document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))) };
+    }).filter(function (x) { return x.el; });
+    if (!items.length) return null;
+    var lock = null, cur = null, tick = false;
+
+    var setH = function () { root.style.setProperty('--subnav-h', nav.offsetHeight + 'px'); };
+    var line = function () { var h = document.querySelector('.sg-header'); return (h ? h.offsetHeight : 0) + nav.offsetHeight + 24; };
+    var contentTop = function (el) { return el.getBoundingClientRect().top + (parseFloat(getComputedStyle(el).paddingTop) || 0); };
+    var find = function (id) { for (var i = 0; i < items.length; i++) if (items[i].el.id === id) return items[i]; return null; };
+
+    function activate(x) {
+      if (x === cur) return;
+      cur = x;
+      items.forEach(function (it) {
+        var on = it === x;
+        it.a.classList.toggle('is-active', on);
+        if (on) it.a.setAttribute('aria-current', 'location'); else it.a.removeAttribute('aria-current');
+      });
+      if (x && list.scrollWidth > list.clientWidth) {
+        var lr = list.getBoundingClientRect(), ar = x.a.getBoundingClientRect();
+        list.scrollTo({ left: list.scrollLeft + (ar.left - lr.left) - (list.clientWidth - ar.width) / 2, behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }
+    function spy() {
+      tick = false;
+      if (lock) return;
+      var limit = line() + innerHeight * 0.25, hit = null;
+      items.forEach(function (x) { if (contentTop(x.el) <= limit) hit = x; });
+      /* 捲到頁底：最後一個已進入畫面的段落 */
+      if (innerHeight + scrollY >= root.scrollHeight - 4) items.forEach(function (x) { if (x.el.getBoundingClientRect().top < innerHeight * 0.8) hit = x; });
+      activate(hit);
+    }
+    function go(id, smooth) {
+      var x = find(id); if (!x) return false;
+      lock = x; activate(x);
+      var y = scrollY + contentTop(x.el) - line();
+      scrollTo({ top: Math.max(0, y), behavior: smooth && !reduce ? 'smooth' : 'instant' });
+      if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+      if (!x.el.hasAttribute('tabindex')) x.el.setAttribute('tabindex', '-1');
+      x.el.classList.add('pn-target');
+      x.el.focus({ preventScroll: true });
+      return true;
+    }
+    var unlock = function () { if (lock) { lock = null; requestAnimationFrame(spy); } };
+    ['wheel', 'touchstart', 'keydown'].forEach(function (t) {
+      addEventListener(t, function (e) { if (t === 'keydown' && (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ')) return; unlock(); }, { passive: true });
+    });
+    nav.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]'); if (!a) return;
+      var id = decodeURIComponent(a.getAttribute('href').slice(1));
+      if (find(id)) { e.preventDefault(); go(id, true); }
+    });
+    addEventListener('hashchange', function () { go(decodeURIComponent(location.hash.slice(1)), true); });
+    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(spy); } }, { passive: true });
+    addEventListener('resize', function () { setH(); spy(); });
+    setH();
+    /* 帶 #錨點 進入：版面穩定後再定位一次（圖片、字型載入可能改變高度） */
+    var initial = decodeURIComponent(location.hash.slice(1));
+    if (find(initial)) {
+      var again = function () { if (lock && lock.el.id === initial) go(initial, false); };
+      requestAnimationFrame(function () { go(initial, false); });
+      /* 瀏覽器自己的錨點跳轉可能晚於本程式（內容由 JS 產生時），載入完成後再校正一次 */
+      if (document.readyState === 'complete') setTimeout(again, 200);
+      else addEventListener('load', function () { setTimeout(again, 50); }, { once: true });
+      /* 前 2 秒內若版面高度變動（圖片載入等），持續對齊；使用者一捲動就停止 */
+      if ('ResizeObserver' in window) {
+        var until = Date.now() + 2000;
+        var ro = new ResizeObserver(function () { if (Date.now() > until || !lock) { ro.disconnect(); return; } again(); });
+        ro.observe(document.body);
+        setTimeout(function () { ro.disconnect(); }, 2100);
+      }
+    } else spy();
+    return { go: go, refresh: function () { setH(); spy(); } };
+  };
 
   /* ---------------- 進場動畫與數字跳動（各頁可重複呼叫） ---------------- */
   SG.reveal = function (root) {

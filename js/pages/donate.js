@@ -115,12 +115,9 @@ document.addEventListener('sg:ready', function () {
 
     SG.drive.hydrate(document.getElementById('main'));
     SG.icons(document.getElementById('main'));
+
+    /* 頁內分頁籤：內容渲染完才啟用（共用 SG.pageNav） */
+    SG.pageNav(document.getElementById('page-nav').closest('nav'));
   });
 
-  /* 頁內導覽高亮 */
-  var links = [].slice.call(document.querySelectorAll('#page-nav a'));
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { var on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('is-active', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); s && io.observe(s); });
 });
