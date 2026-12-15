@@ -258,7 +258,6 @@
       + '<a href="#Z" id="Z" accesskey="Z" class="sg-accesskey !text-slate-500 focus:!text-white" title="下方功能區塊">:::</a>'
       + '<div class="grid gap-12 lg:grid-cols-12">'
       + '<div class="lg:col-span-5 space-y-5">'
-      + '<p class="text-2xl font-bold text-white font-display leading-snug">愛人如己，<br>把切膚之愛延續到每個家庭。</p>'
       + '<address class="not-italic space-y-2 text-[0.95rem]">'
       + '<p class="flex gap-3">' + SG.icon('pin', 'w-5 h-5 shrink-0 mt-1 text-[#E98725]') + '<span>會址：' + s.address + '</span></p>'
       + '<p class="flex gap-3">' + SG.icon('phone', 'w-5 h-5 shrink-0 mt-1 text-[#E98725]') + '<span>電話：<a class="hover:underline text-white" href="' + SG.tel(s.phone) + '">' + s.phoneDisplay + '</a>　傳真：' + s.fax + '</span></p>'
