@@ -159,7 +159,7 @@
     var s = C().SITE;
     /* Logo 圖檔本身已含完整會名，因此不再重複文字；alt 提供完整名稱 */
     return '<a href="index.html" class="flex items-center shrink-0 rounded-xl" aria-label="' + SG.esc(s.fullName) + '（回首頁）">'
-      + '<img src="' + SG.drive.img('logo', 600) + '" alt="' + SG.esc(s.fullName) + '" width="600" height="132" class="h-10 sm:h-12 w-auto">'
+      + '<img src="' + SG.drive.img('logo', 600) + '" alt="' + SG.esc(s.fullName) + '" width="600" height="132" class="h-10 sm:h-12 lg:h-16 w-auto max-w-[calc(100vw-12rem)] object-contain object-left">'
       + '</a>';
   }
 
@@ -171,26 +171,28 @@
         + SG.icon('info', 'w-4 h-4 shrink-0') + '<span><strong>新世代官網設計原型</strong>｜非正式網站，供內部討論與發包參考</span></div></div>'
       : '';
 
-    var topbar =
-      '<div class="sg-topbar border-b border-stone-200/70 hidden md:block">'
-      + '<div class="max-w-7xl mx-auto px-6 h-11 flex items-center justify-between text-sm text-slate-600">'
-      + '<div class="flex items-center gap-1">'
-      + '<a href="#U" id="U" accesskey="U" class="sg-accesskey" title="上方功能區塊">:::</a>'
-      + '<a href="sitemap.html" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg hover:text-[#C2410C]">' + SG.icon('sitemap', 'w-4 h-4') + '網站導覽</a>'
-      + '<a href="transparency.html#donors" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg hover:text-[#C2410C]">' + SG.icon('list', 'w-4 h-4') + '捐款芳名錄查詢</a>'
-      + '<a href="' + SG.tel(s.phone) + '" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg hover:text-[#C2410C]">' + SG.icon('phone', 'w-4 h-4') + s.phoneDisplay + '</a>'
+    /* 上方功能區（使用者決議：不另設頂部橫列，併入主列右側，與「立即支持」同列） */
+    var tool = 'h-11 min-w-11 inline-flex items-center justify-center gap-1.5 px-2.5 xl:px-3 rounded-full font-bold text-[0.95rem] text-slate-700 whitespace-nowrap hover:bg-orange-50 hover:text-[#C2410C]';
+    var tools =
+      '<div class="hidden md:flex items-center gap-0.5">'
+      + '<a href="sitemap.html" class="' + tool + '" title="網站導覽">' + SG.icon('sitemap', 'w-5 h-5') + '<span class="max-xl:sr-only">網站導覽</span></a>'
+      + '<a href="transparency.html#donors" class="' + tool + '" title="捐款芳名錄查詢">' + SG.icon('list', 'w-5 h-5') + '<span class="max-xl:sr-only">芳名錄查詢</span></a>'
+      + '<button type="button" popovertarget="sg-a11y-pop" class="' + tool + '" title="閱讀設定：字級與高對比">' + SG.icon('accessibility', 'w-5 h-5') + '<span class="max-xl:sr-only">閱讀設定</span></button>'
       + '</div>'
-      + '<div class="flex items-center gap-3">'
-      + '<div role="group" aria-label="字級大小" class="flex items-center gap-0.5 bg-white rounded-full border border-stone-200 p-0.5">'
-      + '<span class="px-2 text-xs text-slate-600" aria-hidden="true">字級</span>'
-      + '<button type="button" data-font-size="normal" class="w-8 h-8 rounded-full text-xs font-bold aria-pressed:bg-slate-800 aria-pressed:text-white hover:bg-orange-50" aria-label="標準字級" aria-pressed="false">A-</button>'
-      + '<button type="button" data-font-size="large" class="w-8 h-8 rounded-full text-sm font-bold aria-pressed:bg-slate-800 aria-pressed:text-white hover:bg-orange-50" aria-label="放大字級" aria-pressed="false">A</button>'
-      + '<button type="button" data-font-size="xlarge" class="w-8 h-8 rounded-full text-base font-bold aria-pressed:bg-slate-800 aria-pressed:text-white hover:bg-orange-50" aria-label="特大字級" aria-pressed="false">A+</button>'
-      + '</div>'
-      + '<button type="button" data-toggle-contrast aria-pressed="false" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-stone-200 bg-white text-xs font-bold hover:border-[#F37021] aria-pressed:bg-slate-800 aria-pressed:text-white">' + SG.icon('contrast', 'w-4 h-4') + '高對比</button>'
-      + '<a href="' + s.social.facebook + '" class="w-9 h-9 grid place-items-center rounded-full hover:bg-orange-50 hover:text-[#C2410C]" aria-label="Facebook 粉絲專頁（另開新視窗）" target="_blank" rel="noopener">' + SG.icon('facebook', 'w-4 h-4') + '</a>'
-      + '<a href="' + s.social.youtube + '" class="w-9 h-9 grid place-items-center rounded-full hover:bg-orange-50 hover:text-[#C2410C]" aria-label="YouTube 頻道（另開新視窗）" target="_blank" rel="noopener">' + SG.icon('youtube', 'w-4 h-4') + '</a>'
-      + '</div></div></div>';
+      + '<span class="hidden md:block w-px h-7 bg-stone-200 mx-1" aria-hidden="true"></span>';
+    /* 閱讀設定面板（Popover API；支援錨點定位的瀏覽器會貼齊按鈕，其餘固定於右上） */
+    var a11yPop =
+      '<div id="sg-a11y-pop" popover class="a11y-pop" aria-label="閱讀設定">'
+      + '<p class="font-bold text-lg">閱讀設定</p>'
+      + '<p class="mt-4 mb-2 text-sm font-bold text-slate-600">字級大小</p>'
+      + '<div role="group" aria-label="字級大小" class="grid grid-cols-3 gap-2">'
+      + '<button type="button" data-font-size="normal" class="chip justify-center !px-2" aria-pressed="false">標準</button>'
+      + '<button type="button" data-font-size="large" class="chip justify-center !px-2" aria-pressed="false">放大</button>'
+      + '<button type="button" data-font-size="xlarge" class="chip justify-center !px-2" aria-pressed="false">特大</button></div>'
+      + '<p class="mt-4 mb-2 text-sm font-bold text-slate-600">顯示模式</p>'
+      + '<button type="button" data-toggle-contrast aria-pressed="false" class="chip w-full justify-center">' + SG.icon('contrast', 'w-4 h-4') + '高對比模式（黑底黃字）</button>'
+      + '<p class="mt-4 text-xs text-slate-600">設定會自動記憶，換頁後維持不變。</p>'
+      + '</div>';
 
     var links = SG.NAV.map(function (n) {
       var cur = n.id === page;
@@ -221,12 +223,14 @@
     }).join('');
 
     var mainbar =
-      '<div class="relative"><div class="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between gap-4 h-[72px]">'
+      '<div class="relative"><a href="#U" id="U" accesskey="U" class="sg-accesskey absolute left-1 top-1 z-10 text-sm" title="上方功能區塊">:::</a>'
+      + '<div class="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between gap-4 h-[72px] md:h-[88px]">'
       + logo()
       + '<nav aria-label="主選單" class="hidden lg:block shrink-0"><ul class="flex items-center">' + links + '</ul></nav>'
       + '<div class="flex items-center gap-2 shrink-0">'
+      + tools
       /* 子頁面顯示「首頁」按鈕（首頁本身不顯示） */
-      + (page && page !== 'index'
+      + (page && page !== 'home'
         ? '<a href="index.html" class="h-11 inline-flex items-center gap-1.5 px-3 sm:px-4 rounded-full bg-white border border-stone-200 font-bold text-slate-800 whitespace-nowrap hover:border-[#F37021] hover:text-[#C2410C]">' + SG.icon('home', 'w-5 h-5 text-[#C2410C]') + '<span class="max-sm:sr-only">首頁</span></a>'
         : '')
       + '<a href="news.html#search" class="w-11 h-11 grid place-items-center rounded-full hover:bg-orange-50 hover:text-[#C2410C]" aria-label="搜尋網站內容">' + SG.icon('search') + '</a>'
@@ -261,7 +265,8 @@
     return '<span id="top" tabindex="-1" class="sr-only">頁面頂端</span>'
       + proto
       + '<a href="#main" class="sg-skip">跳到主要內容</a>'
-      + '<header class="sg-header glass sticky top-0 z-50 border-b border-stone-200/70">' + topbar + mainbar + '</header>'
+      + '<header class="sg-header glass sticky top-0 z-50 border-b border-stone-200/70">' + mainbar + '</header>'
+      + a11yPop
       + drawer
       + '<div id="sg-live" class="sr-only" aria-live="polite"></div>';
   }
@@ -287,6 +292,10 @@
       + '<p class="flex gap-3">' + SG.icon('mail', 'w-5 h-5 shrink-0 mt-1 text-[#F37021]') + '<span>Email：<a class="hover:underline text-white" href="mailto:' + s.email + '">' + s.email + '</a></span></p>'
       + '<p class="flex gap-3">' + SG.icon('clock', 'w-5 h-5 shrink-0 mt-1 text-[#F37021]') + '<span>' + s.hours + '</span></p>'
       + '</address>'
+      + '<div class="flex gap-2">'
+      + '<a href="' + s.social.facebook + '" class="w-11 h-11 grid place-items-center rounded-full bg-white/10 text-white hover:bg-[#C2410C]" aria-label="Facebook 粉絲專頁（另開新視窗）" target="_blank" rel="noopener">' + SG.icon('facebook', 'w-5 h-5') + '</a>'
+      + '<a href="' + s.social.youtube + '" class="w-11 h-11 grid place-items-center rounded-full bg-white/10 text-white hover:bg-[#C2410C]" aria-label="YouTube 頻道（另開新視窗）" target="_blank" rel="noopener">' + SG.icon('youtube', 'w-5 h-5') + '</a>'
+      + '</div>'
       + '<div class="rounded-2xl bg-white/5 border border-white/10 p-4 text-sm space-y-1">'
       + '<p class="font-bold text-white">郵政劃撥捐款</p><p>帳號：<span class="text-white font-bold tracking-wider">' + d.postal.account + '</span></p><p>戶名：' + d.postal.name + '</p></div>'
       + '</div>'
