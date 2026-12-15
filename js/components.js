@@ -144,11 +144,23 @@
     },
   ];
 
+  /* 頁首主選單（原首頁圖示選單的 8 項；nav 對應上方 SG.NAV 的分類，有子選單） */
+  SG.TOPNAV = [
+    { label: '認識切膚', icon: 'heart', href: 'about.html', nav: 'about' },
+    { label: '服務項目', icon: 'list', href: 'services.html', nav: 'services' },
+    { label: '服務據點', icon: 'pin', href: 'about.html#locations' },
+    { label: '最新消息', icon: 'calendar', href: 'news.html', nav: 'news' },
+    { label: '我要捐款', icon: 'gift', href: 'donate.html', nav: 'donate', accent: true },
+    { label: '志工招募', icon: 'hand', href: 'donate.html#volunteer' },
+    { label: '公開徵信', icon: 'shield', href: 'transparency.html', nav: 'transparency' },
+    { label: '聯絡我們', icon: 'phone', href: 'about.html#contact' },
+  ];
+
   function logo() {
     var s = C().SITE;
     /* Logo 圖檔本身已含完整會名，因此不再重複文字；alt 提供完整名稱 */
     return '<a href="index.html" class="flex items-center shrink-0 rounded-xl" aria-label="' + SG.esc(s.fullName) + '（回首頁）">'
-      + '<img src="' + SG.drive.img('logo', 600) + '" alt="' + SG.esc(s.fullName) + '" width="600" height="132" class="h-10 sm:h-12 lg:h-16 w-auto max-w-[calc(100vw-12rem)] object-contain object-left">'
+      + '<img src="' + SG.drive.img('logo', 600) + '" alt="' + SG.esc(s.fullName) + '" width="600" height="132" class="h-10 sm:h-12 lg:h-12 xl:h-14 w-auto max-w-[calc(100vw-12rem)] object-contain object-left">'
       + '</a>';
   }
 
@@ -160,41 +172,48 @@
         + SG.icon('info', 'w-4 h-4 shrink-0') + '<span><strong>新世代官網設計原型</strong>｜非正式網站，供內部討論與發包參考</span></div></div>'
       : '';
 
-    /* 上方功能區（使用者決議：不另設頂部橫列；網站導覽、閱讀設定亦移除，只留「芳名錄查詢」） */
+    /* 上方功能區（使用者決議：不另設頂部橫列；網站導覽、閱讀設定亦移除，只留「芳名錄查詢」）。
+       桌機版主選單與 Logo 同列，空間有限：「芳名錄查詢」改由「公開徵信」子選單進入，「首頁」只顯示圖示 */
     var tools =
-      '<a href="transparency.html#donors" class="hidden md:inline-flex h-11 items-center gap-1.5 px-3 rounded-full font-bold text-[0.95rem] text-slate-700 whitespace-nowrap hover:bg-orange-50 hover:text-[#B45309]" title="捐款芳名錄查詢">' + SG.icon('list', 'w-5 h-5') + '<span class="max-xl:sr-only">芳名錄查詢</span></a>';
+      '<a href="transparency.html#donors" class="hidden md:inline-flex lg:hidden h-11 items-center gap-1.5 px-3 rounded-full font-bold text-[0.95rem] text-slate-700 whitespace-nowrap hover:bg-orange-50 hover:text-[#B45309]" title="捐款芳名錄查詢">' + SG.icon('list', 'w-5 h-5') + '<span class="max-2xl:sr-only">芳名錄查詢</span></a>';
 
-    /* 主選單（對標暨大：Logo 列下方置中一排分類，滑過出現橘色膠囊並展開子選單） */
-    var links = SG.NAV.map(function (n) {
-      var cur = n.id === page;
-      var subs = n.groups.reduce(function (a, g) { return a.concat(g.links); }, []);
-      return '<li class="nav-item relative' + (cur ? ' is-current' : '') + '" data-nav-item>'
+    /* 主選單（使用者決議：原首頁圖示選單的 8 項移到頁首，與 Logo 同一列、全站顯示；
+       精簡文字選單，滑過變深橘並出現底線，有子項目的分類展開白色小卡片子選單） */
+    var direct = SG.TOPNAV.filter(function (t) { return !t.nav; }).map(function (t) { return t.href; });
+    var links = SG.TOPNAV.map(function (t, i) {
+      var n = t.nav && SG.NAV.filter(function (x) { return x.id === t.nav; })[0];
+      var cur = n && n.id === page;
+      var subs = n ? n.groups.reduce(function (a, g) { return a.concat(g.links); }, [])
+        .filter(function (l) { return direct.indexOf(l[1]) < 0; }) : [];
+      return '<li class="nav-item relative' + (cur ? ' is-current' : '') + (t.accent ? ' is-accent' : '') + '"' + (n ? ' data-nav-item' : '') + '>'
         + '<div class="nav-pill">'
-        + '<a href="' + n.href + '" class="nav-top"' + (cur ? ' aria-current="page"' : '') + '>' + n.label + '</a>'
-        + '<button type="button" class="nav-caret" aria-expanded="false" aria-controls="drop-' + n.id + '" aria-label="展開' + n.label + '子選單">' + SG.icon('chevron', 'w-4 h-4') + '</button>'
+        + '<a href="' + t.href + '" class="nav-top' + (n ? '' : ' nav-top-solo') + '"' + (cur ? ' aria-current="page"' : '') + '>'
+        + t.label + '</a>'
+        + (n ? '<button type="button" class="nav-caret" aria-expanded="false" aria-controls="drop-' + i + '" aria-label="展開' + t.label + '子選單">' + SG.icon('chevron', 'w-3.5 h-3.5') + '</button>' : '')
         + '</div>'
-        + '<div id="drop-' + n.id + '" class="nav-drop"><ul>'
-        + subs.map(function (l) {
-          return '<li><a href="' + l[1] + '">' + l[0] + SG.icon('arrow', 'w-4 h-4 nav-drop-arrow') + '</a></li>';
-        }).join('')
-        + '</ul></div></li>';
+        + (n ? '<div id="drop-' + i + '" class="nav-drop"><ul>'
+          + subs.map(function (l) {
+            return '<li><a href="' + l[1] + '">' + l[0] + SG.icon('arrow', 'w-4 h-4 nav-drop-arrow') + '</a></li>';
+          }).join('')
+          + '</ul></div>' : '')
+        + '</li>';
     }).join('');
 
     var mainbar =
       '<div class="relative"><a href="#U" id="U" accesskey="U" class="sg-accesskey absolute left-1 top-1 z-10 text-sm" title="上方功能區塊">:::</a>'
-      + '<div class="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between gap-4 h-[72px] md:h-[88px]">'
+      + '<div class="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between gap-4 h-[72px] md:h-[88px] lg:h-[76px]">'
       + logo()
-      + '<div class="flex items-center gap-2 shrink-0">'
+      + '<nav aria-label="主選單" class="sg-mainnav hidden lg:flex flex-1 min-w-0 justify-end"><ul class="flex items-center">' + links + '</ul></nav>'
+      + '<div class="flex items-center gap-1.5 shrink-0">'
       + tools
       /* 子頁面顯示「首頁」按鈕（首頁本身不顯示） */
       + (page && page !== 'home'
-        ? '<a href="index.html" class="h-11 inline-flex items-center gap-1.5 px-3 sm:px-4 rounded-full bg-white border border-stone-200 font-bold text-slate-800 whitespace-nowrap hover:border-[#E98725] hover:text-[#B45309]">' + SG.icon('home', 'w-5 h-5 text-[#B45309]') + '<span class="max-sm:sr-only">首頁</span></a>'
+        ? '<a href="index.html" class="h-11 min-w-11 justify-center inline-flex items-center gap-1.5 px-3 sm:px-4 lg:px-0 rounded-full bg-white border border-stone-200 font-bold text-slate-800 whitespace-nowrap hover:border-[#E98725] hover:text-[#B45309]">' + SG.icon('home', 'w-5 h-5 text-[#B45309]') + '<span class="max-sm:sr-only lg:sr-only">首頁</span></a>'
         : '')
       + '<a href="news.html#search" class="w-11 h-11 grid place-items-center rounded-full hover:bg-orange-50 hover:text-[#B45309]" aria-label="搜尋網站內容">' + SG.icon('search') + '</a>'
       + '<a href="donate.html" class="btn btn-primary !min-h-[44px] !px-5 hidden sm:inline-flex whitespace-nowrap">' + SG.icon('heart', 'w-4 h-4') + '立即支持</a>'
       + '<button type="button" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-full bg-white border border-stone-200 hover:border-[#E98725] hover:text-[#B45309]" aria-label="開啟網站選單" aria-expanded="false" aria-controls="sg-drawer" data-drawer-open>' + SG.icon('menu') + '</button>'
-      + '</div></div></div>'
-      + '<nav aria-label="主選單" class="sg-mainnav hidden lg:block"><ul class="max-w-7xl mx-auto px-6 flex items-center justify-center gap-1 xl:gap-3 h-14">' + links + '</ul></nav>';
+      + '</div></div></div>';
 
     var drawer =
       '<div class="drawer-backdrop fixed inset-0 bg-slate-900/40 z-[60] lg:hidden" data-drawer-close></div>'
@@ -345,8 +364,8 @@
       if (!nav) return setH();
       if (C().HEADER_NAV === false) { html.classList.add('nav-compact', 'nav-menu-only'); return setH(); }
       html.classList.remove('nav-compact');
-      var row = nav.querySelector('ul');
-      if (innerWidth >= 1024 && row.scrollWidth > row.clientWidth + 1) html.classList.add('nav-compact');
+      /* 選單列放不下（被 Logo 與右側按鈕擠壓）就改用漢堡選單 */
+      if (innerWidth >= 1024 && nav.querySelector('ul').scrollWidth > nav.clientWidth + 1) html.classList.add('nav-compact');
       setH();
     };
     fit(); addEventListener('resize', fit);

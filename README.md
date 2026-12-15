@@ -43,7 +43,7 @@ npm run build:css
 ## 修改內容
 - **基金會資料、捐款帳號、圖片來源**：只改 `js/config.js`，全站自動套用。未確認的資料請寫「（待填入）」。
 - **服務、據點、消息、徵信、橫幅、捐款頁內容**：`data/*.json`
-- **頁首是否顯示五大分類橫列**：`js/config.js` → `HEADER_NAV`
+- **桌機頁首主選單（8 項＋子選單）**：項目在 `js/components.js` 的 `SG.TOPNAV`；`js/config.js` → `HEADER_NAV` 可關閉
 - **移除「設計原型」提示條**：`js/config.js` → `PROTOTYPE: false`
 
 ### 用 Google Drive 放照片

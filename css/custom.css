@@ -91,30 +91,31 @@ body {
 .sg-header.is-scrolled { box-shadow: 0 8px 30px -12px rgba(30,41,59,.18); }
 .sg-header.is-hidden { transform: translateY(calc(-1 * var(--topbar-h, 0px))); }
 
-/* 主選單（桌機）：對標暨大——Logo 列下方置中一排分類，滑過出現橘色膠囊，下方展開深色子選單 */
-.sg-mainnav { border-top: 1px solid rgba(231,229,228,.8); }
-.nav-pill { display: flex; align-items: center; border-radius: 9999px; transition: background-color .2s, color .2s; color: #1E293B; }
-.nav-top { display: inline-flex; align-items: center; height: 2.75rem; padding: 0 .25rem 0 1.1rem; font-weight: 700; font-size: 1.05rem; white-space: nowrap; border-radius: 9999px 0 0 9999px; }
-.nav-caret { display: inline-grid; place-items: center; width: 2.25rem; height: 2.75rem; padding-right: .5rem; border-radius: 0 9999px 9999px 0; color: currentColor; }
+/* 主選單（桌機）：使用者參考樣式——Logo 同列的精簡文字選單；滑過變深橘＋底線，
+   下方展開白色小卡片子選單（滑過項目變深橘） */
+.nav-pill { position: relative; display: flex; align-items: center; color: #1E293B; transition: color .2s; }
+.nav-pill::after { content: ''; position: absolute; left: .5rem; right: .5rem; bottom: .2rem; height: 2px; border-radius: 2px; background: var(--brand); transform: scaleX(0); transition: transform .25s; }
+.nav-top { display: inline-flex; align-items: center; height: 2.75rem; padding: 0 .05rem 0 .5rem; font-weight: 700; font-size: .95rem; letter-spacing: .02em; white-space: nowrap; }
+.nav-top-solo { padding-right: .5rem; }
+.nav-caret { display: inline-grid; place-items: center; width: 1.2rem; height: 2.75rem; padding-right: .3rem; color: #64748B; }
 .nav-caret svg { transition: transform .25s; }
-.nav-item.is-current .nav-pill { color: var(--brand-ink); background: var(--tint); }
-.nav-item:hover .nav-pill, .nav-item.is-open .nav-pill { background: var(--brand); color: #1E293B; }
+.nav-item.is-current .nav-pill, .nav-item:hover .nav-pill, .nav-item.is-open .nav-pill { color: var(--brand-ink); }
+.nav-item.is-current .nav-pill::after, .nav-item:hover .nav-pill::after, .nav-item.is-open .nav-pill::after { transform: scaleX(1); }
+.nav-item:hover .nav-caret, .nav-item.is-open .nav-caret { color: var(--brand-ink); }
 .nav-item.is-open .nav-caret svg { transform: rotate(180deg); }
 .nav-drop {
-  position: absolute; left: 50%; top: calc(100% + .5rem); min-width: 15rem; z-index: 60;
-  padding: .5rem; border-radius: 1.25rem; background: rgba(30,41,59,.96);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  box-shadow: 0 24px 48px -16px rgba(15,23,42,.45);
-  opacity: 0; visibility: hidden; transform: translate(-50%, -6px);
-  transition: opacity .2s, transform .2s, visibility 0s linear .2s;
+  position: absolute; left: 50%; top: calc(100% + .35rem); min-width: 10.5rem; z-index: 60;
+  padding: .4rem; border-radius: .875rem; background: #fff; border: 1px solid var(--line);
+  box-shadow: 0 18px 40px -14px rgba(15,23,42,.28);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -4px);
+  transition: opacity .18s, transform .18s, visibility 0s linear .18s;
 }
-.nav-drop::before { content: ''; position: absolute; left: 0; right: 0; top: -.75rem; height: .75rem; } /* 滑鼠移動時的橋接區，避免選單閃退 */
-.nav-item.is-open .nav-drop { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .2s, transform .2s; }
-.nav-drop a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: .5rem 1rem; border-radius: .875rem; color: #fff; font-weight: 500; white-space: nowrap; }
-.nav-drop a:hover, .nav-drop a:focus-visible { background: rgba(255,255,255,.1); color: #F4B26A; }
-.nav-drop-arrow { opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .2s; }
-.nav-drop a:hover .nav-drop-arrow, .nav-drop a:focus-visible .nav-drop-arrow { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .nav-drop, .nav-drop-arrow, .nav-caret svg { transition: none; } }
+.nav-drop::before { content: ''; position: absolute; left: 0; right: 0; top: -.6rem; height: .6rem; } /* 滑鼠移動時的橋接區，避免選單閃退 */
+.nav-item.is-open .nav-drop { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .18s, transform .18s; }
+.nav-drop a { display: flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: .35rem .9rem; border-radius: .6rem; color: #334155; font-size: .925rem; font-weight: 500; white-space: nowrap; text-align: center; }
+.nav-drop a:hover, .nav-drop a:focus-visible { background: var(--tint); color: var(--brand-ink); }
+.nav-drop-arrow { display: none; }
+@media (prefers-reduced-motion: reduce) { .nav-drop, .nav-pill::after, .nav-caret svg { transition: none; } }
 
 /* 手機選單 */
 .drawer { transform: translateX(100%); transition: transform .35s cubic-bezier(.2,.8,.2,1); }

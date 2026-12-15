@@ -44,7 +44,7 @@
     <section id="banner" class="relative bg-slate-900 text-white" aria-roledescription="carousel" aria-label="首頁焦點橫幅">
       <div id="banner-track" class="relative h-[min(78svh,40rem)] min-h-[31rem] md:h-[clamp(34rem,72vh,45rem)] overflow-hidden" aria-live="off"></div>
       <!-- 控制列 -->
-      <div class="absolute inset-x-0 bottom-24 md:bottom-28 z-20 pointer-events-none">
+      <div class="absolute inset-x-0 bottom-24 md:bottom-28 lg:bottom-14 z-20 pointer-events-none">
         <div class="max-w-7xl mx-auto px-5 md:px-6 flex items-center gap-3 md:gap-5">
           <p class="font-bold tabular-nums text-sm md:text-base drop-shadow whitespace-nowrap"><span id="banner-cur">01</span><span class="opacity-60"> / <span id="banner-total">05</span></span></p>
           <div id="banner-dots" class="flex items-center gap-1.5 md:gap-2 pointer-events-auto" role="group" aria-label="選擇橫幅"></div>
@@ -60,8 +60,8 @@
       </div>
     </section>
 
-    <!-- ========== 2. 橫幅下方圖示選單 ========== -->
-    <nav aria-label="快速選單" class="relative z-30 -mt-16 md:-mt-20 max-w-7xl mx-auto px-3 md:px-6">
+    <!-- ========== 2. 橫幅下方圖示選單（僅手機／平板；桌機版已移到頁首主選單） ========== -->
+    <nav aria-label="快速選單" class="lg:hidden relative z-30 -mt-16 md:-mt-20 max-w-7xl mx-auto px-3 md:px-6">
       <ul class="card !rounded-[1.75rem] shadow-2xl shadow-slate-900/10 grid grid-cols-4 lg:grid-cols-8 p-2 md:p-3">
         <li><a href="about.html" class="qm"><span class="qm-i" data-icon="heart" data-icon-class="w-6 h-6 md:w-7 md:h-7"></span>認識切膚</a></li>
         <li><a href="services.html" class="qm"><span class="qm-i" data-icon="list" data-icon-class="w-6 h-6 md:w-7 md:h-7"></span>服務項目</a></li>
