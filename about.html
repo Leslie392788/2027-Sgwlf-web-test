@@ -174,13 +174,12 @@
 
     <!-- ========== 服務據點 ========== -->
     <section id="locations" class="max-w-7xl mx-auto px-5 md:px-6 pt-24 md:pt-32 scroll-mt-40" aria-labelledby="loc-title">
-      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
-        <div><p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">LOCATIONS</p>
-        <h2 id="loc-title" class="font-display text-3xl md:text-[2.6rem] font-bold">彰化服務據點</h2></div>
-        <div role="group" aria-label="依類型篩選據點" class="flex flex-wrap gap-2" id="loc-filter"></div>
+      <div class="mb-8">
+        <p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">LOCATIONS</p>
+        <h2 id="loc-title" class="font-display text-3xl md:text-[2.6rem] font-bold">彰化服務據點</h2>
       </div>
       <div class="grid lg:grid-cols-12 gap-5">
-        <ul id="loc-list" class="lg:col-span-5 space-y-3 lg:max-h-[640px] lg:overflow-y-auto lg:pr-2" aria-live="polite"></ul>
+        <ul id="loc-list" class="lg:col-span-5 space-y-3 lg:max-h-[640px] lg:overflow-y-auto lg:pr-2" aria-label="服務據點清單"></ul>
         <div class="lg:col-span-7 lg:sticky lg:top-44 self-start">
           <div class="card overflow-hidden">
             <iframe id="loc-map" title="服務據點地圖" class="w-full aspect-[4/3] lg:aspect-auto lg:h-[520px] border-0 bg-stone-100" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -192,31 +191,19 @@
 
     <!-- ========== 聯絡我們 ========== -->
     <section id="contact" class="max-w-7xl mx-auto px-5 md:px-6 pt-24 md:pt-32 scroll-mt-40" aria-labelledby="contact-title">
-      <div class="grid lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-5">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div class="lg:col-span-7">
           <p class="text-sm font-bold tracking-[0.2em] text-[#C2410C] mb-3">CONTACT</p>
           <h2 id="contact-title" class="font-display text-3xl md:text-[2.6rem] font-bold">聯絡我們</h2>
-          <p class="mt-4 text-slate-600">平安！若您有任何建議或需要協助，歡迎來電或填寫表單，我們將盡快與您聯絡。</p>
-          <dl class="mt-8 space-y-4" id="contact-info"></dl>
-          <div class="mt-8 rounded-3xl bg-[#3B2A1E] text-white p-6">
+          <p class="mt-4 text-slate-600">平安！若您有任何建議或需要協助，歡迎來電或來信，我們將盡快與您聯絡。</p>
+          <dl class="mt-8 grid sm:grid-cols-2 gap-6" id="contact-info"></dl>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-[#3B2A1E] text-white p-6 md:p-8">
             <p class="font-bold flex items-center gap-2"><span data-icon="shield"></span>防詐騙提醒</p>
             <p class="mt-2 text-sm text-orange-100">本會絕不會來電要求您操作 ATM。接到「定期捐款異常」「變更扣款方式」等電話，請撥本會查證專線 04-7285420 分機 1304、1306，或反詐騙專線 165。</p>
           </div>
         </div>
-        <form id="contact-form" class="lg:col-span-7 card p-6 md:p-10 space-y-5" novalidate>
-          <div class="grid sm:grid-cols-2 gap-5">
-            <div><label for="c-name" class="block font-bold mb-2">姓名 <span class="text-[#B91C1C]" aria-hidden="true">*</span><span class="sr-only">（必填）</span></label><input id="c-name" name="name" class="field" required autocomplete="name"></div>
-            <div><label for="c-phone" class="block font-bold mb-2">聯絡電話 <span class="text-[#B91C1C]" aria-hidden="true">*</span><span class="sr-only">（必填）</span></label><input id="c-phone" name="phone" type="tel" class="field" required autocomplete="tel" inputmode="tel"></div>
-          </div>
-          <div><label for="c-email" class="block font-bold mb-2">電子信箱 <span class="text-[#B91C1C]" aria-hidden="true">*</span><span class="sr-only">（必填）</span></label><input id="c-email" name="email" type="email" class="field" required autocomplete="email"></div>
-          <div><label for="c-topic" class="block font-bold mb-2">洽詢類別</label>
-            <select id="c-topic" name="topic" class="field"><option>服務諮詢</option><option>捐款與收據</option><option>志工與參訪</option><option>媒體與合作</option><option>建議與申訴</option></select></div>
-          <div><label for="c-msg" class="block font-bold mb-2">洽詢內容 <span class="text-[#B91C1C]" aria-hidden="true">*</span><span class="sr-only">（必填）</span></label><textarea id="c-msg" name="message" rows="5" class="field" required></textarea></div>
-          <div class="flex items-start gap-3"><input id="c-agree" type="checkbox" required class="mt-1.5 w-5 h-5 accent-[#C2410C]"><label for="c-agree">我已閱讀並同意 <a href="transparency.html#privacy" class="underline text-[#C2410C]">隱私權宣告</a></label></div>
-          <p id="c-error" class="text-[#B91C1C] font-bold" role="alert" hidden></p>
-          <button type="submit" class="btn btn-primary w-full sm:w-auto">確認送出</button>
-          <p class="text-sm text-slate-500">＊原型展示：送出後不會真的寄出。正式版建議改用 Google 表單或後台系統，並以 reCAPTCHA 取代舊站圖形驗證碼。</p>
-        </form>
       </div>
     </section>
   </main>

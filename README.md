@@ -57,7 +57,7 @@ npm run build:css
 3. 貼到 `js/config.js` 的 `SHEETS.newsCsv`。讀取失敗時自動改用 `data/news.json`。
 
 ## 無障礙
-導盲磚與快速鍵（Alt+U／C／Z）、跳至主內容、三段字級、高對比模式（設定會記憶）、鍵盤焦點外框、表單標籤與錯誤提示、輪播暫停鈕、減少動態效果支援。
+導盲磚與快速鍵（Alt+U／C／Z）、跳至主內容、三段字級、高對比模式（設定會記憶）、鍵盤焦點外框、表單標籤、回到頁首按鈕、輪播暫停鈕、減少動態效果支援。
 
 ## 網頁標準（Google Modern Web Guidance）
 - 每頁設有內容安全政策（CSP），頁面腳本放在 `js/pages/`，不使用 inline script／onclick。

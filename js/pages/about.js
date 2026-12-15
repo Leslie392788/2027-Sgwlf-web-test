@@ -51,10 +51,9 @@ document.addEventListener('sg:ready', function () {
 
   /* 服務據點 */
   SG.data.load('locations').then(function (d) {
-    var items = d.items, type = '全部';
-    var filter = document.getElementById('loc-filter'), list = document.getElementById('loc-list');
+    var items = d.items;
+    var list = document.getElementById('loc-list');
     var map = document.getElementById('loc-map'), detail = document.getElementById('loc-detail');
-    filter.innerHTML = ['全部'].concat(d.types).map(function (t) { return '<button type="button" class="chip text-sm" aria-pressed="' + (t === '全部') + '" data-type="' + t + '">' + t + '</button>'; }).join('');
     function select(loc, scroll) {
       list.querySelectorAll('[data-loc]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.loc === loc.id)); });
       var q = loc.address.indexOf('待確認') > -1 ? loc.name + ' 彰化' : loc.address.replace(/（.*）/, '');
@@ -70,7 +69,7 @@ document.addEventListener('sg:ready', function () {
         + '</div><a class="btn btn-ghost mt-5" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '">' + SG.icon('external', 'w-4 h-4') + '在 Google 地圖開啟導航</a>';
     }
     function render() {
-      var shown = items.filter(function (l) { return type === '全部' || l.type === type; });
+      var shown = items;
       list.innerHTML = shown.map(function (l) {
         return '<li><button type="button" data-loc="' + l.id + '" aria-pressed="false" class="loc-btn card w-full text-left p-3 pr-5 flex gap-4 items-center">'
           + '<span class="img-frame w-24 h-20 rounded-2xl shrink-0"><img data-drive="' + esc(l.image) + '" data-width="300" alt=""></span>'
@@ -82,32 +81,6 @@ document.addEventListener('sg:ready', function () {
       });
       if (shown[0]) select(shown[0]);
     }
-    filter.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-type]'); if (!b) return;
-      type = b.dataset.type;
-      filter.querySelectorAll('[data-type]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      render();
-    });
     render();
-  });
-
-  /* 聯絡表單驗證（原型） */
-  var form = document.getElementById('contact-form'), err = document.getElementById('c-error');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var bad = [];
-    form.querySelectorAll('[required]').forEach(function (f) {
-      var ok = f.type === 'checkbox' ? f.checked : f.value.trim() && f.checkValidity();
-      f.setAttribute('aria-invalid', String(!ok));
-      if (!ok) bad.push(f);
-    });
-    if (bad.length) {
-      err.hidden = false;
-      err.textContent = '請檢查以下欄位：' + bad.map(function (f) { return document.querySelector('label[for="' + f.id + '"]').textContent.replace('*', '').replace('（必填）', '').trim(); }).join('、');
-      bad[0].focus(); return;
-    }
-    err.hidden = true;
-    form.innerHTML = '<div class="text-center py-10"><span class="inline-grid place-items-center w-16 h-16 rounded-full bg-orange-50 text-[#C2410C]">' + SG.icon('check', 'w-8 h-8') + '</span><p class="mt-5 text-2xl font-bold">謝謝您的來信！</p><p class="mt-2 text-slate-600">（原型展示，資料未實際送出）</p></div>';
-    form.setAttribute('tabindex', '-1'); form.focus();
   });
 });

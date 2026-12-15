@@ -279,3 +279,35 @@ html.nav-compact .drawer-backdrop, html.nav-compact #sg-drawer:not([hidden]) { d
 /* HEADER_NAV:false 時：桌機頁首不顯示選單按鈕（「立即支持」置於最右）；
    手機與平板保留圖示選單按鈕，讓使用者仍可前往所有頁面 */
 @media (min-width: 1024px) { html.nav-menu-only [data-drawer-open] { display: none !important; } }
+
+/* =====================================================================
+ * 回到頁首按鈕（右下角）
+ * 依 Google Modern Web Guidance「scroll-position-aware-elements」：
+ * 支援 scroll-state 容器查詢的瀏覽器純 CSS 判斷「可往上捲」才顯示；
+ * 不支援者由 components.js 加上 html.sg-show-top。
+ * 手機版位於底部快捷列（68px）上方，避免擋住按鈕。
+ * ===================================================================== */
+.to-top {
+  position: fixed; right: 1rem; z-index: 40;
+  bottom: calc(68px + env(safe-area-inset-bottom) + 1rem);
+  width: 3.25rem; height: 3.25rem; display: grid; place-items: center;
+  border-radius: 9999px; background: #C2410C; color: #fff;
+  box-shadow: 0 10px 28px -10px rgba(30,41,59,.45);
+  opacity: 0; visibility: hidden; translate: 0 .75rem;
+  transition: opacity .25s ease, translate .25s ease, visibility 0s linear .25s, background-color .2s;
+}
+.to-top:hover { background: #9A3412; }
+.to-top:focus-visible { outline: 4px solid #F37021; outline-offset: 3px; }
+@media (min-width: 768px) { .to-top { right: 1.5rem; bottom: 1.5rem; } }
+html.sg-show-top .to-top { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+@supports (container-type: scroll-state) {
+  html { container-type: scroll-state; }
+  @container scroll-state(scrollable: top) {
+    .to-top { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+#top:focus { outline: none; }
+.hc .to-top { background: #FFE600 !important; border: 2px solid #000 !important; }
+.hc .to-top, .hc .to-top * { color: #000 !important; text-decoration: none !important; }
+@media print { .to-top { display: none !important; } }

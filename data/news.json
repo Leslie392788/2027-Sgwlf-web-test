@@ -1,11 +1,10 @@
 {
-  "_note": "由舊官網 sgwlf.org.tw 擷取（2026-12）。分類為改版建議分類，舊站未分類，請確認。電子報暫無封面圖。",
+  "_note": "由舊官網 sgwlf.org.tw 擷取（2026-12）。分類為改版建議分類，舊站未分類，請確認。",
   "categories": [
     "最新公告",
     "活動花絮",
     "媒體報導",
-    "愛的故事",
-    "電子報"
+    "愛的故事"
   ],
   "items": [
     {
@@ -126,15 +125,6 @@
       "link": "https://www.sgwlf.org.tw/news-detail.php?Key=180"
     },
     {
-      "id": "e260113104951",
-      "date": "2026-01-13",
-      "category": "電子報",
-      "title": "面對失智，從容不迫",
-      "summary": "切膚之愛電子報・2026年01月號",
-      "image": "assets/img/news/epaper-2601131049510000001.jpg",
-      "link": "https://www.sgwlf.org.tw/epaper.php"
-    },
-    {
       "id": "n176",
       "date": "2025-12-16",
       "category": "活動花絮",
@@ -180,15 +170,6 @@
       "link": "https://www.sgwlf.org.tw/news-detail.php?Key=165"
     },
     {
-      "id": "e260105103904",
-      "date": "2025-07-01",
-      "category": "電子報",
-      "title": "開綺盼望的心",
-      "summary": "切膚之愛電子報・2025年07月號",
-      "image": "assets/img/news/epaper-2601051039040000001.jpg",
-      "link": "https://www.sgwlf.org.tw/epaper.php"
-    },
-    {
       "id": "n160",
       "date": "2025-06-07",
       "category": "活動花絮",
@@ -216,24 +197,6 @@
       "link": "https://www.sgwlf.org.tw/news-detail.php?Key=155"
     },
     {
-      "id": "e260105144712",
-      "date": "2025-04-01",
-      "category": "電子報",
-      "title": "愛的傳承，疼惜母子情",
-      "summary": "切膚之愛電子報・2025年04月號",
-      "image": "assets/img/news/epaper-2601051447120000001.jpg",
-      "link": "https://www.sgwlf.org.tw/epaper.php"
-    },
-    {
-      "id": "e260106103959",
-      "date": "2025-03-01",
-      "category": "電子報",
-      "title": "無法言語的感動",
-      "summary": "切膚之愛電子報・2025年03月號",
-      "image": "assets/img/news/epaper-2601061039590000001.jpg",
-      "link": "https://www.sgwlf.org.tw/epaper.php"
-    },
-    {
       "id": "n153",
       "date": "2025-02-07",
       "category": "活動花絮",
@@ -243,69 +206,6 @@
       "link": "https://www.sgwlf.org.tw/news-detail.php?Key=153"
     },
     {
-      "id": "e260105153922",
-      "date": "2025-02-03",
-      "category": "電子報",
-      "title": "找回喜樂的初心",
-      "summary": "切膚之愛電子報・2025年02月號",
-      "image": "assets/img/news/epaper-2601051539220000001.jpg",
-      "link": "https://www.sgwlf.org.tw/epaper.php"
-    },
-    {
-      "id": "e260106113154",
-      "date": "2025-01-23",
-      "category": "電子報",
-      "title": "溫暖送愛 傳遞幸福過好年",
-      "summary": "切膚之愛電子報・2025年01月號",
-      "image": "assets/img/news/epaper-2601061131540000001.jpg",
-      "link": "https://www.sgwlf.org.tw/epaper.php"
-    },
-    {
-      "id": "e260106133513",
-      "date": "2024-12-01",
-      "category": "電子報",
-      "title": "看見失智長輩的「能」",
-      "summary": "切膚之愛電子報・2024年12月號",
-      "image": "assets/img/news/epaper-2601061335130000001.jpg",
-      "link": "https://www.sgwlf.org.tw/epaper.php"
-    },
-    {
-      "id": "e260106140106",
-      "date": "2024-11-01",
-      "category": "電子報",
-      "title": "「五心」服務的成績單",
-      "summary": "切膚之愛電子報・2024年11月號",
-      "image": "assets/img/news/epaper-2601061401060000001.jpg",
-      "link": "https://www.sgwlf.org.tw/epaper.php"
-    },
-    {
-      "id": "e260106143237",
-      "date": "2024-10-01",
-      "category": "電子報",
-      "title": "找回遺失的笑容",
-      "summary": "切膚之愛電子報・2024年10月號",
-      "image": "assets/img/news/epaper-2601061432370000001.jpg",
-      "link": "https://www.sgwlf.org.tw/epaper.php"
-    },
-    {
-      "id": "e260106150953",
-      "date": "2024-09-01",
-      "category": "電子報",
-      "title": "討抱抱的猴子阿嬤",
-      "summary": "切膚之愛電子報・2024年09月號",
-      "image": "assets/img/news/epaper-2601061509530000001.jpg",
-      "link": "https://www.sgwlf.org.tw/epaper.php"
-    },
-    {
-      "id": "e260106154843",
-      "date": "2024-08-01",
-      "category": "電子報",
-      "title": "上帝的榮光在我家",
-      "summary": "切膚之愛電子報・2024年08月號",
-      "image": "assets/img/news/epaper-2601061548430000001.jpg",
-      "link": "https://www.sgwlf.org.tw/epaper.php"
-    },
-    {
       "id": "n141",
       "date": "2024-06-24",
       "category": "媒體報導",
@@ -313,15 +213,6 @@
       "summary": "感謝熱心公益的願有情團隊及最美的天使梁佑南特地南下切膚之愛三間日照中心，為基金會拍攝公益影片，陪伴我們的長輩度過開心的一天。梁佑南母親失智多年，為切膚之愛代言發聲，格外感同身受。導演伍宗德特別情商老婆周雅芳為短片清唱配樂…",
       "image": "assets/img/news/141.jpg",
       "link": "https://www.sgwlf.org.tw/news-detail.php?Key=141"
-    },
-    {
-      "id": "e260106162058",
-      "date": "2024-06-12",
-      "category": "電子報",
-      "title": "專業照顧到你家",
-      "summary": "切膚之愛電子報・2024年06月號",
-      "image": "assets/img/news/epaper-2601061620580000001.jpg",
-      "link": "https://www.sgwlf.org.tw/epaper.php"
     },
     {
       "id": "n39",

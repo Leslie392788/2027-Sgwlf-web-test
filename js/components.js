@@ -25,6 +25,7 @@
     phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/>',
     search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
     arrow: '<path d="M5 12h14M12 5l7 7-7 7"/>',
+    arrowUp: '<path d="M12 19V5M5 12l7-7 7 7"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     x: '<path d="M18 6 6 18M6 6l12 12"/>',
     chevron: '<path d="m6 9 6 6 6-6"/>',
@@ -93,8 +94,7 @@
           ['切膚之愛事蹟', 'about.html#story'], ['宗旨・願景・使命', 'about.html#mission'],
           ['服務大事紀', 'about.html#timeline'], ['組織架構', 'about.html#org'] ] },
         { title: '找到我們', links: [
-          ['服務據點地圖', 'about.html#locations'], ['聯絡我們', 'about.html#contact'],
-          ['電子報', 'news.html?cat=電子報'] ] },
+          ['服務據點地圖', 'about.html#locations'], ['聯絡我們', 'about.html#contact'] ] },
       ],
       feature: { title: '切膚之愛的故事', text: '蘭大衛醫師與連瑪玉女士', href: 'about.html#story', img: 'story' },
     },
@@ -116,13 +116,13 @@
     },
     {
       id: 'news', label: '最新動態', href: 'news.html',
-      intro: '活動、媒體報導、愛的故事與電子報，一站看完。',
+      intro: '公告、活動、媒體報導與愛的故事，一站看完。',
       groups: [
         { title: '動態', links: [
-          ['最新消息', 'news.html?cat=最新消息'], ['活動花絮', 'news.html?cat=活動花絮'],
+          ['最新公告', 'news.html?cat=最新公告'], ['活動花絮', 'news.html?cat=活動花絮'],
           ['媒體報導', 'news.html?cat=媒體報導'] ] },
         { title: '故事與影音', links: [
-          ['愛的故事', 'news.html?cat=愛的故事'], ['電子報', 'news.html?cat=電子報'],
+          ['愛的故事', 'news.html?cat=愛的故事'],
           ['影音專區', 'news.html#videos'] ] },
       ],
       feature: { title: '愛的故事', text: '照顧路上的真實陪伴', href: 'news.html?cat=愛的故事', img: 'volunteer' },
@@ -225,6 +225,10 @@
       + logo()
       + '<nav aria-label="主選單" class="hidden lg:block shrink-0"><ul class="flex items-center">' + links + '</ul></nav>'
       + '<div class="flex items-center gap-2 shrink-0">'
+      /* 子頁面顯示「首頁」按鈕（首頁本身不顯示） */
+      + (page && page !== 'index'
+        ? '<a href="index.html" class="h-11 inline-flex items-center gap-1.5 px-3 sm:px-4 rounded-full bg-white border border-stone-200 font-bold text-slate-800 whitespace-nowrap hover:border-[#F37021] hover:text-[#C2410C]">' + SG.icon('home', 'w-5 h-5 text-[#C2410C]') + '<span class="max-sm:sr-only">首頁</span></a>'
+        : '')
       + '<a href="news.html#search" class="w-11 h-11 grid place-items-center rounded-full hover:bg-orange-50 hover:text-[#C2410C]" aria-label="搜尋網站內容">' + SG.icon('search') + '</a>'
       + '<a href="donate.html" class="btn btn-primary !min-h-[44px] !px-5 hidden sm:inline-flex whitespace-nowrap">' + SG.icon('heart', 'w-4 h-4') + '立即支持</a>'
       + '<button type="button" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-full bg-white border border-stone-200 hover:border-[#F37021] hover:text-[#C2410C]" aria-label="開啟網站選單" aria-expanded="false" aria-controls="sg-drawer" data-drawer-open>' + SG.icon('menu') + '</button>'
@@ -254,7 +258,8 @@
       + '<a href="sitemap.html" class="chip w-full justify-center">' + SG.icon('sitemap', 'w-4 h-4') + '網站導覽</a></div>'
       + '</div></div>';
 
-    return proto
+    return '<span id="top" tabindex="-1" class="sr-only">頁面頂端</span>'
+      + proto
       + '<a href="#main" class="sg-skip">跳到主要內容</a>'
       + '<header class="sg-header glass sticky top-0 z-50 border-b border-stone-200/70">' + topbar + mainbar + '</header>'
       + drawer
@@ -305,7 +310,9 @@
       + '<li><a href="services.html#finder" class="flex flex-col items-center justify-center gap-1 h-[68px] font-bold text-sm text-slate-800">' + SG.icon('search', 'w-6 h-6 text-[#C2410C]') + '尋找資源</a></li>'
       + '<li><a href="' + SG.tel(s.phone) + '" class="flex flex-col items-center justify-center gap-1 h-[68px] font-bold text-sm text-slate-800">' + SG.icon('phone', 'w-6 h-6 text-[#C2410C]') + '撥打專線</a></li>'
       + '<li class="p-2"><a href="donate.html" class="btn btn-primary w-full h-full !min-h-[52px] !rounded-2xl flex-col !gap-0.5 !py-1 text-sm">' + SG.icon('heart', 'w-5 h-5') + '立即捐款</a></li>'
-      + '</ul></nav>';
+      + '</ul></nav>'
+      /* 回到頁首（顯示時機由 CSS scroll-state 查詢控制，舊瀏覽器由 JS 補上 .sg-show-top） */
+      + '<a href="#top" class="to-top" aria-label="回到頁首" title="回到頁首" data-to-top>' + SG.icon('arrowUp', 'w-6 h-6') + '</a>';
   }
 
   /* ---------------- 互動綁定 ---------------- */
@@ -386,6 +393,8 @@
     var setH = function () { document.documentElement.style.setProperty('--header-h', h.offsetHeight + 'px'); };
     /* 字級放大（A+）或視窗偏窄時，主選單放不下就自動改用漢堡選單，避免文字擠成多行 */
     var html = document.documentElement;
+    var scrollState = window.CSS && CSS.supports && CSS.supports('container-type', 'scroll-state');
+    if (!scrollState) html.classList.toggle('sg-show-top', scrollY > 8);
     var nav = document.querySelector('nav[aria-label="主選單"]');
     var fit = function () {
       if (!nav) return setH();
@@ -401,8 +410,25 @@
     var tick = false;
     addEventListener('scroll', function () {
       if (tick) return; tick = true;
-      requestAnimationFrame(function () { h.classList.toggle('is-scrolled', scrollY > 8); tick = false; });
+      requestAnimationFrame(function () {
+        h.classList.toggle('is-scrolled', scrollY > 8);
+        if (!scrollState) html.classList.toggle('sg-show-top', scrollY > 8);
+        tick = false;
+      });
     }, { passive: true });
+  }
+
+  /* ---------------- 回到頁首 ---------------- */
+  function bindToTop() {
+    var btn = document.querySelector('[data-to-top]'), top = document.getElementById('top');
+    if (!btn || !top) return;
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      /* 焦點移到頁面頂端，鍵盤使用者下一個 Tab 從頁首開始；按鈕隨即隱藏，不會把焦點留在看不見的元素上 */
+      top.focus({ preventScroll: true });
+    });
   }
 
   /* ---------------- 進場動畫與數字跳動（各頁可重複呼叫） ---------------- */
@@ -448,7 +474,7 @@
       main.style.position = main.style.position || 'relative';
     }
     SG.a11y && SG.a11y.bind();
-    bindMega(); bindDrawer(); bindScroll();
+    bindMega(); bindDrawer(); bindScroll(); bindToTop();
     SG.icons(); SG.bindCopy();
     SG.drive.hydrate(document);
     SG.reveal(); SG.counters();

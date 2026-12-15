@@ -89,9 +89,10 @@ document.addEventListener('sg:ready', function () {
     /* ---------- 志工 ---------- */
     var V = data.volunteer;
     $('vol-doc').href = V.form;
+    $('vol-phone').href = SG.tel(SG.config.SITE.phone);
+    $('vol-phone').textContent = SG.config.SITE.phoneDisplay;
     $('vol-types').innerHTML = V.types.map(function (t) { return '<div class="card p-6"><h3 class="font-bold text-lg">' + esc(t.name) + '</h3><p class="mt-2 text-slate-600 text-[0.95rem]">' + esc(t.desc) + '</p></div>'; }).join('');
     $('vol-groups').innerHTML = V.groups.map(function (g) { return '<li class="flex items-center gap-3 rounded-2xl bg-white border border-stone-200 p-4"><span class="text-[#C2410C]">' + SG.icon(g.icon, 'w-6 h-6') + '</span><span class="font-bold text-[0.95rem]">' + esc(g.name) + '</span></li>'; }).join('');
-    $('vol-checks').innerHTML = V.groups.map(function (g, i) { return '<label class="flex gap-3 items-center rounded-xl border border-stone-200 bg-white px-4 py-3 cursor-pointer has-[:checked]:border-[#C2410C] has-[:checked]:bg-orange-50"><input type="checkbox" name="group" value="' + esc(g.name) + '" class="w-5 h-5 accent-[#C2410C]"><span>' + esc(g.name) + '</span></label>'; }).join('');
 
     /* ---------- 職缺 ---------- */
     $('jobs-more').href = data.jobsUrl;
@@ -114,28 +115,6 @@ document.addEventListener('sg:ready', function () {
 
     SG.drive.hydrate(document.getElementById('main'));
     SG.icons(document.getElementById('main'));
-  });
-
-  /* ---------- 志工表單驗證 ---------- */
-  var vf = $('vol-form'), err = $('vol-err');
-  vf.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var msgs = [], first = null;
-    function chk(el, ok, msg) { el.setAttribute('aria-invalid', String(!ok)); if (!ok) { msgs.push(msg); first = first || el; } }
-    chk($('v-name'), $('v-name').value.trim() !== '', '請填寫姓名');
-    chk($('v-phone'), /^[0-9\-#\s]{8,}$/.test($('v-phone').value.trim()), '請填寫正確的聯絡電話');
-    var em = $('v-email').value.trim(); chk($('v-email'), !em || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em), '電子信箱格式不正確');
-    chk($('vt-long'), !!vf.querySelector('input[name=vtype]:checked'), '請選擇志工類型');
-    chk($('v-age'), $('v-age').checked, '請確認年齡條件');
-    chk($('v-privacy'), $('v-privacy').checked, '請勾選同意隱私權宣告');
-    if (msgs.length) {
-      err.innerHTML = '請修正以下 ' + msgs.length + ' 個欄位：<ul class="list-disc pl-5 mt-2 font-normal">' + msgs.map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ul>';
-      err.classList.remove('hidden'); err.focus();
-      return;
-    }
-    err.classList.add('hidden');
-    vf.innerHTML = '<div class="text-center py-10" role="status"><span class="inline-grid w-16 h-16 rounded-full bg-green-50 text-green-700 place-items-center">' + SG.icon('check', 'w-8 h-8') + '</span><p class="mt-5 text-2xl font-bold">感謝您的報名！</p><p class="mt-2 text-slate-600">（原型展示）志工督導將於 7 個工作天內與您聯繫。</p></div>';
-    vf.querySelector('[role=status]').setAttribute('tabindex', '-1'); vf.querySelector('[role=status]').focus();
   });
 
   /* 頁內導覽高亮 */
